@@ -1,0 +1,15 @@
+This page contains a list of all example applications. 
+
+The examples under [Symmetry](#Symmetry) are example applications provided by the development team which have been verified and tested. 
+
+The examples under [User Examples](#User Examples) are example applications that have been added by users of the EVK2 WAB board that show the EVK2 WAB features used for applications in ways that are different from those in teh [Symmetry](#Symmetry) section.
+
+#Symmetry 
+
+The latest example applications provided by the Symmetry team are, the bracketed list at the end of the example name are the interfaces that are demonstrated by the example:
+
+* Telit <-> BLE Communication Example [UART]
+* External Temperature Sensor Example [I2C]
+* External Button Usage Example
+* ADC \ Potentiometer Example [ADC]
+* BLE OTA Firmware Update Example 
