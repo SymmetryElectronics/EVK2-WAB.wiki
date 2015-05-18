@@ -4,6 +4,8 @@ The examples under [Symmetry](#Symmetry) are example applications provided by th
 
 The examples under [User Examples](#User Examples) are example applications that have been added by users of the EVK2 WAB board that show the EVK2 WAB features used for applications in ways that are different from those in the [Symmetry](#Symmetry) section.
 
+__Note__: Please consult the [[Hardware User Guide]] and [[Software User Guide]] before running any of the example applications below, to ensure that the board is correctly set up and that you are familiar with the interfaces.
+
 #Symmetry 
 
 The latest example applications provided by the Symmetry team are, the bracketed list at the end of the example name are the interfaces that are demonstrated by the example:
