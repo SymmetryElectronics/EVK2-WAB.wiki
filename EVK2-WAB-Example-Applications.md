@@ -13,7 +13,7 @@ The latest example applications provided by the Symmetry team are, the bracketed
 * [[Telit <-> BLE Communication Example]] [UART]
 * External Temperature Sensor Example [I2C]
 * External Button Usage Example
-* ADC \ Potentiometer Example [ADC]
+* [[ADC \ Potentiometer Example]] [ADC]
 * BLE OTA Firmware Update Example 
 
 #User Examples
