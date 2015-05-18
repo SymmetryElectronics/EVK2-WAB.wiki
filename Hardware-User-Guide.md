@@ -2,14 +2,14 @@ This Hardware User Guide is designed to help you get familiar with the EVK2 WAB 
 
 #Contents
 
-[What's on the Board](#What's-on-the-Board)
+[What's on the Board](#whats-on-the-board)
 
 [Interfaces](#interfaces)
-  * [EVK2 and Telit Interface Board Connectors](###EVK2-and-Telit-Interface-Board-Connectors)
-  * [Carrier Board Connector](#Carrier-Board-Connector)
+  * [EVK2 and Telit Interface Board Connectors](#enk2-and-telit-interface-board-connectors)
+  * [Carrier Board Connector](#carrier-board-connector)
   * [UART](#uart)
   * [USB](#sub)
-  * [Bluegiga External Programmer](#Bluegiga-External-Programmer)
+  * [Bluegiga External Programmer](#bluegiga-external-programmer)
 
 [Peripherals](#peripherals)
 
