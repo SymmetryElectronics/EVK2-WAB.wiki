@@ -35,4 +35,4 @@ The EVK2 WAB is designed to work with the following products from Symmetry, Teli
       * BLE112-A-M256K
       * BLE113-A-M256K
 
-__Note__: Due to the different feature support across the Bluegiga Carrier Boards some of the example applications only work with specific versions of the Bluegiga Carrier Boards. Where applicable this will be mentioned at the top of the example application documentation. You can see the current example applications at [LINK to example applications]
+__Note__: Due to the different feature support across the Bluegiga Carrier Boards some of the example applications only work with specific versions of the Bluegiga Carrier Boards. Where applicable this will be mentioned at the top of the example application documentation. You can see the current example applications at [[EVK2 WAB Example Applications]]
