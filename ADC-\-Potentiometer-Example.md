@@ -1,1 +1,1 @@
-This page provides instructions for using the potentiometer and ADC interfaces of the EVK2 WAB. 
+This page provides instructions for using the potentiometer and ADC interfaces of the EVK2 WAB. The source code for the example cane be found in the repository at [ADC\Potentiometer Example Code]().
