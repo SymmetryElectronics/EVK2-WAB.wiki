@@ -1,1 +1,3 @@
 This page provides instructions for using the potentiometer and ADC interfaces of the EVK2 WAB. The source code for the example cane be found in the repository at [ADC\Potentiometer Example Code]().
+
+__Note__: It would be useful to have the Bluegiga BG Script reference guide if you don't already have it. The latest version can be found at [Bluegiga Software](https://www.bluegiga.com/en-US/products/software-bluegiga-bluetooth-smart/)
