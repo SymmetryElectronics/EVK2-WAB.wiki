@@ -1,0 +1,1 @@
+This page provides instructions for using the potentiometer and ADC interfaces of the EVK2 WAB. 
