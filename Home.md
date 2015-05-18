@@ -39,7 +39,7 @@ __Note__: Due to the different feature support across the Bluegiga Carrier Board
 
 #Getting Started 
 
-To get started using the EVK2 WAB see the following pages :+1: 
+To get started using the EVK2 WAB see the following pages: 
 
 * [[Hardware User Guide]]
 * [[Software User Guide]]
