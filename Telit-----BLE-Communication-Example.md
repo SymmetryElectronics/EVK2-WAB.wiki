@@ -56,13 +56,16 @@ The __Telit Ble Communication Demo__ is started by creating a project file in xm
     <boot fw="bootuart" />      
 </project>
 ```
+ The meanings of the fields are given in the following table:
 
-__gatt in__     : Defines the XML-file containing the GATT database.  
-__hardware in__ : Defines the XML-file containing the hardware configuration.  
-__script in__   : Defines the BGScript-file which contains the BGScript code.  
-__image out__   : Defines the output HEX file containing the firmware image.  
-__device type__ : Defines the BLE module that will be used.  
-__boot fw__     : Defines which interface is enables for DFU firmware updates.
+| Property | Meaning |
+|:--------:|:--------|
+|__gatt in__     | Defines the XML-file containing the GATT database.|
+|__hardware in__ | Defines the XML-file containing the hardware configuration.|
+|__script in__   | Defines the BGScript-file which contains the BGScript code.|
+|__image out__   | Defines the output HEX file containing the firmware image.|
+|__device type__ | Defines the BLE module that will be used.|
+|__boot fw__     | Defines which interface is enables for DFU firmware updates.|
 
 ##Hardware Configuration
 The hardware configuration file defines which interfaces that application will use. The __hardware.xnl__ file looks as follows:
@@ -77,17 +80,74 @@ The hardware configuration file defines which interfaces that application will u
     <usart channel="1" alternate="1" baud="115200" endpoint="none" />
 </hardware>
 ```
+The meanings of the fields are given in the following table:
 
-__sleeposc__ : This allows the sleep oscillator to be enabled so that the device can enter power modes 1 and 2 between bluetooth events.  
-__usb__: Usb is disables to save power as it is not required for this application.
-__sleep__ : Sleep modes are disabled.  
-__txpower__ : TX power is set to +3dBm, which corresponds to 15 in the hardware setting. For the relationship between the TX setting in the hardware configuration and the dB value, see the __TX Power Relationship__ figure below.  
-__script__ : Scripting is enabled as it provides all the functionality for the example application. See [BGScript Explanation](#bgscript-explanation) below for the details of the code.  
-__usart__ : Enables USART and uses the USART1 channel at 115200 baud. RTS/CTS flow control is enabled.
+| Property | Meaning |
+|:--------:|:--------|
+|__sleeposc__ | This allows the sleep oscillator to be enabled so that the device can enter power modes 1 and 2 between bluetooth events.|
+|__usb__ | Usb is disables to save power as it is not required for this application.|
+|__sleep__ | Sleep modes are disabled.|
+|__txpower__ | TX power is set to +3dBm, which corresponds to 15 in the hardware setting. For the relationship between the TX setting in the hardware configuration and the dB value, see the __TX Power Relationship__ figure below.|
+|__script__ | Scripting is enabled as it provides all the functionality for the example application. See  the [BGScript Explanation](#bgscript-explanation) below for the details of the code.|
+|__usart__ | Enables USART and uses the USART1 channel at 115200 baud. RTS/CTS flow control is enabled.|
 
 | TX Power Relationship |
 |:---------------------:|
 | [[https://github.com/X-Intellect/EVK2-WAB/blob/master/Images/TelitBleDemo/TxPowerRelationship.png|width=500px]]|
+
+##GATT Database
+
+Two services are defined in the GATT database:
+
+###Generic Access Profile
+The GAP service is required by all BLE devices, the configuration for this example is shown below:
+```xml
+<service uuid="1800">
+      <description>Generic Access Profile</description>
+
+      <characteristic uuid="2a00">
+        <properties read="true" const="true" />
+        <value>Bluegiga CR Demo</value>
+      </characteristic>
+
+      <characteristic uuid="2a01">
+        <properties read="true" const="true" />
+        <value type="hex">0000</value>
+      </characteristic>
+</service>
+```
+The two characteristics for the GAP service are the device name, and appearance, the meanings of the fields are given in the following table:
+
+| Property | Meaning |
+|:--------:|:-------:|
+| __read="true"__ | This allows the values to be read.|
+| __const="true"__ | This marks the characteristics as __read only__ meaning that they are stored in the flash of the BLE module and their values are in the GATT database.|
+
+__Note__: If you would like to modify the example to allow you to change the name of the example, you will need to add __write="true"__ to the characteristic. 
+
+###Cable Replacement Service
+The cable replacement service is provided by the BLE module for the iOS device to find and use. For this example the configuration is shown below:
+```xml
+<service uuid="0bd51666-e7cb-469b-8e4d-2742f1ba77cc" advertise="true">
+        <description>Cable replacement service</description>
+        
+        <characteristic uuid="e7add780-b042-4876-aae1-112855353cc1" id="xgatt_data">
+            <description>Data</description>
+            <properties write="true" indicate="true" />
+            <value variable_length="true" length="20" type="user" />
+        </characteristic>
+</service>
+```
+The service configures only a single characteristic, the meanings of the fields are:
+
+| Property | Meaning |
+|:--------:|:-------:|
+|__advertise="true"__ | This allows the iOS device to find the service. |  
+|__id="xgatt_data"__ | This gives the value in the GATT database a handle that can be used to access the value in the BGScript code.|
+|__write="true"__ | Allows the value to be written to.  
+|__indicate="true"__ | Allows a change in the data to be automatically indicated to the iOS device, rather than the device constantly having to poll for the data. Furthermore, it provides acknowledgement meaning that the data is reliably transmitted.  |
+|__length="20"__ | This is the maximum number of bytes that the data can be, since this is the maximum that the BLE modules can handle. |
+|__variable_length="true"__ | Allows efficient transmission of data that is less than 20 bytes. |
 
 ##BGScript Explanation
  
