@@ -2,11 +2,9 @@ This page provides instructions for using the WAB board with the Bluegiga BLE De
 
 #Contents
 
-[Installing](#installing)
-
-[Running the Example](#running-the-example)
-
-[Example Code Explanation](#example-code-explanation)
+[Installing](#installing)  
+[Running the Example](#running-the-example)  
+[Example Code Walk-Through](#example-code-walk-through)
 
 #Installing
 
@@ -43,4 +41,30 @@ Type the default command, 'AT', in the text field and press the 'Send' button. T
 |----------|----------|----------|
 |[[https://github.com/X-Intellect/EVK2-WAB/blob/master/Images/TelitBleDemo/BLEDemo1.jpg|width=300px]] | [[https://github.com/X-Intellect/EVK2-WAB/blob/master/Images/TelitBleDemo/BLEDemo2.jpg|width=300px]] | [[https://github.com/X-Intellect/EVK2-WAB/blob/master/Images/TelitBleDemo/BLEDemo3.jpg|width=300px]] |
 
-#Example Code Explanation
+#Example Code Walk-Through
+
+##Creating the Project
+The __Telit Ble Communication Demo__ is started by creating a project file in xml format. In the source folder this is the BLE112/113-project.bjproj file, which has the following contents:
+```xml
+<?xml version="1.0" encoding="UTF-8" ?>
+<project>
+    <gatt in="gatt.xml" />
+    <hardware in="hardware.xml" />    
+    <script in="script.bgs" />
+    <image out="BLE112.hex" />
+    <device type="ble112" />
+    <boot fw="bootuart" />      
+</project>
+```
+
+__gatt in__     : Defines the XML-file containing the GATT database.  
+__hardware in__ : Defines the XML-file containing the hardware configuration.  
+__script in__   : Defines the BGScript-file which contains the BGScript code.  
+__image out__   : Defines the output HEX file containing the firmware image.  
+__device type__ : Defines the BLE module that will be used.  
+__boot fw__     : Defines which interface is enables for DFU firmware updates.
+
+##Hardware Configuration
+ 
+
+ 
