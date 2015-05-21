@@ -65,6 +65,29 @@ __device type__ : Defines the BLE module that will be used.
 __boot fw__     : Defines which interface is enables for DFU firmware updates.
 
 ##Hardware Configuration
- 
+The hardware configuration file defines which interfaces that application will use. The __hardware.xnl__ file looks as follows:
+```xml
+<?xml version="1.0" encoding="UTF-8" ?>
+<hardware>
+    <sleeposc enable="true" ppm="30" />
+    <usb enable="false" />
+    <sleep enable="false" />
+    <txpower power="15" bias="5" />
+    <script enable="true" />
+    <usart channel="1" alternate="1" baud="115200" endpoint="none" />
+</hardware>
+```
 
+__sleeposc__ : This allows the sleep oscillator to be enabled so that the device can enter power modes 1 and 2 between bluetooth events.  
+__usb__: Usb is disables to save power as it is not required for this application.
+__sleep__ : Sleep modes are disabled.  
+__txpower__ : TX power is set to +3dBm, which corresponds to 15 in the hardware setting. For the relationship between the TX setting in the hardware configuration and the dB value, see the __TX Power Relationship__ figure below.  
+__script__ : Scripting is enabled as it provides all the functionality for the example application. See [BGScript Explanation](#bgscript-explanation) below for the details of the code.  
+__usart__ : Enables USART and uses the USART1 channel at 115200 baud. RTS/CTS flow control is enabled.
+
+| TX Power Relationship |
+|:---------------------:|
+| [[https://github.com/X-Intellect/EVK2-WAB/blob/master/Images/TelitBleDemo/TxPowerRelationship.png|width=500px]]|
+
+##BGScript Explanation
  
