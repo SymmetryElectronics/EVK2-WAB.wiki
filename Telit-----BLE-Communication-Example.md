@@ -1,10 +1,13 @@
 This page provides instructions for using the WAB board with the Bluegiga BLE Demo iOS app. 
 
+__Note__: Much of the BLE related component of the application is based on the Bluegiga Cable Replacement App. The application note can be found at [[1](#references)].
+
 #Contents
 
 [Installing](#installing)  
 [Running the Example](#running-the-example)  
-[Example Code Walk-Through](#example-code-walk-through)
+[Example Code Walk-Through](#example-code-walk-through)  
+[References](#references)  
 
 #Installing
 
@@ -150,4 +153,44 @@ The service configures only a single characteristic, the meanings of the fields 
 |__variable_length="true"__ | Allows efficient transmission of data that is less than 20 bytes. |
 
 ##BGScript Explanation
+
+The code snippet comments detail the specifics of the functions so these sections will not redo that nut rather will give a general overview of what each section does.
+
+###System Boot Event Listener
+
+The system boot listener is executed when the BLE device is booted. It disables all the watermarks so that noting can be sent or received initially. The buffers that define the Telit AT command and its "OK" response, are set. The timer is set to interrupt at approximately three second intervals. The purpose of the timer interrupt is to perform the set up and check that the various components of the Telit module are functioning. 
+
+```python
+# Event boot listener - Executed when the device is booted
+event system_boot( major, minor, patch, build, ll_version, protocol, hw )
+    # Disable all watermarks
+    call system_endpoint_set_watermarks( 5, 0, 0 )
+
+	# Set the device to advertise so that it can be found by the phone/tablet
+	call gap_set_mode( gap_general_discoverable, gap_undirected_connectable )
+
+	# Set the at buffer to hold the value 'AT'
+	at( 0 : 2 ) = "AT"
+
+    # Set the ok buffer to hold the value to 'OK'
+    ok( 0 : 2 ) = "OK"
+
+	# Set a once off timer for +-3 seconds time which will be used to setup 
+	# the communication between the BLE module and the Telit module
+	# 
+	# Arg1 : The number of oscillations before the timer interrupts. The
+	#        frequency of  oscillation of the clock is +1 32700Hz so we have set
+	#        a timer for approximately 3 seconds from boot
+	# Arg2 : The handle of the timer
+	# Arg3 : Repeated. We set this to 0 since the timer must continually
+	#        interrupt, in case there was no connection on the previous attempts
+    call hardware_set_soft_timer( 96768, 1, 0 )
+
+    connected = 0
+end
+```
+
+##References 
+
+[1: Application Note : Bluetooth Smart Cable Replacement](https://www.bluegiga.com/en-US/products/ble113-bluetooth-smart-module/)
  
