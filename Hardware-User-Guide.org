@@ -31,10 +31,50 @@ This Hardware User Guide will help you to become familiar with the EVK2 WAB and 
 *** 3.1 EVK2 and Telit Interface Board Connectors
 Note: See reference [3] for a complete description of the signals on the Telit EVK2 and Interface boards.
 
-**** J1,J3
+*Connectors J1,J3*
 |Pin|Signal|Type|Function|
 |---|
-|1|NC1|  |Do Not Connect|
+|1|NC1||Do Not Connect|
+|2|TX_Trace|Digital|Output to RS232 or USB level translators|
+|3|RX_Trace|Digital|Input from RS232 or USB level translators|
+|4|IIC_SDA_HW|Digital|In/Out from/to USB level translators|
+|5|GND|DC voltage|Power|
+|6|IIC_SCL_HW|Digital|Input from USB level translators|
+|7|SSC0_CLK|Digital|Output to USB level translators|
+|8|SSC0_MTSR|Digital|In/Out from/to USB level translators|
+|9|SSC0_MRST|Digital|In/Out from/to USB level translators|
+|10|NC|||
+|11|GND|DC voltage|Power|
+|12|GND|DC voltage|Power|
+|13|GND|DC voltage|Power|
+|14|GND|DC voltage|Power|
+|15|C109/DCD|Digital|Output to RS232 or USB level translator|
+|16|C104/RXD|Digital|Output to RS232 or USB level translator|
+|17|C103/TXD|Digital|Input from RS232 or USB level translator|
+|18|C108/DTR|Digital|Input from RS232 or USB level translator|
+|19|GND|DC voltage|Power|
+|20|C107/DSR|Digital|Output to RS232 or USB level translator|
+|21|C105/RTS|Digital|Input from RS232 or USB level translator|
+|22|C106/CTS|Digital|Output to RS232 or USB level translator|
+|23|C125/RING|Digital|Output to RS232 or USB level translator|
+|24|NC|||
+|25|GND|DC voltage|Power|
+|26|GND|DC voltage|Power|
+|27|GND|DC voltage|Power|
+|28|GND|DC voltage|Power|
+|29|EAR_HF+|AC Out Voltage|Audio|
+|30|EAR_MT-|AC Out Voltage|Audio|
+|31|EAR_HF-|AC Out Voltage|Audio|
+|32|EAR_MT+|AC Out Voltage|Audio|
+|33|AXE|DC voltage|INT/EXT Switching|
+|34|MIC_HF-|AC In Voltage|Audio|
+|35|MIC_MT+|AC In Voltage|Audio|
+|36|MIC_HF+|AC In Voltage|Audio|
+|37|MIC_MT-|AC In Voltage|Audio|
+|38|GND|DC voltage|Power|
+|39|GND|DC voltage|Power|
+|40|GND|DC voltage|Power|
+
 
 *** 3.2 Carrier Board Connector
 *** 3.3 UART
