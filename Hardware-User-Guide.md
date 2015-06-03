@@ -171,18 +171,111 @@ Note: The BLE Carrier Boards are designed by Bluegiga, a Silicon Labs company. F
 The diagram below shows how the Wireless Add-on Board routs UART signals between the Telit EVK2, Telit Interface board and Bluegiga modules. A variety of routing options are possible. The default configuration is number 4, where the Bluegiga module is connected to the Telit via UART. In the default configuration, the UART signals cannot be routed through the EVK2, so neither option 1 or 2 is possible. In the default configuration, either the BLE or the Telit module can be used as the host.
 
 
+**Select EVK2 communication option**  
+Note: 1 and 2 are mutually exclusive options.  
+Note: If the Telit module is connected to the BLE (4), 1 and 2 will have no effect.
+
+|#|Description|
+|-----|--------|
+|1|Move jumpers to “USB” position on EVK2. This connects the external Type B USB port to a USB-to-UART converter on the EVK2. Communication with the Telit module or Bluegiga module will still be via UART internally, but connected to PC via USB connector.|
+|2|Move jumpers to “RS232” position on EVK2|
+
+**Select WAB communication option**  
+Note: 3, 4 and 5 are mutually exclusive options.
+
+
+|#|Description|
+|-----|--------|
+|3|Move the UART switch to the “EV <–> BG” position|
+|4|Move the UART switch to the “EV <–> TE” position|
+|5|Move the UART switch to the “TE <–> BG” position (Default). In this position the RS232 and USB ports on the EVK2 board are not connected to anything and should be left unconnected. To connect a PC to the Telit module in this configuration, use the mini USB port on the Telit Interface board.|
+
 
 ### 3.4 USB
+The WAB features a mini USB connector which can be used to connect an external host directly to the Bluegiga module’s USB interface. This USB port can only be used as a host interface to the BLE module. It cannot be used to connect peripheral devices to the BLE module. The USB interface is supported by the following Bluegiga modules:
+
+* BLE112
+
+Please see the EVK2 WAB Software User Guide (Reference [2) for an example on how to use this interface.
+
 ### 3.5 Bluegiga External Programmer
+This connector allows the user to update the firmware on the Bluegiga module using an external programmer. The external programmer is not supplied with the WAB kit, since there are other methods available to update the Bluegiga module firmware. These include using the UART, USB or over the air. For examples on updating the Bluegiga module firmware please see the EVK2 WAB Software Guide. The following external programming devices can be used with this kit:
+
+* The Bluegiga DKBLE board, available here: [(http://www.semiconductorstore.com/cart/pc/viewPrd.asp?idproduct=50102](http://www.semiconductorstore.com/cart/pc/viewPrd.asp?idproduct=50102)
+* The Texas Instruments CC Debugger available here: [http://www.ti.com/tool/cc-debugger](http://www.ti.com/tool/cc-debugger)
+
 
 ## 4 Peripherals
 ### 4.1 Push Buttons
+The board is fitted with 4 push buttons, which are connected to the Bluegiga carrier board as follows:
+
+|Part number|Button label|Carrier Board connection|
+|-----------|------------|------------------------|
+|S2|BLE_RESET|RESET|
+|S3|P0_0|P0_0 GPIO|
+|S4|P0_1|P0_1 GPIO|
+|S5|P2_0|P2_0 GPIO|
+
+Button S2 is a dedicated reset button for the Bluegiga BLE module. Buttons S3, S4 and S5 are connected to GPIO pins on the BLE module and can be configured by the module firmware. The buttons are Normally Open and when pressed pull the respective GPIO pin low. 
+
 ### 4.2 Potentiometer
+Bluegiga BLE modules feature an onboard analog to digital converter (ADC). For specifications on the ADC please consult the relevant Bluegiga module datasheet. A potentiometer (R8) is connected to a simple OpAmp buffer to provide a variable input voltage to the ADC for testing.  In order to use the potentiometer circuit, the switch labeled “POT” (S1) should be set to the “ON” position as shown in the picture below. 
+
 ### 4.3 Temperature sensor
+The EVK2 WAB has the following high accuracy temperature sensor connected to the BLE module I2C interface:
+* Microchip MCP9801-M/SN
+
+This sensor can be used to exercise the I2C interface of the Bluegiga module. It can be used only with the following Bluegiga carrier boards
+* BLE113 carrier board
+* BLE113-256 carrier board
+* BLE121LR carrier board
+
+The BLE112 carrier board can NOT use the temperature sensor. This is because the BLE112 module uses pins 23 and 25 of the carrier board for its I2C function. Pin 23 is used to control the Telit module DTR line on the EVK2 WAB. The other BLE carrier boards all use pins 4 and 6 of the carrier board for their I2C implementation.
+
 ### 4.4 Flash memory
+A 2Mbit AMIC flash memory IC is connected to the SPI interface of the Bluegiga module. The purpose of this memory is to allow the user to perform over the air firmware updates to the Bluegiga module. The following flash memory part is used:
+* AMIC A25L020M-F
+* It is available here: [http://www.semiconductorstore.com/cart/pc/viewPrd.asp?idproduct=43645](http://www.semiconductorstore.com/cart/pc/viewPrd.asp?idproduct=43645)
+
+To use the flash memory, the switch labeled “EXT FLASH” should be set to the “ON” position as shown in the picture below.
 
 ## 5 Test points
+On the right edge of the board is a pin header with 24 test points. The signal names are included on the silkscreen.
+
+**Part number: JP1**
+
+|Pin|Label|Description|
+|---|-----|-----------|
+|1|VCC_3.7|3.7V power from EVK2
+|2|VDD_3.3|3.3V power from EVK2
+|3|VBUS|USB bus voltage
+|4|TEL_DTR|UART DTR line from Telit module
+|5|BLE_DTR|UART DTR line from BLE module
+|6|EVK_DTR|UART DTR line from EVK2 board
+|7|EVK_RXD|UART RX line from EVK2 board
+|8|EVK_RTS|UART RTS line from EVK2 board
+|9|EVK_TX|UART TX line from EVK2 board
+|10|EVK_CTS|UART CTS line from EVK2 board
+|11|BLE_RX|UART RX line from BLE module
+|12|BLE_RTS|UART RTS line from BLE module
+|13|BLE_TX|UART TX line from BLE module
+|14|BLE_CTS|UART CTS line from BLE module
+|15|TEL_RX|UART RX line from Telit module
+|16|TEL_RTS|UART RTS line from Telit module
+|17|TEL_TX|UART TX line from Telit module
+|18|TEL_CTS|UART CTS line from Telit module
+|19|BUTTON_1|S3 connection to P0_0 GPIO on BLE module
+|20|BUTTON_2|S4 connection to P0_1 GPIO on BLE module
+|21|BUTTON_3|S5 connection to P2_0 GPIO on BLE module
+|22|BLE_RESET|S2 connection to RESET on BLE module
+|23|GND|Ground power line from EVK2
+|24|GND|Ground power line from EVK2
 
 ## 6 Schematic
 
 ## 7 References
+
+[1]	Symmetry EVK2 WAB Getting Started Guide  
+[2]	Symmetry EVK2 WAB Software User Guide, available from  
+[3]	Telit EVK2 User Guide, available from www.telit.com  
+[4]	Bluegiga DKBLE User Guide, available from www.bluegiga.com  
