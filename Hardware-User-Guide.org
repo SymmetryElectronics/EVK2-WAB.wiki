@@ -33,7 +33,7 @@ Note: See reference [3] for a complete description of the signals on the Telit E
 
 *Connectors J1,J3*
 |Pin|Signal|Type|Function|
-|---+--------------+---------------------------+--------------------------------------------|
+|---|
 |1|NC1||Do Not Connect|
 |2|TX_Trace|Digital|Output to RS232 or USB level translators|
 |3|RX_Trace|Digital|Input from RS232 or USB level translators|
@@ -62,7 +62,7 @@ Note: See reference [3] for a complete description of the signals on the Telit E
 |26|GND|DC voltage|Power|
 |27|GND|DC voltage|Power|
 |28|GND|DC voltage|Power|
-|29|EAR_HF+|AC Out Voltage|Audio|
+|29|EAR_HF+|AC Ou Voltage|Audio|
 |30|EAR_MT-|AC Out Voltage|Audio|
 |31|EAR_HF-|AC Out Voltage|Audio|
 |32|EAR_MT+|AC Out Voltage|Audio|
