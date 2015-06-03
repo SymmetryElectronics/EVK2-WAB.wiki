@@ -1,0 +1,47 @@
+#Contents
+
+[1 Product Overview](#1-product-overview)  
+[2 What's on the Board](#2-whats-on-the-board)  
+[3 Interfaces](#3-interfaces)
+  * [3.1 EVK2 and Telit Interface Board Connectors](#3.1-evk2-and-telit-interface-board-connectors)
+  * [3.2 Carrier Board Connector](#3.2-carrier-board-connector)
+  * [3.3 UART](#3.3-uart)
+  * [3.4 USB](#3.4-usb)
+  * [3.5 Bluegiga External Programmer](#3.5-bluegiga-external-programmer)
+
+[4 Peripherals](#4-peripherals)
+  * [Push Buttons](#push-buttons)
+  * [Potentiometer](#potentiometer)
+  * [Temperature sensor](#temperature-sensor)
+  * [Flash memory](#flash-memory)
+
+[5 Test points](#5-test-points)  
+[6 Schematic](#6-schematic)  
+[7 References](#7-references)
+
+##1 Product Overview
+This Hardware User Guide will help you to become familiar with the EVK2 WAB and its interfaces. It also explains the different hardware features of the board. This guide only concerns the EVK2 WAB and therefore it does not explain how to assemble the hardware setup with the Telit EVK2 and Bluegiga carrier board. This is covered in the EVK2 WAB Getting Started Guide (Reference [1])
+
+##2 What's on the Board
+##3 Interfaces
+###3.1 EVK2 and Telit Interface Board Connectors
+Note: See reference [3] for a complete description of the signals on the Telit EVK2 and Interface boards.
+|Pin|Signal|Type|Function|
+|1|NC1|  |Do Not Connect|
+
+###3.2 Carrier Board Connector
+###3.3 UART
+###3.4 USB
+###3.5 Bluegiga External Programmer
+
+##4 Peripherals
+###4.1 Push Buttons
+###4.2 Potentiometer
+###4.3 Temperature sensor
+###4.4 Flash memory
+
+##5 Test points
+
+##6 Schematic
+
+##7 References
