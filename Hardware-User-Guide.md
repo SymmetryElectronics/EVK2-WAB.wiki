@@ -122,7 +122,7 @@ Note: See reference [3] for a complete description of the signals on the Telit E
 ### 3.2 Carrier Board Connector
 Note: The BLE Carrier Boards are designed by Bluegiga, a Silicon Labs company. For further information on these boards, see reference [4].
 
-**Connectors J5**
+**Connector J5**
 
 | Pin | Signal | Type | Function |
 |-----|--------|------|----------|
