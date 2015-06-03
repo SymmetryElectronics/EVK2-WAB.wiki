@@ -201,9 +201,8 @@ Please see the EVK2 WAB Software User Guide (Reference [2) for an example on how
 ### 3.5 Bluegiga External Programmer
 This connector allows the user to update the firmware on the Bluegiga module using an external programmer. The external programmer is not supplied with the WAB kit, since there are other methods available to update the Bluegiga module firmware. These include using the UART, USB or over the air. For examples on updating the Bluegiga module firmware please see the EVK2 WAB Software Guide. The following external programming devices can be used with this kit:
 
-* The Bluegiga DKBLE board, available here: [(http://www.semiconductorstore.com/cart/pc/viewPrd.asp?idproduct=50102](http://www.semiconductorstore.com/cart/pc/viewPrd.asp?idproduct=50102)
-* The Texas Instruments CC Debugger available here: [http://www.ti.com/tool/cc-debugger](http://www.ti.com/tool/cc-debugger)
-
+* The Bluegiga DKBLE board, available here: http://www.semiconductorstore.com/cart/pc/viewPrd.asp?idproduct=50102
+* The Texas Instruments CC Debugger available here: http://www.ti.com/tool/cc-debugger
 
 ## 4 Peripherals
 ### 4.1 Push Buttons
@@ -274,8 +273,7 @@ On the right edge of the board is a pin header with 24 test points. The signal n
 ## 6 Schematic
 
 ## 7 References
-
-[1]	Symmetry EVK2 WAB Getting Started Guide  
-[2]	Symmetry EVK2 WAB Software User Guide, available from  
-[3]	Telit EVK2 User Guide, available from www.telit.com  
-[4]	Bluegiga DKBLE User Guide, available from www.bluegiga.com  
+[1]   Symmetry EVK2 WAB Getting Started Guide  
+[2]   Symmetry EVK2 WAB Software User Guide, available from  
+[3]   Telit EVK2 User Guide, available from www.telit.com  
+[4]   Bluegiga DKBLE User Guide, available from www.bluegiga.com  
