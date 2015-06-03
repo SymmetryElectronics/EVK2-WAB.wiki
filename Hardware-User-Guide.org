@@ -1,6 +1,6 @@
 #Contents
 
-[[1 Product Overview][#1-product-overview]]  
+[[#1-product-overview][1 Product Overview]]  
 [2 What's on the Board](#2-whats-on-the-board)  
 [3 Interfaces](#3-interfaces)
   * [3.1 EVK2 and Telit Interface Board Connectors](#3.1-evk2-and-telit-interface-board-connectors)
