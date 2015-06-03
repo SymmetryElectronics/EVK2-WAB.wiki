@@ -62,15 +62,15 @@ Note: See reference [3] for a complete description of the signals on the Telit E
 |26|GND|DC voltage|Power|
 |27|GND|DC voltage|Power|
 |28|GND|DC voltage|Power|
-|29|EAR_HF+|AC Ou Voltage|Audio|
-|30|EAR_MT-|AC Out Voltage|Audio|
-|31|EAR_HF-|AC Out Voltage|Audio|
-|32|EAR_MT+|AC Out Voltage|Audio|
+|29|EAR_HF+|AC Out voltage|Audio|
+|30|EAR_MT-|AC Out voltage|Audio|
+|31|EAR_HF-|AC Out voltage|Audio|
+|32|EAR_MT+|AC Out voltage|Audio|
 |33|AXE|DC voltage|INT/EXT Switching|
-|34|MIC_HF-|AC In Voltage|Audio|
-|35|MIC_MT+|AC In Voltage|Audio|
-|36|MIC_HF+|AC In Voltage|Audio|
-|37|MIC_MT-|AC In Voltage|Audio|
+|34|MIC_HF-|AC In voltage|Audio|
+|35|MIC_MT+|AC In voltage|Audio|
+|36|MIC_HF+|AC In voltage|Audio|
+|37|MIC_MT-|AC In voltage|Audio|
 |38|GND|DC voltage|Power|
 |39|GND|DC voltage|Power|
 |40|GND|DC voltage|Power|
