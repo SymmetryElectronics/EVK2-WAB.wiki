@@ -235,7 +235,7 @@ The BLE112 carrier board can NOT use the temperature sensor. This is because the
 ### 4.4 Flash memory
 A 2Mbit AMIC flash memory IC is connected to the SPI interface of the Bluegiga module. The purpose of this memory is to allow the user to perform over the air firmware updates to the Bluegiga module. The following flash memory part is used:
 * AMIC A25L020M-F
-* It is available here: [http://www.semiconductorstore.com/cart/pc/viewPrd.asp?idproduct=43645](http://www.semiconductorstore.com/cart/pc/viewPrd.asp?idproduct=43645)
+* It is available here: http://www.semiconductorstore.com/cart/pc/viewPrd.asp?idproduct=43645
 
 To use the flash memory, the switch labeled “EXT FLASH” should be set to the “ON” position as shown in the picture below.
 
