@@ -5,11 +5,11 @@
 [[#2-whats-on-the-board][2 What's on the Board]]
  
 [[#3-interfaces][3 Interfaces]]
-  1 [3.1 EVK2 and Telit Interface Board Connectors](#3.1-evk2-and-telit-interface-board-connectors)
-  1 [3.2 Carrier Board Connector](#3.2-carrier-board-connector)
-  1 [3.3 UART](#3.3-uart)
-  1 [3.4 USB](#3.4-usb)
-  1 [3.5 Bluegiga External Programmer](#3.5-bluegiga-external-programmer)
+  + [3.1 EVK2 and Telit Interface Board Connectors](#3.1-evk2-and-telit-interface-board-connectors)
+  + [3.2 Carrier Board Connector](#3.2-carrier-board-connector)
+  + [3.3 UART](#3.3-uart)
+  + [3.4 USB](#3.4-usb)
+  + [3.5 Bluegiga External Programmer](#3.5-bluegiga-external-programmer)
 
 [4 Peripherals](#4-peripherals)
   * [Push Buttons](#push-buttons)
