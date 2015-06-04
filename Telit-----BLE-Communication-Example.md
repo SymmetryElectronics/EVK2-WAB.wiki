@@ -262,6 +262,32 @@ end if
 
 ##### Check Telit Interface Procedure
 
+The check_telit_interface procedure sends the 'ATE0' command to the Telit module so that for the rest of the checks it is guaranteed that the Telit will not be echoing the commands that are sent to it.  
+The procedure then gets the okay response from the Telit module.  
+The ```connected``` variable is then changed to 1, to represent that the first test is completed and the next test can proceed.  
+The code snippet for the procedure is given below:
+```python
+# Procedure for for checking Telit module
+procedure check_telit_interface()
+    # Disable RX watermarks 
+    call system_endpoint_set_watermarks( 5, 0, $ff )
+
+    # Tell the app that there is a UART connection 
+    call attributes_write( xgatt_data, 0, 15 , "UART CONNECTED\n" )
+
+    # Send a message to the Telit telling it to not echo
+    call system_endpoint_tx( 5, 5, "ATE0\r" )
+	
+    # Get the OK response but do nothing with it
+    call system_endpoint_rx( 5, in_len )( result, in_len, in( 0 : in_len ) )
+
+    # Reset the input length 
+    in_len = 0
+
+    # Set that the uart connection has been established
+    connected = 1
+end
+
 ##References 
 
 [1: Application Note : Bluetooth Smart Cable Replacement](https://www.bluegiga.com/en-US/products/ble113-bluetooth-smart-module/)
