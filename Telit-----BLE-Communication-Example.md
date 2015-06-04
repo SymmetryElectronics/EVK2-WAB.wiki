@@ -287,6 +287,7 @@ procedure check_telit_interface()
     # Set that the uart connection has been established
     connected = 1
 end
+```
 
 ##References 
 
