@@ -154,29 +154,46 @@ The service configures only a single characteristic, the meanings of the fields 
 
 ##BGScript Explanation
 
-The code snippet comments detail the specifics of the functions so these sections will not redo that nut rather will give a general overview of what each section does.
+### Overview
+
+The code performs some tests of the Telit module's interfaces to check that it is in the correct state, before allowing the user to provide input. There are essentially N stages that the code could be in, once one is complete the ```connected``` variable is incremented. A summary of the possible states and the value of the connected variable is shown in the table below:
+
+|Connected Value|Code State|
+|:-------------:|:--------:|
+| 0| Check that the Telit module is on and can be connected to over UART|
+| 1 | Check for the hardware number of the Telit module|
+| 2 | Check for the software number of the Telit module |
+
+
+__Note:__ The code snippet comments detail the specifics of the functions so these sections will not redo that nut rather will give a general overview of what each section does.
 
 ###System Boot Event Listener
 
-The system boot listener is executed when the BLE device is booted. It disables all the watermarks so that noting can be sent or received initially. The buffers that define the Telit AT command and its "OK" response, are set. The timer is set to interrupt at approximately three second intervals. The purpose of the timer interrupt is to perform the set up and check that the various components of the Telit module are functioning. 
+The system boot listener is executed when the BLE device is booted. It disables all the watermarks so that noting can be sent or received initially.  
+It then defines some of the default values for the buffers.  
+A repeatable timer is set to interrupt at approximately one second intervals. The purpose of the timer interrupt is to allow the checks to keep running until all the initialisation checks are complete.  
+The connected variable is set to 0, to mean that no checks have been completed and the first check can proceed.
 
 ```python
 # Event boot listener - Executed when the device is booted
 event system_boot( major, minor, patch, build, ll_version, protocol, hw )
+    
     # Disable all watermarks
     call system_endpoint_set_watermarks( 5, 0, 0 )
 
-	# Set the device to advertise so that it can be found by the phone/tablet
-	call gap_set_mode( gap_general_discoverable, gap_undirected_connectable )
+    # Set the device to advertise so that it can be found by the phone/tablet
+    call gap_set_mode( gap_general_discoverable, gap_undirected_connectable )
 
-	# Set the at buffer to hold the value 'AT'
-	at( 0 : 2 ) = "AT"
+    # Set the at buffer to hold the value 'AT'
+    at( 0 : 2  ) 	   = "AT"					# Set the at buffer to the value at
+    ok( 0 : 2  ) 	   = "OK"					# Set the ok buffer to the value ok	
+	netok( 0 : 3  )    = "0,1"					# Set the netok buffer to the correct response for the network
+	hn( 0 : 13 ) 	   = "H NUM:      \n"      	# Set the hardware number buffer, will fill in the blanks later
+	sn( 0 : 17 ) 	   = "S NUM:          \n"  	# Set the software number buffer, will fill in the blanks later
+	sms_comm( 0 : 20 ) = "AT+CMGS=            "	# Set the sms command buffer, will fill in the blanks later
 
-    # Set the ok buffer to hold the value to 'OK'
-    ok( 0 : 2 ) = "OK"
-
-	# Set a once off timer for +-3 seconds time which will be used to setup 
-	# the communication between the BLE module and the Telit module
+	# Set a repeatable timer for every +- 1 second which will be used to 
+ 	# perform the bext check for the initialisation
 	# 
 	# Arg1 : The number of oscillations before the timer interrupts. The
 	#        frequency of  oscillation of the clock is +1 32700Hz so we have set
@@ -184,11 +201,66 @@ event system_boot( major, minor, patch, build, ll_version, protocol, hw )
 	# Arg2 : The handle of the timer
 	# Arg3 : Repeated. We set this to 0 since the timer must continually
 	#        interrupt, in case there was no connection on the previous attempts
-    call hardware_set_soft_timer( 96768, 1, 0 )
+    call hardware_set_soft_timer( 32768, 1, 0 )
 
+	# Set the connected state to represent no checks completed
     connected = 0
 end
 ```
+
+### Hardware Soft Timer 
+
+The hardware_soft_timer function is executed each time the timer interrupts. It is the main function and all the checks are done in the function. The sections corresponding to the various checks will be explained in the order in which they run.
+
+__Note:__ The checks in the function are not placed sequentially in the code. This is because sometimes a delay is require after one check has completed and before the next must begin. Placing the later check before the earlier one ensures that the later check is only executed at the next interrupt and not right after the earlier check increments the ```connected``` variable.
+
+#### UART Conenction Check (connected = 0 )
+
+This code section tests if the UART connection between the BLE and Telit modules is working, and hence if the Telit module is on.  
+The BLE sends the AT command to the Telit module.  
+It then waits for a response, by entering a while loop which it will break out of when there is a response.  
+By default the Telit module has echo enabled so the if statement checks for the case when echo is enabled and when it isn't.  
+If an OK has been received from the Telit module the check_telit_interface procedure is called, otherwise the state remains the same and on the next timer interrupt the same procedure is executed.  
+The code snippet for this section is shown below:
+```python
+# The first test is to check if the telit module is on
+# We will send the 'AT' command to the telit which should
+# respond with 'OK'
+if connected = 0 then
+    # Disable the RX watermarks
+    call system_endpoint_set_watermarks( 5, 0, $ff )
+
+    # Now write "AT\r" to the UART connection
+    call system_endpoint_tx( 5, 3, "AT\r" )
+
+    # Enable RX watermark so that we can get the response
+    call system_endpoint_set_watermarks( 5, 2, $ff )
+
+    # Wait for a response
+    while in_len = 0 
+    end while
+
+    # The Telit should have responded, check that it responded with OK
+    if memcmp( in( 0 ), ok( 0 ), 2 ) then 
+        # Check the telitinterface
+        call check_telit_interface()
+    end if
+            
+    # The Telit may be echoing commands, so check for that
+    if memcmp( in( 0 ), at( 0 ), 2 ) then
+        # Check if the last two chars were 'OK'
+        if memcmp( in( 5 ), ok( 0 ), 2 ) then
+	    # Do telit interface checks 
+	    call check_telit_interface()
+        end if
+    else
+        # Send a message saying that there is no connection so far
+        call attributes_write( xgatt_data, 0, 20, "QUERYING TELIT ...\n" )
+    end if
+end if
+```
+
+##### Check Telit Interface Procedure
 
 ##References 
 
