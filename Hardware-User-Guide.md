@@ -170,6 +170,7 @@ Note: The BLE Carrier Boards are designed by Bluegiga, a Silicon Labs company. F
 ### 3.3 UART
 The diagram below shows how the Wireless Add-on Board routs UART signals between the Telit EVK2, Telit Interface board and Bluegiga modules. A variety of routing options are possible. The default configuration is number 4, where the Bluegiga module is connected to the Telit via UART. In the default configuration, the UART signals cannot be routed through the EVK2, so neither option 1 or 2 is possible. In the default configuration, either the BLE or the Telit module can be used as the host.
 
+![UART Comms Block Diagram](https://github.com/X-Intellect/EVK2-WAB/blob/master/Images/Hardware%20Guide%20Images/UART%20Comms%20block%20diagram.png)
 
 **Select EVK2 communication option**  
 Note: 1 and 2 are mutually exclusive options.  
@@ -186,10 +187,9 @@ Note: 3, 4 and 5 are mutually exclusive options.
 
 |#|Description|
 |-----|--------|
-|3|Move the UART switch to the “EV <–> BG” position|
-|4|Move the UART switch to the “EV <–> TE” position|
-|5|Move the UART switch to the “TE <–> BG” position (Default). In this position the RS232 and USB ports on the EVK2 board are not connected to anything and should be left unconnected. To connect a PC to the Telit module in this configuration, use the mini USB port on the Telit Interface board.|
-
+|3|Move the UART switch to the “EV <–> TE” position|
+|4|Move the UART switch to the “TE <–> BG” position (Default). In this position the RS232 and USB ports on the EVK2 board are not connected to anything and should be left unconnected. To connect a PC to the Telit module in this configuration, use the mini USB port on the Telit Interface board.|
+|5|Move the UART switch to the “EV <–> BG” position| 
 
 ### 3.4 USB
 The WAB features a mini USB connector which can be used to connect an external host directly to the Bluegiga module’s USB interface. This USB port can only be used as a host interface to the BLE module. It cannot be used to connect peripheral devices to the BLE module. The USB interface is supported by the following Bluegiga modules:
