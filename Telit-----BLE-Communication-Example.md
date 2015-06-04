@@ -288,6 +288,49 @@ procedure check_telit_interface()
     connected = 1
 end
 ```
+### Hardware Number Check (connected = 1)
+
+This code sends a request to the Telit module for its hardware number so that it can be shown to the user.  
+The 'AT+GMM' command is the command that will get the hardware number from the Telit module. Once it has been sent the BLE device waits for a response from the Telit.  
+The Telit, responds with 'AT+GMM: ...', so the first 7 characters are ignored so that the result only contains the hardware number.  
+If there is an error, for example if the BLE device misses the hardware number response and gets the 'OK' response from the Telit which follows the hardware number, then nothing must happen and on the next timer interrupt the BLE module must try and get the hardware number again.  
+If the received hardware number did not have a problem then it is copied into the ```hn``` buffer and the ```connected``` variable is set to 2.  
+The code snippet for this section is shown below:
+```python
+# If the Telit is on, check for the 
+# hardware number
+if connected = 1 then 
+    # Disable the RX watermark so we can get the messages back
+    call system_endpoint_set_watermarks( 5, 0, $ff )
+
+    # Send a command to the Telit module to get  it's serial number
+    call system_endpoint_tx( 5, 7, "AT+GMM\r" )
+    
+    # Enable the RX watermarks to get the response
+    call system_endpoint_set_watermarks( 5, 1, $ff )
+
+    # Wait for a response
+    while in_len = 0
+    end while 
+			
+    # Move the input to the hardware number buffer
+    memcpy( hn( 7 ), in( 2 ), 5 ) 
+	
+    # Check that the hardware number is not invalid
+    # Sometimes the Telit responds with a blank message
+    # and then 'OK'. If this happens then it gets ignored 
+    # and another attempt is made on the next interrupt
+    if memcmp( hn( 7 ), ok( 0 ), 2 ) != 1 then
+	connected = 2
+	call attributes_write( xgatt_data, 0, 13, hn( 0 : 13 ) )
+        in_len = 0	
+    else
+        # Write nothing (to flush the buffer) and try again
+        call attributes_write( xgatt_data, 0, 0, hn( 0 : 0 ) )
+        connected = 1
+    end if
+end if
+```
 
 ##References 
 
