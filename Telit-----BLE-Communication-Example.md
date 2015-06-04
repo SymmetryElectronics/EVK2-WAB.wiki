@@ -163,7 +163,12 @@ The code performs some tests of the Telit module's interfaces to check that it i
 | 0| Check that the Telit module is on and can be connected to over UART|
 | 1 | Check for the hardware number of the Telit module|
 | 2 | Check for the software number of the Telit module |
-
+| 3 | Test if the Telit network is working |
+| 4 | Test if the Telit GPRS network is working |
+| 5 | Asking the user for the cellphone number to use |
+| 6 | Getting the cellphone number and storing it |
+| 7 | Asking the user to enter a number between 1 - 10 |
+| 8 | Getting the number from the user, setting up the Telit for SMS, and sending an SMS to the stored cellphone number |
 
 __Note:__ The code snippet comments detail the specifics of the functions so these sections will not redo that nut rather will give a general overview of what each section does.
 
