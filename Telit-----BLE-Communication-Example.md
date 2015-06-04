@@ -292,7 +292,7 @@ end
 
 This code sends a request to the Telit module for its hardware number so that it can be shown to the user.  
 The 'AT+GMM' command is the command that will get the hardware number from the Telit module. Once it has been sent the BLE device waits for a response from the Telit.  
-The Telit, responds with 'AT+GMM: ...', so the first 7 characters are ignored so that the result only contains the hardware number.  
+The Telit responds with 'AT+GMM: ...', so the first 7 characters are ignored so that the result only contains the hardware number.  
 If there is an error, for example if the BLE device misses the hardware number response and gets the 'OK' response from the Telit which follows the hardware number, then nothing must happen and on the next timer interrupt the BLE module must try and get the hardware number again.  
 If the received hardware number did not have a problem then it is copied into the ```hn``` buffer and the ```connected``` variable is set to 2.  
 The code snippet for this section is shown below:
@@ -330,6 +330,47 @@ if connected = 1 then
         connected = 1
     end if
 end if
+```
+
+### Software Number Check (connected = 2)
+
+This section checks for the software number of the Telit.    
+The code is almost identical to the hardware number checking, other than the names of the buffers into which the result is placed, and that the 'At+GMR' command is used.  
+The code snippet is shown below:
+```python
+# If the hardware number has been received, 
+# get the software number
+if connected = 2 then 
+    # Disable RX watermarks
+    call system_endpoint_set_watermarks( 5, 0, $ff )
+
+    # Send command for the software number
+    call system_endpoint_tx( 5, 7, "AT+GMR\r" )
+    
+    # Enable the RX watermarks to get the response
+    call system_endpoint_set_watermarks( 5, 1, $ff )
+
+    # Wait for a response
+    while in_len = 0
+    end while 
+			
+    # The first test turns off echo
+    # Move the input to the software number buffer
+    memcpy( sn( 7 ), in( 2 ), 9 ) 
+			
+    # Check that the hardware number is not invalid
+    # Sometimes the Telit responds with a blank message
+    # and then 'OK'. If this happens then it gets ignored 
+    # and another attempt is made on the next interrupt
+    if memcmp( sn( 7 ), ok( 0 ), 2 ) != 1 then
+        connected = 3
+	call attributes_write( xgatt_data, 0, 17, sn( 0 : 17 ) )	
+        in_len = 0
+    else
+	# Write nothing (to flush the buffer) and try again
+	call attributes_write( xgatt_data, 0, 0, sn( 0 : 0 ) )
+	connected = 2
+    end if
 ```
 
 ##References 
