@@ -293,7 +293,7 @@ procedure check_telit_interface()
     connected = 1
 end
 ```
-### Hardware Number Check (connected = 1)
+#### Hardware Number Check (connected = 1)
 
 This code sends a request to the Telit module for its hardware number so that it can be shown to the user.  
 The 'AT+GMM' command is the command that will get the hardware number from the Telit module. Once it has been sent the BLE device waits for a response from the Telit.  
@@ -337,7 +337,7 @@ if connected = 1 then
 end if
 ```
 
-### Software Number Check (connected = 2)
+#### Software Number Check (connected = 2)
 
 This section checks for the software number of the Telit.    
 The code is almost identical to the hardware number checking, other than the names of the buffers into which the result is placed, and that the 'At+GMR' command is used.  
