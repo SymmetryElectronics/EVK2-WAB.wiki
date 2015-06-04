@@ -1,4 +1,4 @@
-This page will aim to get you familiar with all the basic commands required to use the EVK2 WAB, where you can get any required drives and download any software related to the EVK2 WAB.
+This page aims to familiarize you with all the basic commands required to use the EVK2 WAB. It also explains where you can get any required drivers and download software related to the EVK2 WAB.
 
 #Contents 
 
