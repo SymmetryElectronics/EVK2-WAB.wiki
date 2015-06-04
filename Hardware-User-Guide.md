@@ -181,6 +181,8 @@ Note: If the Telit module is connected to the BLE (4), 1 and 2 will have no effe
 |1|Move jumpers to “USB” position on EVK2. This connects the external Type B USB port to a USB-to-UART converter on the EVK2. Communication with the Telit module or Bluegiga module will still be via UART internally, but connected to PC via USB connector.|
 |2|Move jumpers to “RS232” position on EVK2|
 
+![EVK2 UART Options](https://github.com/X-Intellect/EVK2-WAB/blob/master/Images/Hardware%20Guide%20Images/EVK2%20UART%20options.png)
+
 **Select WAB communication option**  
 Note: 3, 4 and 5 are mutually exclusive options.
 
