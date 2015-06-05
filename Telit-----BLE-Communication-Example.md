@@ -467,6 +467,22 @@ if connected = 5 then
 end if 
 ```
 
+#### Query User for Number (connected = 7)
+
+This section asks the user to enter a number between 1 and 10.  
+The string that hold the question is sent over the bluetooth connection with the ```attributes_write``` function.  
+The ```connected``` variable is then set to 8 to indicate that this part is complete and that the program should be waiting for a number between 1 and 10 from the user.  
+The code snippet for this section is shown below:
+```pyhton
+# Once the cellphone number has been stored 
+# prompt the user to enter a number
+if connected = 7 then
+    connected = 8                # Set that this part is completd
+    call attributes_write( xgatt_data, 0, 18, "ENTER NUM (1-10):\n" )	
+end if 
+```
+
+### Attributes Value
 ##References 
 
 [1: Application Note : Bluetooth Smart Cable Replacement](https://www.bluegiga.com/en-US/products/ble113-bluetooth-smart-module/)
