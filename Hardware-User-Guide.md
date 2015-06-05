@@ -17,7 +17,8 @@
 
 [5 Test points](#5-test-points)  
 [6 Schematic](#6-schematic)  
-[7 References](#7-references)  
+[7 Errata](#7-errata)
+[8 References](#8-references)  
 
 ## 1 Product Overview
 This Hardware User Guide will help you to become familiar with the EVK2 WAB and its interfaces. It also explains the different hardware features of the board. This guide only concerns the EVK2 WAB and therefore it does not explain how to assemble the hardware setup with the Telit EVK2 and Bluegiga carrier board. This is covered in the EVK2 WAB Getting Started Guide (Reference [1])
@@ -274,8 +275,18 @@ On the right edge of the board is a pin header with 24 test points. The signal n
 |24|GND|Ground power line from EVK2
 
 ## 6 Schematic
+--TBD--
 
-## 7 References
+## 7 Errata
+All known hardware issues are listed below:
+
+**EVK2 WAB rev 1.0**
+
+|Date|Hardware issue|
+|----|--------------|
+|06/04/2015|None|
+
+## 8 References
 [1]   Symmetry EVK2 WAB Getting Started Guide  
 [2]   Symmetry EVK2 WAB Software User Guide, available from  
 [3]   Telit EVK2 User Guide, available from www.telit.com  
