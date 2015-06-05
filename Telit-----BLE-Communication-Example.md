@@ -378,11 +378,13 @@ if connected = 2 then
     end if
 ```
 
-### Network Connection Check
+#### Network Connection Check (connected = 3)
 
 This sections checks if the network connection on the Telit module is present.  
 The code is very similar to the hardware and software tests other than the command that's sent to the Telit.  
-The command 'AT+CREG?' is sent to the Telit module. The result is then sent over the bluetooth connection to the app to inform the user.  
+The command 'AT+CREG?' is sent to the Telit module.   
+The Telit will repond to the 'AT+CREG?' command with 'AT+CREG: 0,1' if the network is okay, hence the ```netok``` buffer holds the value '0,1' and this is compared with the end of the response from the Telit module.  
+The result is then sent over the bluetooth connection to the app to inform the user.  
 The code snippet for this section is given below:
 ```python
 # Test if there is a network connection present
@@ -406,15 +408,50 @@ if connected = 3 then
     # and another attempt is made on the next interrupt
     if memcmp( in( 7 ), netok( 0 ), 3 ) = 1 then
         connected = 4
-	call attributes_write( xgatt_data, 0, 16, "NETWORK PRESENT\n" )	
+        call attributes_write( xgatt_data, 0, 16, "NETWORK PRESENT\n" )	
     else
-	# Write nothing (to flush the buffer) and try again
-	call attributes_write( xgatt_data, 0, 11, "NO NETWORK\n" )
+        # Write nothing (to flush the buffer) and try again
+        call attributes_write( xgatt_data, 0, 11, "NO NETWORK\n" )
         connected = 3
     end if
 end if
 ```
 
+#### GPRS Network Check (connected = 4)
+
+This code tests to see if the GPRS network on the Telit module is present.  
+The code is similar and the network connection check other than that the command that is sent to the Telit module is different.  
+The command that is used to check for the presence of the GPRS network is the 'AT+CGREG?'.  
+The Telit module will respond to the 'AT+CGREG?' command with 'AT+CGREG: 0,1'. The end of the response is compared with the ```netok``` buffer to check if the GPRS network is okay.  
+The result is then sent over the blue tooth connection to inform the user of the current state of the network check.    
+The code snippet for this section is given below:
+```python
+# Check for the GPRS network
+if connected = 4 then 
+    # Disable RX watermarks
+    call system_endpoint_set_watermarks( 5, 0, $ff )
+
+    # Send command for the software number
+    call system_endpoint_tx( 5, 10, "AT+CGREG?\r" )
+    
+    # Enable the RX watermarks to get the response
+    call system_endpoint_set_watermarks( 5, 1, $ff )
+
+    # Wait for a response
+    while in_len = 0
+    end while 
+			
+    if memcmp( in( 8 ), netok( 0 ), 3 ) = 1 then
+        connected = 5
+        call attributes_write( xgatt_data, 0, 20, "GPS NETWORK PRESENT\n" )	
+        in_len = 0
+    else
+        # Write nothing (to flush the buffer) and try again 
+        call attributes_write( xgatt_data, 0, 15, "NO GPS NETWORK\n" )
+        connected = 4
+    end if
+end if
+``` 
 ##References 
 
 [1: Application Note : Bluetooth Smart Cable Replacement](https://www.bluegiga.com/en-US/products/ble113-bluetooth-smart-module/)
