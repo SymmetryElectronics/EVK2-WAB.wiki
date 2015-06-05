@@ -452,6 +452,21 @@ if connected = 4 then
     end if
 end if
 ``` 
+
+#### Query Cellphone Number (connected = 5 )
+
+This section asks the user for a cell number that it should send an SMS to.  
+The string to ask for the number is sent over the bluetooth connection and the ```connected``` variable is set to 6 indicating that this part of the initialisation is complete. The next part will get the number and store it.  
+The code snippet for this section is given below:  
+```python
+# Network and GPRS are present so
+# ask the user for a cell number
+if connected = 5 then
+    connected = 6                # Set that this part is complete
+    call attributes_write( xgatt_data, 0, 18, "ENTER CELL NUMBER\n" )
+end if 
+```
+
 ##References 
 
 [1: Application Note : Bluetooth Smart Cable Replacement](https://www.bluegiga.com/en-US/products/ble113-bluetooth-smart-module/)
