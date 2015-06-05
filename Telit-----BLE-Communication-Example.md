@@ -378,6 +378,43 @@ if connected = 2 then
     end if
 ```
 
+### Network Connection Check
+
+This sections checks if the network connection on the Telit module is present.  
+The code is very similar to the hardware and software tests other than the command that's sent to the Telit.  
+The command 'AT+CREG?' is sent to the Telit module. The result is then sent over the bluetooth connection to the app to inform the user.  
+The code snippet for this section is given below:
+```python
+# Test if there is a network connection present
+if connected = 3 then 
+    # Disable RX watermarks
+    call system_endpoint_set_watermarks( 5, 0, $ff )
+
+    # Send command for the software number
+    call system_endpoint_tx( 5, 9, "AT+CREG?\r" )
+    
+    # Enable the RX watermarks to get the response
+    call system_endpoint_set_watermarks( 5, 1, $ff )
+
+    # Wait for a response
+    while in_len = 0
+    end while 
+			
+    # Check that the hardware number is not invalid
+    # Sometimes the Telit responds with a blank message
+    # and then 'OK'. If this happens then it gets ignored 
+    # and another attempt is made on the next interrupt
+    if memcmp( in( 7 ), netok( 0 ), 3 ) = 1 then
+        connected = 4
+	call attributes_write( xgatt_data, 0, 16, "NETWORK PRESENT\n" )	
+    else
+	# Write nothing (to flush the buffer) and try again
+	call attributes_write( xgatt_data, 0, 11, "NO NETWORK\n" )
+        connected = 3
+    end if
+end if
+```
+
 ##References 
 
 [1: Application Note : Bluetooth Smart Cable Replacement](https://www.bluegiga.com/en-US/products/ble113-bluetooth-smart-module/)
