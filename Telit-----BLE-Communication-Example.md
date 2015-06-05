@@ -213,7 +213,7 @@ event system_boot( major, minor, patch, build, ll_version, protocol, hw )
 end
 ```
 
-### Hardware Soft Timer 
+### Hardware Soft Timer Event Listener
 
 The hardware_soft_timer function is executed each time the timer interrupts. It is the main function and all the checks are done in the function. The sections corresponding to the various checks will be explained in the order in which they run.
 
@@ -482,7 +482,69 @@ if connected = 7 then
 end if 
 ```
 
-### Attributes Value
+### Attributes Value Event Listener
+
+The ```attributes_value``` event listener listens for incomming messages from the Bluetooth connection, so each time the app sends a message this event listener will execute. 
+
+#### Check Event Cause
+
+The event listener first checks that the even was triggered due to a change in the ```xgatt_data``` variable in the GATT database.  
+If there was a change to the variable then the app has sent a message and it must be received.  
+The value is moved to the ```out``` buffer and the length of the ```out``` buffer is set.  
+The code snippet for this section is show below:
+```python
+# Executed when there is incoming data from a bluetooth connection
+event attributes_value( connection, reason, handle, offset, value_len, value_data )
+    # Check that the data was written to xgatt
+    if handle = xgatt_data then 
+        # Copy the data from GATT database to out variable
+        out( 0 : value_len ) = value_data( 0 : value_len )
+
+        # Copy the length
+        out_len = value_len
+    end if
+
+    # Rest of function ...
+end 
+```
+
+#### Get Cellphone Number (connected = 6)
+
+This section is executed if the program has asker the user for a cellphone number and the user has responded.  
+The received number is stored and the length of the number is saved.  
+The user is then informed that the number has been saved by sending a response over the Bluetooth connection with the ```attributes_write``` command.  
+A response is then sent to the connected device to let it know that the message is sent has been received. This is like sending an ACK.  
+The ```connected``` buffer is then set to 7 to indicate that the number has been received.  
+The code snippet for this section is shown below:
+```python
+# Executed when there is incoming data from a bluetooth connection
+event attributes_value( connection, reason, handle, offset, value_len, value_data )
+    
+    # Previous parts of event listener ...
+
+    # If the cell number has been asked for
+    if connected = 6 then
+        # Store the cell number
+        memcpy( cell( 0 ), out( 0 ), out_len )
+
+        # Set the cell buffer length
+        cell_len = out_len 
+
+        # Tell the user that the number is saved
+        call attributes_write( xgatt_data, 0, 13, "NUMBER SAVED\n" )
+		
+        # Let the device know that we have received the response
+        call attributes_user_write_response( 0, 0 )	
+
+        # Set that this stage of the testing is finished
+        connected = 7
+    end if 
+end
+```
+	
+	
+
+
 ##References 
 
 [1: Application Note : Bluetooth Smart Cable Replacement](https://www.bluegiga.com/en-US/products/ble113-bluetooth-smart-module/)
