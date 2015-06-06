@@ -5,44 +5,77 @@ __Note__: Much of the BLE relate component of the application  based on the Blue
 #Contents
 
 [Installing](#installing)  
+&nbsp;-|&nbsp;[BLE Demo App](#bluegiga-ble-demo-app)  
+&nbsp;--|&nbsp;[iOS](#ios)  
+&nbsp;--|&nbsp;[Android](#iandroid)  
+&nbsp;-|&nbsp;[Telit-Ble Example Code](#telit-bLE-communication-demo-code)  
 [Running the Example](#running-the-example)  
 [Example Code Walk-Through](#example-code-walk-through)  
 [References](#references)  
 
 #Installing
 
-To run the app you will need the [Bluegiga BLE Demo App](#bluegiga-ble-demo-app) and the [Telit BLE Communication Demo Source Code](#telit-ble-communication-demo-source-code).
+To run the app you will need the [Bluegiga BLE Demo App](#bluegiga-ble-demo-app) and the [Telit BLE Communication Demo Code](#telit-ble-communication-demo-code).
 
 ##Bluegiga BLE Demo App
-To get the app go to [BLE Cable Replacement and Heart Rate demo App for Apple iOS](https://www.bluegiga.com/en-US/products/ble113-bluetooth-smart-module/) for xCode version 5 or lower, or if you have xCode 6 you will need to get the version posted here [BLE Cable Replacement and Heart Rate demo App for Apple iOS](https://bluegiga.zendesk.com/entries/102108713-iOS-sample-application-wont-comile).
+The Bluegiga BLE Demo App is available for iOS and Android platforms. 
 
-__Note__: You will need an apple developer account to compile the source and install the application on your phone.
+###iOS
+To get the iOS app go to [BLE iOS Demo App](https://www.bluegiga.com/en-US/products/ble113-bluetooth-smart-module/) for xCode version 5 or lower, or if you have xCode 6 you will need to get the version posted here [BLE iOS Demo App](https://bluegiga.zendesk.com/entries/102108713-iOS-sample-application-wont-comile). 
 
-##Telit BLE Communication Demo Source Code
+__Note__: You will need an apple developer account to compile the source and install the application on your phone. 
 
-Next you will need the Telit Ble Communication Demo source code to install on BLE module you will have on the EVK2 WAB. This can be found in the EVK2-WAB repository at [Teli BLE Communication Demo Source Code](https://github.com/X-Intellect/EVK2-WAB/tree/master/ExampleApplications/Telit_BLE_Demo). 
+If you have a developer account, simply open the source code in xCode, connect your device, then build the example and the app will appear on your device.
 
-Once you have the source code saved in it's own folder, you are ready to install the app. 
+###Android
 
-Open the __BLE SW Update Tool__ and from the source code folder select either the __BLE112-project.bgproj__ or __BLE113-project.bgproj__ project file, depending on the BLE carrier module that you are using. Once the project file is selected, click 'Update' and you should see the following screen:
+To get the android app go to [BLE Android Demo App](https://www.bluegiga.com/en-US/products/ble113-bluetooth-smart-module/) and get the __.apk__ file. 
+
+__Note__: More to come, not working yet
+
+##Telit BLE Communication Demo Code
+
+Next you will need the Telit Ble Communication Demo code to install on BLE module connected to the EVK2 WAB. This can be found in the EVK2-WAB repository at [Telit BLE Communication Demo Code](https://github.com/X-Intellect/EVK2-WAB/tree/master/ExampleApplications/Telit_BLE_Demo). 
+
+Once you have the code downloaded and in it's own folder, you are ready to install the app. 
+
+Open the __BLE SW Update Tool__ and from the source code folder select either the __BLE112-project.bgproj__ , __BLE113-project.bgproj__ or __BLE113_256_project.bgproj__ project file, depending on the BLE carrier module that you are using. Once the project file is selected, click 'Update' and you should see the following screen:
 
 ![alt text](https://github.com/X-Intellect/EVK2-WAB/blob/master/Images/TelitBleDemo/TelitBleCompile.png)
 
 #Running the Example
 
-Once you have installed the Bluegiga BLE Demo app and the Telit Ble Communication Demo Source Code you can use the iOS app to send commands to the Telit module on the EVK2 WAB. 
+Once you have installed the Bluegiga BLE Demo app and the Telit Ble Communication Demo Code you can use the app to connect to the BLE module which communicates with the Telit module.
 
 Make sure that the EVK2 WAB is on (both LED's in the top right corner are on), and that the Telit module is on (the light in the bottom right corner is on), and that the BLE module is connected to the EVK2 WAB. 
 
-Start the Bluegiga BLE Demo app on your iOS device. The BLE module is set to advertise on boot, so you should see the __Screen 1__ below on your iOS device, allowing you to connect to the BLE device.
+Start the Bluegiga BLE Demo app on your device. The BLE module is set to advertise on boot, so you should see the __Screen 1__ below on your iOS device or __Screen 2__ on your Android device, this shows that the BLE module is advertising and can be connected to.
 
-Next select the __Bluegiga CR Demo__ from __Screen 1__ and then select the __BG Cable Replacement__ service from the list that will appear. You should then see __Screen 2__ on the iOS device:
+| Screen 1 | Screen 2 |
+|:--------:|:--------:|
+|[[https://github.com/X-Intellect/EVK2-WAB/blob/master/Images/TelitBleDemo/BLEDemo1.jpg|width=300px]] | | 
 
-Type the default command, 'AT', in the text field and press the 'Send' button. The Telit module will echo back the command you sent it followed by it's response. If everything is working correctly you should see the __Screen 3__ on the iOS device.
+Next select the __Bluegiga CR Demo__ from __Screen 1__ or __Screen 2__ and then select the __BG Cable Replacement__ service from the list that will appear. The list should look like __Screen 3__ or __Screen 4__ for the iOS and Android devices, respectively.
 
-| Screen 1 | Screen 2 | Screen 3 |
-|----------|----------|----------|
-|[[https://github.com/X-Intellect/EVK2-WAB/blob/master/Images/TelitBleDemo/BLEDemo1.jpg|width=300px]] | [[https://github.com/X-Intellect/EVK2-WAB/blob/master/Images/TelitBleDemo/BLEDemo2.jpg|width=300px]] | [[https://github.com/X-Intellect/EVK2-WAB/blob/master/Images/TelitBleDemo/BLEDemo3.jpg|width=300px]] |
+| Screen 3 | Screen 4 |
+|:--------:|:--------:|
+
+Once the __BG Cable Replacement__ service has been selected the example has begun and the BLE will send commands to the Telit module to check that the interfaces are working. The BLE module will send logs back to the app stating the current progress. Let the example run until you are asked to enter a cellphone number and your screen looks like __Screen 5__ for iOS, or __Screen 6__ for Android.
+
+| Screen 5 | Screen 6 |
+|:--------:|:--------:|
+
+Once the screen appears, enter a cellphone number. The cellphone number should be a number that you would like to receive the response SMS (ideally the number of the device you are using if it has a sim).
+
+The application should then inform you that the number has been saved. Again let the application continue until you are again prompted to input a number between 0 and 9, which will look like __Screen 7__ or __Screen 8__.
+
+| Screen 7 | Screen 8 |
+|:--------:|:--------:|
+
+Once you enter a number, the Telit module will send an SMS to the cellphone number that was set earlier and after a few seconds the SMS should be received by the device. The application will let you know that the SMS has been sent and will look like __Screen 9__ or __Screen 10__.
+
+| Screen 9 | Screen 10 |
+|:--------:|:---------:|
 
 #Example Code Walk-Through
 
