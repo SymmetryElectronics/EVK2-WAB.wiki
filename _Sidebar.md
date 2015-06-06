@@ -1,1 +1,2 @@
 [[Home]]
+[[Hardware-user-guide]]
