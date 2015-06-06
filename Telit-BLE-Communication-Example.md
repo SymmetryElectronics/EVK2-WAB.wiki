@@ -11,7 +11,7 @@ __Note__: Much of the BLE relate component of the application  based on the Blue
 &nbsp;-|&nbsp;[Telit-Ble Example Code](#telit-bLE-communication-demo-code)  
 [Running the Example](#running-the-example)  
 [Example Code Walk-Through](#example-code-walk-through)  
-&nbsp;-| [BGScrip Explanation](#bgscript-explanation)
+&nbsp;-| [BGScrip Explanation](#bgscript-explanation)  
 &nbsp;--| [Event : Connection Disconnected](#Event-connection-disconnected)  
 &nbsp:--| [Event : System Endpoint Watermark Tx ](#event-system-endpoint-watermark-tx)  
 &nbsp;--| [Event : System Endpoint Watermark Rx ](#event-system-endpoint-watermark-rx)  
