@@ -200,10 +200,13 @@ The code performs some tests of the Telit module's interfaces to check that it i
 | 4 | Test if the Telit GPRS network is working |
 | 5 | Asking the user for the cellphone number to use |
 | 6 | Getting the cellphone number and storing it |
-| 7 | Asking the user to enter a number between 1 - 10 |
-| 8 | Getting the number from the user, setting up the Telit for SMS, and sending an SMS to the stored cellphone number |
+| 7 | Asking the user to enter a number between 0 and 9 |
+| 8 | Getting the number from the user, setting the SMS buffer for sending |
+| 9 | Sending the SMS to the cellphone number |
+|10 | Finished sending the SMS, example over and application does nothing |
+|11 | Finished sending the SMS, example over and application will send messages from the app over UART from the BLE module to the Telit module |
 
-__Note:__ The code snippet comments detail the specifics of the functions so these sections will not redo that nut rather will give a general overview of what each section does.
+__Note:__ The code snippet comments detail the specifics of the functions so these sections will not redo that but rather will give a general overview of what each section does.
 
 ###System Boot Event Listener
 
@@ -504,14 +507,41 @@ end if
 
 This section asks the user to enter a number between 1 and 10.  
 The string that hold the question is sent over the bluetooth connection with the ```attributes_write``` function.  
-The ```connected``` variable is then set to 8 to indicate that this part is complete and that the program should be waiting for a number between 1 and 10 from the user.  
+The ```connected``` variable is then set to 8 to indicate that this part is complete and that the program should be waiting for a number between 0 and 9 from the user.  
 The code snippet for this section is shown below:
 ```pyhton
 # Once the cellphone number has been stored 
 # prompt the user to enter a number
 if connected = 7 then
     connected = 8                # Set that this part is completd
-    call attributes_write( xgatt_data, 0, 18, "ENTER NUM (1-10):\n" )	
+    call attributes_write( xgatt_data, 0, 18, "ENTER NUM (0-9):\n" )	
+end if 
+```
+
+#### Send SMS 
+
+This section takes sends the SMS from the Telit module to the cellphone number entered by the user.  
+The SMS buffer is send over UART from the BLE module to the Telit module. To actually send the SMS on the Telit module the Control-Z sequence is required. This is the __SUB__ character using ASCII codes and has the hex value if 1A, hence one byte with the value of 1A is send after the SMS buffer telling the Telit module to send the SMS.  
+A message is then sent to the app to inform the user that the SMS has been sent.  
+Lastly the connected variable is set to 10. This will make the application do nothing and the example will be finished. However, if the connected variable is set to __11__ here instead of 10 then any messages sent over Bluetooth from the app will be sent over UART from the BLE module to the Telit module, which will respond and the response will be show in the app.  
+The code snippet for this section is shown below:
+```python
+# If the prompt for the sms message is open on the Telit
+if connected = 9 then
+    # Disable the RX watermark
+    call system_endpoint_set_watermarks( 5, 0, $ff )
+			
+    # Send the sms and the CTRL-Z character to the Telit 
+    call system_endpoint_tx( 5, 12, sms( 0 : 12 ) )	
+    call system_endpoint_tx( 5, 1, "\x1a" )	
+
+    # Tell the user that the message has sent
+    call attributes_write( xgatt_data, 0, 9, "SMS SENT\n" )
+			
+    # Set that the sms has been sent
+    # NOTE : If you want to be able to constantly send messges to the Telit 
+    #        module after the example is finished, set connected = 11 here
+    connected = 10	
 end if 
 ```
 
