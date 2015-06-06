@@ -509,7 +509,7 @@ This section asks the user to enter a number between 1 and 10.
 The string that hold the question is sent over the bluetooth connection with the ```attributes_write``` function.  
 The ```connected``` variable is then set to 8 to indicate that this part is complete and that the program should be waiting for a number between 0 and 9 from the user.  
 The code snippet for this section is shown below:
-```pyhton
+```python
 # Once the cellphone number has been stored 
 # prompt the user to enter a number
 if connected = 7 then
@@ -518,7 +518,7 @@ if connected = 7 then
 end if 
 ```
 
-#### Send SMS 
+#### Send SMS (connected = 9) 
 
 This section takes sends the SMS from the Telit module to the cellphone number entered by the user.  
 The SMS buffer is send over UART from the BLE module to the Telit module. To actually send the SMS on the Telit module the Control-Z sequence is required. This is the __SUB__ character using ASCII codes and has the hex value if 1A, hence one byte with the value of 1A is send after the SMS buffer telling the Telit module to send the SMS.  
@@ -605,8 +605,61 @@ event attributes_value( connection, reason, handle, offset, value_len, value_dat
 end
 ```
 	
-	
+#### Get Cellnumber & Set SMS
 
+The section gets the cellphone number entered by the user, saves the number, and then sets up the relevant SMS buffers.  
+First the 'AT+CMGF=1' command is sent to the Telit module. This is because the Telit module has 2 modes of operation : 
+*  Text - Text mode allows the SMS commands such as the cellphone number and the message to be sent as text.
+* PDU - PDU mode requires the SMS commands to be sent using hex.  
+The above command sets the Telit to text mode.  
+To send an SMS using the Telit the 'AT+CMGS="cellno"' command must be sent, so the cellphone number entered by the user is added to the ```sms_comm``` buffer. Since the Telit needs the return carriage at the end of a message to register the command the return cariiage, '\r', is then sent.  
+Then the number between 0 and 9 that was entered by the user, is checked. Since the value is an ASCII character, the value is compared with $35 which is the hex value for 5. The ```sms``` buffer is then set accordingly.  
+Lastly the ```connected``` variable is set to 9, telling the rest of the program that the sms buffer has been set and that it can be sent.
+
+__Note__: It is normally easier to append the return carriage to the end of the original message, however, the BLE module can only send and receive a maximum of 20 bytes. Since the ```sms_comm``` buffer was already 20 bytes the return carriage was send after the ```sms_comm``` buffer.
+
+The code snippet for this section is shown below:
+```python
+# If the user entered a number
+if connected = 8 then 	
+    # Disable RX watermarks
+    call system_endpoint_set_watermarks( 5, 0, $ff )
+
+    # Send command to Telit telling it we want to use strings
+    call system_endpoint_tx( 5, 10, "AT+CMGF=1\r" )
+	  
+    # Define the string value of " 
+    icomma( 0 : 1 ) = $22
+
+    # Copy the cell number into the SMS command
+    memcpy( sms_comm( 9 ), cell( 0 ), cell_len ) 
+
+    # Add in the quotes (" character) around 
+    # the cellphone number
+    memcpy( sms_comm( 8  ), icomma( 0 ), 1 )			
+    memcpy( sms_comm( 19 ), icomma( 0 ), 1 )
+		
+    # Send the SMS command followed by the return carriage
+    call system_endpoint_tx( 5, 20, sms_comm( 0 : 20 ) )
+    call system_endpoint_tx( 5, 1, "\r" )
+
+    # Check what the users response to the 
+    # 0 - 9 number prompt was
+    if out( 0 : 1 ) < $35 then 
+        # Set the sms buffer
+        sms( 0 : 12 ) = "Less than 5!"		
+	
+        # Set that the sms buffer has been set
+        connected = 9
+    else
+        # Set the sms buffer
+        sms( 0 : 12 ) = "More than 5!"
+			
+        # Set that the sms buffer has been set			
+        connected = 9
+    end if	
+end if
+```
 
 ##References 
 
