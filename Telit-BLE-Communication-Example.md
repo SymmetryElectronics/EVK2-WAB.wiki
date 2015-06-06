@@ -1,6 +1,6 @@
-This page provides instructions for using the WAB board with the Bluegiga BLE Demo iOS app. 
+This page provides instructions for using the WAB board with the Bluegiga BLE Demo iOS and Android apps. It demonstrates how to use the UART connection between the Telit and BLE modules for communication, as well as how to interact with external devices from both the Telit and BLE modules. 
 
-__Note__: Much of the BLE related component of the application is based on the Bluegiga Cable Replacement App. The application note can be found at [[1](#references)].
+__Note__: Much of the BLE relate component of the application  based on the Bluegiga Cable Replacement App. The application note can be found at [[1](#references)].
 
 #Contents
 
