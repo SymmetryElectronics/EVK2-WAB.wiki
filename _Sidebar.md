@@ -1,5 +1,5 @@
 [[Home]]  
 [[Hardware-user-guide]]  
 [[Software-user-guide]]  
-[[Example Applications|EVK2-wab-example-applications]]
-*  [[Telit - BLE Communication|Telit-ble-communication-example]]
+[[Example Applications|EVK2-wab-example-applications]]  
+&nbsp;-[[Telit - BLE Communication|Telit-ble-communication-example]]
