@@ -26,7 +26,7 @@ __Note__: Much of the BLE relate component of the application  based on the Blue
         * [Hardware Number Check (connected = 1)](#hardware-number-check-connected--1)
         * [Software Number Check (connected = 2)](#software-number-check-connected--2)    
         * [Network Check (connected = 3)](#network-connection-check-connected--3)
-        * [GPRS Network Check (connected = 4)](gprs-network-check-connected--4)
+        * [GPRS Network Check (connected = 4)](#gprs-network-check-connected--4)
         * [Query Cellphone Number (connected = 5)](#query-cellphone-number-connected--5)
         * [Query User for Input Number (connected = 7)](#query-user-for-input-number-connected--7)
         * [Send SMS (connected = 9)](#send-sms-connected--9)
