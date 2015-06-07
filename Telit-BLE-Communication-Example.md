@@ -34,6 +34,7 @@ __Note__: Much of the BLE relate component of the application  based on the Blue
         * [Check Event Cause](#check-event-cause)
         * [Get Cellphone Number (connected = 6)](#get-cellphone-number-connected--6)
         * [Set SMS Buffer (connected = 8)](#set-sms-buffer-connected--8)  
+    * [Event : System Endpoint Watermark Tx ](#event-system-endpoint-watermark-tx)      
     * [Event : System Endpoint Watermark Rx ](#event-system-endpoint-watermark-rx)  
     * [Event : Attributes Status ](#event-attributes-status)  
     * [Event : Attclient Indicated](#event-attclient-indicated)  
@@ -693,16 +694,118 @@ end if
 ```
 
 ###Event Connection Disconnected
- 
+
+When the bluetooth connection between the BLE module and the device that is running the app, is lost, a disconnection event occurs. When this happens the BLE is set to start advertising again so that the app can find the BLE module.  
+The code snippet for this section is given below:
+```python
+# Executed when the connection is lost 
+event connection_disconnected( connection, reason )
+    # Disable all watermarks
+    call system_endpoint_set_watermarks( 5, 0, 0 )
+
+    # Set the device to advertise so that a connection can be re-established
+    call gap_set_mode( gap_general_discoverable, gap_undirected_connectable )
+end 
+``` 
+
 ###Event System Endpoint Watermark Tx  
 
+For transmitting data Bluegiga uses a concept called watermarks. See the Bluegiga API at [[2]#references] for how watermarks work if you do not understand the code snippets in the following two sections.
+
+The event listener is executed when data is needed to be transferred from the BLE module to the Telit module, this is when the app has sent data to the BLE module and the ```out``` buffer has data.  
+The event listener checks that the correct watermark handle (5) caused the event listener to interrupt. It then transmits whatever data is in the ```out``` buffer over UART to the Telit module.  
+If the ```connected``` variable is equal to 11 then is also sends an acknowledge to the app telling it that it has sent the data over UART to the Telit module. As described in the sections previously, ```connected``` is only set to 11 after the app has done the initialisation and interacted with the user and is an option provided so that the app can communicate with the Telit module if desired.  
+The length of the ```out``` buffer is then set to 0 so that no data will be sent over UART until new data is received from the app.  
+The code snippet for this section is given below:
+```python
+# Executed when data must be sent over UART
+event system_endpoint_watermark_tx( endpoint, size )
+    # Check that the endpoint is for UART
+    if endpoint = 5
+        # Write the data from the out variable to UART
+        call system_endpoint_tx( 5, out_len, out( 0 : out_len ) )
+
+        # Write a response to the device on the other side 
+        # of the bluetooth connection (iOS or android device)
+        # if the sending of an SMS is finished
+        if connected = 11
+            call attributes_user_write_response( 0, 0 )
+        end if 
+
+        # Reset the length of the output data to 0
+	out_len = 0
+    end if
+end 
+```
+ 
 ###Event System Endpoint Watermark Rx
-  
+
+The event listener is executed when data is available from the Telit module over UART.  
+The event listener check that the handle is correct (5) and sets the size of the received input buffer.  
+The BLE module can only receive 20 bytes of data at a time from the UART connection, so the event listener checks if the received input is larger than 20 bytes. If it is larger than 20 bytes then only the first 20 bytes are received.  
+The data from the UART is then stored in the ```in``` buffer.  
+If the ```connected``` variable is 11, indicating that the SMS has been sent and that that communication between the app and the Telit module should still be available, then the received data is written to the ```gatt_data``` variable in the GATT database which will allow the app to receive it.  
+The code snippet is given below:
+```pyhton
+# Executed when there is data available from UART
+event system_endpoint_watermark_rx( endpoint, size )
+    # If the endpoint is the UART endpoint
+    if endpoint = 5
+        # Set the length of the input data
+        in_len = size
+
+        # Since we can only have 20 bytes of data, check this
+        if in_len > 20 then 
+            # If too much data, set the length to the max amount
+            in_len = 20
+        end if 
+
+        # Disable RX watermark
+        call system_endpoint_set_watermarks( 5, 0, $ff )
+
+        # Get the data from the UART
+        call system_endpoint_rx( 5, in_len )( result, in_len, in( 0 : in_len ) )
+
+        # Write the result to the device on the other side of the bluetooth
+        # connection, if the SMS has been sent and the communication between the 
+        # app and the Telit module must not close
+        if connected = 11 then 
+            call attributes_write( xgatt_data, 0, in_len, in( 0 : in_len ) ) 
+        end if
+    end if
+end 
+```
+
 ###Event Attributes Status
+
+The event listener checks if the remote device has enabled data reception. If the remote device (the app) is not allowing data to be received then there is no point in getting the data for the Telit module as the app is not interested in the data, so the data is not important.  
+If the app changes its state and does want to receive data, then the RX watermark is enabled so that any data from the Telit module is received and shown to the app.  
+__Note__: This will only affect the operation of the app after the SMS has been sent (if ```connected = 11```. Before the SMS has been sent the watermarks are manually set to the necessary values to send or receive data to/from the Telit module so that the main intention of the example is tun successfully.  
+The code snippet is given below:
+```python
+# Executed when the device on the other side of the bluetooth connection 
+# changes its Client Characteristic Configuration value changes (the 
+# device on the other side should do this by itself)
+event attributes_status( handle, flags )
+if handle = xgatt_data then
+    if flags & 2 then
+        if connected = 11 then
+            # If the indicators are enabled : 
+            # Set the RX watermark to trigger when 1 byte is received
+            call system_endpoint_set_watermarks( 5, 1, $ff )
+        end if
+    else 
+        # If the indicators are disabled :
+        # Disable the RX watermarks
+        call system_endpoint_set_watermarks( 5, 0, $ff )
+    end if
+end if
+end
+````
   
 ###Event Attclient Indicated
 
 ##References 
 
 [1: Application Note : Bluetooth Smart Cable Replacement](https://www.bluegiga.com/en-US/products/ble113-bluetooth-smart-module/)
- 
+[2 : Bluegiga API Reference ](https://www.bluegiga.com/en-US/products/ble113-bluetooth-smart-module/) 
