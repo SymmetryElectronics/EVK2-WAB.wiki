@@ -5,18 +5,29 @@ __Note__: Much of the BLE relate component of the application  based on the Blue
 #Contents
 
 [Installing](#installing)  
-&nbsp;-|&nbsp;[BLE Demo App](#bluegiga-ble-demo-app)  
-&nbsp;--|&nbsp;[iOS](#ios)  
-&nbsp;--|&nbsp;[Android](#iandroid)  
-&nbsp;-|&nbsp;[Telit-Ble Example Code](#telit-bLE-communication-demo-code)  
+* [BLE Demo App](#bluegiga-ble-demo-app)  
+    * [iOS](#ios)  
+    * [Android](#iandroid)  
+* [Telit-Ble Example Code](#telit-bLE-communication-demo-code)
+
 [Running the Example](#running-the-example)  
-[Example Code Walk-Through](#example-code-walk-through)  
-&nbsp;-| [BGScrip Explanation](#bgscript-explanation)  
-&nbsp;--| [Event : Connection Disconnected](#Event-connection-disconnected)  
-&nbsp;--| [Event : System Endpoint Watermark Tx ](#event-system-endpoint-watermark-tx)  
-&nbsp;--| [Event : System Endpoint Watermark Rx ](#event-system-endpoint-watermark-rx)  
-&nbsp;--| [Event : Attributes Status ](#event-attributes-status)  
-&nbsp;--| [Event : Attclient Indicated](#event-attclient-indicated)  
+[Example Code Walk-Through](#example-code-walk-through)
+* [Creating the Project](#creating-the-project)
+* [Hardware Configuration](#hardware-configuration)
+* [GATT Database](#gatt-database)
+    * [Generic Access Profile](#generic-access-profile)
+    * [Cable Replacement Service](#cable-replacement-service)
+* [BGScrip Explanation](#bgscript-explanation)  
+    * [Overview](#overview)
+    * [Event : System Boot Listener](#Event-system-boot-listener)
+    * [Event : Hardware Sof Timer Listener](#Event-hardware-soft-timer-listener)
+        * [UART check (connected = 0)](#uart-connection-check-connected-=-0)
+    * [Event : Connection Disconnected](#Event-connection-disconnected)  
+    * [Event : System Endpoint Watermark Tx ](#event-system-endpoint-watermark-tx)  
+    * [Event : System Endpoint Watermark Rx ](#event-system-endpoint-watermark-rx)  
+    * [Event : Attributes Status ](#event-attributes-status)  
+    * [Event : Attclient Indicated](#event-attclient-indicated)  
+
 [References](#references)  
 
 #Installing
@@ -218,7 +229,7 @@ The code performs some tests of the Telit module's interfaces to check that it i
 
 __Note:__ The code snippet comments detail the specifics of the functions so these sections will not redo that but rather will give a general overview of what each section does.
 
-###System Boot Event Listener
+###Event System Boot Listener
 
 The system boot listener is executed when the BLE device is booted. It disables all the watermarks so that noting can be sent or received initially.  
 It then defines some of the default values for the buffers.  
@@ -259,13 +270,13 @@ event system_boot( major, minor, patch, build, ll_version, protocol, hw )
 end
 ```
 
-### Hardware Soft Timer Event Listener
+### Event Hardware Soft Timer Listener
 
 The hardware_soft_timer function is executed each time the timer interrupts. It is the main function and all the checks are done in the function. The sections corresponding to the various checks will be explained in the order in which they run.
 
 __Note:__ The checks in the function are not placed sequentially in the code. This is because sometimes a delay is require after one check has completed and before the next must begin. Placing the later check before the earlier one ensures that the later check is only executed at the next interrupt and not right after the earlier check increments the ```connected``` variable.
 
-#### UART Conenction Check (connected = 0 )
+#### UART Conenction Check (connected = 0)
 
 This code section tests if the UART connection between the BLE and Telit modules is working, and hence if the Telit module is on.  
 The BLE sends the AT command to the Telit module.  
