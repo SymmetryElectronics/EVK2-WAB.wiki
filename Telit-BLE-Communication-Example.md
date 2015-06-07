@@ -748,7 +748,7 @@ The BLE module can only receive 20 bytes of data at a time from the UART connect
 The data from the UART is then stored in the ```in``` buffer.  
 If the ```connected``` variable is 11, indicating that the SMS has been sent and that that communication between the app and the Telit module should still be available, then the received data is written to the ```gatt_data``` variable in the GATT database which will allow the app to receive it.  
 The code snippet is given below:
-```pyhton
+```python
 # Executed when there is data available from UART
 event system_endpoint_watermark_rx( endpoint, size )
     # If the endpoint is the UART endpoint
@@ -810,7 +810,7 @@ end
 The event listener is executed when the remote device (the app) acknowledges the data that was sent to it.  
 The RX watermark is then set to allow more data so that the any data that is still being received from the Telit module can be received by the BLE module and then sent to the app.  
 The code snippet is given below:
-```pyhton
+```python
 # Executed when the remote device acknowledges data reception
 event attclient_indicated( connection, attrhandle )
     if attrhandle = xgatt_data then 
