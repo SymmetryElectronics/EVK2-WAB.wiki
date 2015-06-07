@@ -21,8 +21,15 @@ __Note__: Much of the BLE relate component of the application  based on the Blue
     * [Overview](#overview)
     * [Event : System Boot Listener](#event-system-boot-listener)
     * [Event : Hardware Sof Timer Listener](eEvent-hardware-soft-timer-listener)
-        * [UART check (connected = 0)](#uart-connection-check-(connected-=-0))
-    * [Event : Connection Disconnected](#event-connection-disconnected)  
+        * [UART check (connected = 0)](#uart-connection-check-connected--0)
+            * [Check Telit Interface](#check-telit-interface-procedure)
+        * [Hardware Number Check (connected = 1)](#hardware-number-check-connected--1)
+        * [Software Number Check (connected = 2)](#software-number-check-connected--2)    
+        * [Network Check (connected = 3)](#network-connection-check-connected--3)
+        * [GPRS Network Check (connected = 4)](gprs-network-check-connected--4)
+        * [Query Cellphone Number (connected = 5)](#query-cellphone-number-connected--5)
+        * [Query User for Input Number (connected = 7)](#query-user-for-input-number-connected--7)
+        * [Send SMS (connected = 9)](#send-sms-connected--9)  
     * [Event : System Endpoint Watermark Tx ](#event-system-endpoint-watermark-tx)  
     * [Event : System Endpoint Watermark Rx ](#event-system-endpoint-watermark-rx)  
     * [Event : Attributes Status ](#event-attributes-status)  
@@ -276,8 +283,7 @@ The hardware_soft_timer function is executed each time the timer interrupts. It 
 
 __Note:__ The checks in the function are not placed sequentially in the code. This is because sometimes a delay is require after one check has completed and before the next must begin. Placing the later check before the earlier one ensures that the later check is only executed at the next interrupt and not right after the earlier check increments the ```connected``` variable.
 
-#### UART Conenction Check 
-#####connected = 0
+#### UART Connection Check (connected = 0)
 
 This code section tests if the UART connection between the BLE and Telit modules is working, and hence if the Telit module is on.  
 The BLE sends the AT command to the Telit module.  
@@ -525,9 +531,9 @@ if connected = 5 then
 end if 
 ```
 
-#### Query User for Number (connected = 7)
+#### Query User for Input Number (connected = 7)
 
-This section asks the user to enter a number between 1 and 10.  
+This section asks the user to enter a number between 0 and 9.  
 The string that hold the question is sent over the bluetooth connection with the ```attributes_write``` function.  
 The ```connected``` variable is then set to 8 to indicate that this part is complete and that the program should be waiting for a number between 0 and 9 from the user.  
 The code snippet for this section is shown below:
