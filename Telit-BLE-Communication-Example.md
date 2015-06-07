@@ -805,6 +805,23 @@ end
   
 ###Event Attclient Indicated
 
+The event listener is executed when the remote device (the app) acknowledges the data that was sent to it.  
+The RX watermark is then set to allow more data so that the any data that is still being received from the Telit module can be received by the BLE module and then sent to the app.  
+The code snippet is given below:
+```pyhton
+# Executed when the remote device acknowledges data reception
+event attclient_indicated( connection, attrhandle )
+    if attrhandle = xgatt_data then 
+         # Enable the RX watermark for 1 byte so that 
+         # more data can be received over UART
+         call system_endpoint_set_watermarks( 5, 1, $ff )
+		
+         # Reset the amount of data that was received from UART
+         in_len = 0
+    end if
+end
+```
+
 ##References 
 
 [1: Application Note : Bluetooth Smart Cable Replacement](https://www.bluegiga.com/en-US/products/ble113-bluetooth-smart-module/)
