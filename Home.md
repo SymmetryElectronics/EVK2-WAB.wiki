@@ -6,24 +6,26 @@ Welcome to the Symmetry Electronics EVK2 WAB wiki!
 
 This wiki aims to provide the latest content related to the EVK2 WAB (Wireless Add-on Board). If you have anything to add, feel free to do so. If you have any problems related to the EVK2 WAB please contact us by any of the means provided at the bottom of the page.
 
-# Overview
+## Overview
 
-## What is the EVK2 WAB?
+**What is the EVK2 WAB?**
 
-The aim of the EVK2 WAB is to allow you to easily and quickly evaluate a system using Bluetooth Low Energy (Bluetooth Smart) and Cellular technologies. 
+The EVK2 WAB (Wireless Add-on Board) adds another wireless technology to the Telit EVK2. What is a Telit EVK2, do you ask? It's Telit's main evaluation platform for all of their cellular modules. It therefore allows you to easily and quickly evaluate a system using both a Telit Cellular module and Bluetooth Low Energy (Bluetooth Smart) technologies. Why then is it not called a Bluetooth Smart Add-on Board? That's because we plan to design different carrier boards that can add other wireless technologies besides Bluetooth Smart in the future.
 
-## What the EVK2 WAB is not
+**What the EVK2 WAB is NOT**
 
-## Product Compatibility
+It is not an end product, but rather an engineering evaluation and education tool. We have made every effort to keep the examples as simple as possible, but some basic engineering and/or programming knowledge is assumed.
+
+## Product Compatibility 
 
 The EVK2 WAB is designed to work with the following products from Symmetry, Telit and Bluegiga:
 
 * __Up to Revision 1.0__:
   * __Symmetry IN-A-BOX Cellular Dev Kits__:
-    * LTE IN-A-BOX
-    * 3G IN-A-BOX
-    * EVDO IN-A-BOX
-    * 1xRTT IN-A-BOX
+    * [LTE IN-A-BOX](http://www.semiconductorstore.com/cart/pc/viewPrd.asp?idproduct=50498)
+    * [3G IN-A-BOX](http://www.semiconductorstore.com/cart/pc/viewPrd.asp?idproduct=47341)
+    * [EVDO IN-A-BOX](http://www.semiconductorstore.com/cart/pc/viewPrd.asp?idproduct=48570)
+    * [1xRTT IN-A-BOX](http://www.semiconductorstore.com/cart/pc/viewPrd.asp?idproduct=48575)
   * __Telit Products__:
     * Telit EVK2
     * Telit Interface Boards:
