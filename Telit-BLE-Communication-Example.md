@@ -20,7 +20,7 @@ __Note__: Much of the BLE relate component of the application  based on the Blue
 * [BGScrip Explanation](#bgscript-explanation)  
     * [Overview](#overview)
     * [Event : System Boot Listener](#event-system-boot-listener)
-    * [Event : Hardware Sof Timer Listener](eEvent-hardware-soft-timer-listener)
+    * [Event : Hardware Soft Timer Listener](#event-hardware-soft-timer-listener)
         * [UART check (connected = 0)](#uart-connection-check-connected--0)
             * [Check Telit Interface](#check-telit-interface-procedure)
         * [Hardware Number Check (connected = 1)](#hardware-number-check-connected--1)
@@ -485,7 +485,7 @@ if connected = 3 then
 end if
 ```
 
-#### GPRS Network Check (connected = 4)
+####GPRS Network Check (connected = 4)
 
 This code tests to see if the GPRS network on the Telit module is present.  
 The code is similar and the network connection check other than that the command that is sent to the Telit module is different.  
@@ -521,7 +521,7 @@ if connected = 4 then
 end if
 ``` 
 
-#### Query Cellphone Number (connected = 5 )
+####Query Cellphone Number (connected = 5)
 
 This section asks the user for a cell number that it should send an SMS to.  
 The string to ask for the number is sent over the bluetooth connection and the ```connected``` variable is set to 6 indicating that this part of the initialisation is complete. The next part will get the number and store it.  
