@@ -1,3 +1,6 @@
+A pdf version of this hardware guide is available here:
+--TBD--
+
 # Contents
 
 [1 Product Overview](#1-product-overview)  
