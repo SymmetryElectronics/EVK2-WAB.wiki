@@ -31,7 +31,7 @@ The EVK2 WAB is designed to work with the following products from Symmetry, Teli
     * [Telit EVK2](http://www.semiconductorstore.com/cart/pc/viewPrd.asp?idproduct=3834)
     * Telit Interface Boards:
       * CE910-DUAL Interface Board ([Aeris](http://www.semiconductorstore.com/cart/pc/viewPrd.asp?idproduct=48554), [Sprint](http://www.semiconductorstore.com/cart/pc/viewPrd.asp?idproduct=48505), [Verizon](http://www.semiconductorstore.com/cart/pc/viewPrd.asp?idproduct=48332))
-      * DE910-DUAL Interface Board (Aeris, [Sprint](http://www.semiconductorstore.com/cart/pc/viewPrd.asp?idproduct=48504), [Verizon](http://www.semiconductorstore.com/cart/pc/viewPrd.asp?idproduct=47950))
+      * DE910-DUAL Interface Board ([Aeris](http://www.semiconductorstore.com/cart/pc/viewPrd.asp?idproduct=48576), [Sprint](http://www.semiconductorstore.com/cart/pc/viewPrd.asp?idproduct=48504), [Verizon](http://www.semiconductorstore.com/cart/pc/viewPrd.asp?idproduct=47950))
       * LE910 Interface Board (All carriers)
       * [HE910 Interface Board](http://www.semiconductorstore.com/cart/pc/viewPrd.asp?idproduct=47886)
       * [GE910 Interface Board](http://www.semiconductorstore.com/cart/pc/viewPrd.asp?idproduct=48525)
