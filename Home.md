@@ -20,17 +20,18 @@ It is not an end product, but rather an engineering evaluation and education too
 
 The EVK2 WAB is designed to work with the following products from Symmetry, Telit and Bluegiga:
 
-* __Up to Revision 1.0__:
+**Up to Revision 1.0:**
+
   * __Symmetry IN-A-BOX Cellular Dev Kits__:
     * [LTE IN-A-BOX](http://www.semiconductorstore.com/cart/pc/viewPrd.asp?idproduct=50498)
     * [3G IN-A-BOX](http://www.semiconductorstore.com/cart/pc/viewPrd.asp?idproduct=47341)
     * [EVDO IN-A-BOX](http://www.semiconductorstore.com/cart/pc/viewPrd.asp?idproduct=48570)
     * [1xRTT IN-A-BOX](http://www.semiconductorstore.com/cart/pc/viewPrd.asp?idproduct=48575)
   * __Telit Products__:
-    * Telit EVK2
+    * [Telit EVK2](http://www.semiconductorstore.com/cart/pc/viewPrd.asp?idproduct=3834)
     * Telit Interface Boards:
-      * CE910-DUAL Interface Board (All carriers)
-      * DE910-DUAL Interface Board (All carriers)
+      * CE910-DUAL Interface Board ([Aeris](http://www.semiconductorstore.com/cart/pc/viewPrd.asp?idproduct=48554), [Sprint](http://www.semiconductorstore.com/cart/pc/viewPrd.asp?idproduct=48505), [Verizon](http://www.semiconductorstore.com/cart/pc/viewPrd.asp?idproduct=48332))
+      * DE910-DUAL Interface Board (Aeris, [Sprint](http://www.semiconductorstore.com/cart/pc/viewPrd.asp?idproduct=48504), [Verizon](http://www.semiconductorstore.com/cart/pc/viewPrd.asp?idproduct=47950))
       * LE910 Interface Board (All carriers)
       * HE910 Interface Board
       * GE910 Interface Board
