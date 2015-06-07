@@ -276,7 +276,8 @@ The hardware_soft_timer function is executed each time the timer interrupts. It 
 
 __Note:__ The checks in the function are not placed sequentially in the code. This is because sometimes a delay is require after one check has completed and before the next must begin. Placing the later check before the earlier one ensures that the later check is only executed at the next interrupt and not right after the earlier check increments the ```connected``` variable.
 
-#### UART Conenction Check (connected = 0)
+#### UART Conenction Check 
+#####connected = 0
 
 This code section tests if the UART connection between the BLE and Telit modules is working, and hence if the Telit module is on.  
 The BLE sends the AT command to the Telit module.  
