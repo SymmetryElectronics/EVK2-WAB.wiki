@@ -33,7 +33,7 @@ __Note__: Much of the BLE relate component of the application  based on the Blue
     * [Event : Attributes Value Listener](#event-attributes-value-listener)
         * [Check Event Cause](#check-event-cause)
         * [Get Cellphone Number (connected = 6)](#get-cellphone-number-connected--6)
-        * [Set SMS Buffer (connected = 9)](#set-sms-buffer-connected--8)  
+        * [Set SMS Buffer (connected = 8)](#set-sms-buffer-connected--8)  
     * [Event : System Endpoint Watermark Rx ](#event-system-endpoint-watermark-rx)  
     * [Event : Attributes Status ](#event-attributes-status)  
     * [Event : Attclient Indicated](#event-attclient-indicated)  
