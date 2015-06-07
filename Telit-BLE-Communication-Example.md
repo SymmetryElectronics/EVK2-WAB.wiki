@@ -59,9 +59,9 @@ If you have a developer account, simply open the source code in xCode, connect y
 
 ###Android
 
-To get the android app go to [BLE Android Demo App](https://www.bluegiga.com/en-US/products/ble113-bluetooth-smart-module/) and get the __.apk__ file. 
-
-__Note__: More to come, not working yet
+To get the android app go to [BLE Android Demo App](https://www.bluegiga.com/en-US/products/ble113-bluetooth-smart-module/) and get the __.apk__ file.  
+You will then need to go to __Settings__->__Security__ and enable __Unknown Sources__ to allow the device to install the app. You will also need to download an APK installer from the play store.  
+Once you have the ___.apk__ file, open the APK installer and install the Bluegiga App.
 
 ##Telit BLE Communication Demo Code
 
@@ -83,19 +83,19 @@ Start the Bluegiga BLE Demo app on your device. The BLE module is set to adverti
 
 | Screen 1 | Screen 2 |
 |:--------:|:--------:|
-|[[https://github.com/X-Intellect/EVK2-WAB/blob/master/Images/TelitBleDemo/Screen1.jpg|width=300px]] | | 
+|[[https://github.com/X-Intellect/EVK2-WAB/blob/master/Images/TelitBleDemo/Screen1.jpg|width=300px]] |[[https://github.com/X-Intellect/EVK2-WAB/blob/master/Images/TelitBleDemo/Screen2.jpg|width=300px]] |
 
-Next select the __Bluegiga CR Demo__ from __Screen 1__ or __Screen 2__ and then select the __BG Cable Replacement__ service from the list that will appear. The list should look like __Screen 3__ or __Screen 4__ for the iOS and Android devices, respectively.
+Next select the __Bluegiga CR Demo__ from __Screen 1__ or __Screen 2__ and then select the __BG Cable Replacement__ service, or __Unknown Service__ if using Android, from the list that will appear. The list should look like __Screen 3__ or __Screen 4__ for the iOS and Android devices, respectively.
 
 | Screen 3 | Screen 4 |
 |:--------:|:--------:|
-|[[https://github.com/X-Intellect/EVK2-WAB/blob/master/Images/TelitBleDemo/Screen3.jpg|width=300px]] | | 
+|[[https://github.com/X-Intellect/EVK2-WAB/blob/master/Images/TelitBleDemo/Screen3.jpg|width=300px]] |[[https://github.com/X-Intellect/EVK2-WAB/blob/master/Images/TelitBleDemo/Screen4.jpg|width=300px]]| 
 
 Once the __BG Cable Replacement__ service has been selected the example has begun and the BLE will send commands to the Telit module to check that the interfaces are working. The BLE module will send logs back to the app stating the current progress. Let the example run until you are asked to enter a cellphone number and your screen looks like __Screen 5__ for iOS, or __Screen 6__ for Android.
 
 | Screen 5 | Screen 6 |
 |:--------:|:--------:|
-|[[https://github.com/X-Intellect/EVK2-WAB/blob/master/Images/TelitBleDemo/Screen5.jpg|width=300px]] | | 
+|[[https://github.com/X-Intellect/EVK2-WAB/blob/master/Images/TelitBleDemo/Screen5.jpg|width=300px]] |[[https://github.com/X-Intellect/EVK2-WAB/blob/master/Images/TelitBleDemo/Screen6.jpg|width=300px]]| 
 
 Once the screen appears, enter a cellphone number. The cellphone number should be a number that you would like to receive the response SMS (ideally the number of the device you are using if it has a sim).
 
@@ -103,13 +103,13 @@ The application should then inform you that the number has been saved. Again let
 
 | Screen 7 | Screen 8 |
 |:--------:|:--------:|
-|[[https://github.com/X-Intellect/EVK2-WAB/blob/master/Images/TelitBleDemo/Screen7.jpg|width=300px]] | | 
+|[[https://github.com/X-Intellect/EVK2-WAB/blob/master/Images/TelitBleDemo/Screen7.jpg|width=300px]] |[[https://github.com/X-Intellect/EVK2-WAB/blob/master/Images/TelitBleDemo/Screen8.jpg|width=300px]] | 
 
 Once you enter a number, the Telit module will send an SMS to the cellphone number that was set earlier and after a few seconds the SMS should be received by the device. The application will let you know that the SMS has been sent and will look like __Screen 9__ or __Screen 10__.
 
 | Screen 9 | Screen 10 |
 |:--------:|:---------:|
-|[[https://github.com/X-Intellect/EVK2-WAB/blob/master/Images/TelitBleDemo/Screen9.jpg|width=300px]] | | 
+|[[https://github.com/X-Intellect/EVK2-WAB/blob/master/Images/TelitBleDemo/Screen9.jpg|width=300px]] |[[https://github.com/X-Intellect/EVK2-WAB/blob/master/Images/TelitBleDemo/Screen10.jpg|width=300px]] | 
 
 #Example Code Walk-Through
 
