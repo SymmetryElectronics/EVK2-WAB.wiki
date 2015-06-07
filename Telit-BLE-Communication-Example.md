@@ -29,8 +29,11 @@ __Note__: Much of the BLE relate component of the application  based on the Blue
         * [GPRS Network Check (connected = 4)](gprs-network-check-connected--4)
         * [Query Cellphone Number (connected = 5)](#query-cellphone-number-connected--5)
         * [Query User for Input Number (connected = 7)](#query-user-for-input-number-connected--7)
-        * [Send SMS (connected = 9)](#send-sms-connected--9)  
-    * [Event : System Endpoint Watermark Tx ](#event-system-endpoint-watermark-tx)  
+        * [Send SMS (connected = 9)](#send-sms-connected--9)
+    * [Event : Attributes Value Listener](#event-attributes-value-listener)
+        * [Check Event Cause](#check-event-cause)
+        * [Get Cellphone Number (connected = 6)](#get-cellphone-number-connected--6)
+        * [Set SMS Buffer (connected = 9)](#set-sms-buffer-connected--8)  
     * [Event : System Endpoint Watermark Rx ](#event-system-endpoint-watermark-rx)  
     * [Event : Attributes Status ](#event-attributes-status)  
     * [Event : Attclient Indicated](#event-attclient-indicated)  
@@ -573,7 +576,7 @@ if connected = 9 then
 end if 
 ```
 
-### Attributes Value Event Listener
+### Event Attributes Value Listener
 
 The ```attributes_value``` event listener listens for incomming messages from the Bluetooth connection, so each time the app sends a message this event listener will execute. 
 
@@ -633,9 +636,9 @@ event attributes_value( connection, reason, handle, offset, value_len, value_dat
 end
 ```
 	
-#### Get Cellnumber & Set SMS
+#### Set SMS Buffer (connected = 8)
 
-The section gets the cellphone number entered by the user, saves the number, and then sets up the relevant SMS buffers.  
+The section used the stored cellphone number to setup the relevant SMS buffers so that the Telit module can send them.  
 First the 'AT+CMGF=1' command is sent to the Telit module. This is because the Telit module has 2 modes of operation : 
 *  Text - Text mode allows the SMS commands such as the cellphone number and the message to be sent as text.
 * PDU - PDU mode requires the SMS commands to be sent using hex.  
