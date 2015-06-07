@@ -1,4 +1,6 @@
-This page provides instructions for using the WAB board with the Bluegiga BLE Demo iOS and Android apps. It demonstrates how to use the UART connection between the Telit and BLE modules for communication, as well as how to interact with external devices from both the Telit and BLE modules. 
+This page provides instructions for using the WAB board with the Bluegiga BLE Demo iOS and Android apps. It demonstrates how to use the UART connection between the Telit and BLE modules for communication, as well as how to interact with external devices from both the Telit and BLE modules.
+
+__Note__ : In this example the BLE module plays the role of the master and the Telit module played the role of the slave in the UART connection. It is possible to allow the Telit to play master and the BLE to play slave since both can run scripts, see **Example Coming Later** for this.
 
 __Note__: Much of the BLE relate component of the application  based on the Bluegiga Cable Replacement App. The application note can be found at [[1](#references)].
 
