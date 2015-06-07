@@ -671,6 +671,16 @@ if connected = 8 then
 end if
 ```
 
+###Event Connection Disconnected
+ 
+###Event System Endpoint Watermark Tx  
+
+###Event System Endpoint Watermark Rx
+  
+###Event Attributes Status
+  
+###Event Attclient Indicated
+
 ##References 
 
 [1: Application Note : Bluetooth Smart Cable Replacement](https://www.bluegiga.com/en-US/products/ble113-bluetooth-smart-module/)
