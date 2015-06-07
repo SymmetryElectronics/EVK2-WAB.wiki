@@ -826,5 +826,5 @@ end
 
 ##References 
 
-[1: Application Note : Bluetooth Smart Cable Replacement](https://www.bluegiga.com/en-US/products/ble113-bluetooth-smart-module/)
+[1: Application Note : Bluetooth Smart Cable Replacement](https://www.bluegiga.com/en-US/products/ble113-bluetooth-smart-module/)  
 [2 : Bluegiga API Reference ](https://www.bluegiga.com/en-US/products/ble113-bluetooth-smart-module/) 
