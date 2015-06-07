@@ -23,28 +23,30 @@ The EVK2 WAB is designed to work with the following products from Symmetry, Teli
 **Up to Revision 1.0:**
 
   * __Symmetry IN-A-BOX Cellular Dev Kits__:
-    * [LTE IN-A-BOX](http://www.semiconductorstore.com/cart/pc/viewPrd.asp?idproduct=50498)
+    * LTE IN-A-BOX([AT&T](http://www.semiconductorstore.com/cart/pc/viewPrd.asp?idproduct=50498), [Verizon with 3G](http://www.semiconductorstore.com/cart/pc/viewPrd.asp?idproduct=50497), [Verizon LTE Only](http://www.semiconductorstore.com/cart/pc/viewPrd.asp?idproduct=50655))
     * [3G IN-A-BOX](http://www.semiconductorstore.com/cart/pc/viewPrd.asp?idproduct=47341)
-    * [EVDO IN-A-BOX](http://www.semiconductorstore.com/cart/pc/viewPrd.asp?idproduct=48570)
-    * [1xRTT IN-A-BOX](http://www.semiconductorstore.com/cart/pc/viewPrd.asp?idproduct=48575)
+    * EVDO IN-A-BOX([Aeris](http://www.semiconductorstore.com/cart/pc/viewPrd.asp?idproduct=48577), [Sprint](http://www.semiconductorstore.com/cart/pc/viewPrd.asp?idproduct=48570), [Verizon](http://www.semiconductorstore.com/cart/pc/viewPrd.asp?idproduct=48571))
+    * 1xRTT IN-A-BOX([Aeris](http://www.semiconductorstore.com/cart/pc/viewPrd.asp?idproduct=48575), [Sprint](http://www.semiconductorstore.com/cart/pc/viewPrd.asp?idproduct=48568), [Verizon](http://www.semiconductorstore.com/cart/pc/viewPrd.asp?idproduct=48573))
   * __Telit Products__:
     * [Telit EVK2](http://www.semiconductorstore.com/cart/pc/viewPrd.asp?idproduct=3834)
     * Telit Interface Boards:
       * CE910-DUAL Interface Board ([Aeris](http://www.semiconductorstore.com/cart/pc/viewPrd.asp?idproduct=48554), [Sprint](http://www.semiconductorstore.com/cart/pc/viewPrd.asp?idproduct=48505), [Verizon](http://www.semiconductorstore.com/cart/pc/viewPrd.asp?idproduct=48332))
       * DE910-DUAL Interface Board ([Aeris](http://www.semiconductorstore.com/cart/pc/viewPrd.asp?idproduct=48576), [Sprint](http://www.semiconductorstore.com/cart/pc/viewPrd.asp?idproduct=48504), [Verizon](http://www.semiconductorstore.com/cart/pc/viewPrd.asp?idproduct=47950))
-      * LE910 Interface Board (All carriers)
+      * LE910 Interface Board ([AT&T](http://www.semiconductorstore.com/cart/pc/viewPrd.asp?idproduct=50104), [Verizon with 3G](http://www.semiconductorstore.com/cart/pc/viewPrd.asp?idproduct=50363), [Verizon LTE Only](http://www.semiconductorstore.com/cart/pc/viewPrd.asp?idproduct=50355), [Europe and Australia](http://www.semiconductorstore.com/cart/pc/viewPrd.asp?idproduct=50104))
       * [HE910 Interface Board](http://www.semiconductorstore.com/cart/pc/viewPrd.asp?idproduct=47886)
       * [GE910 Interface Board](http://www.semiconductorstore.com/cart/pc/viewPrd.asp?idproduct=48525)
   * __Bluegiga Products__:
     * Bluegiga Carrier Boards:
-      * BLE112-A 
-      * BLE113-A
-      * BLE112-A-M256K
-      * BLE113-A-M256K
+      * [BLE112-A](http://www.semiconductorstore.com/cart/pc/viewPrd.asp?idproduct=46652)
+      * [BLE113-A](http://www.semiconductorstore.com/cart/pc/viewPrd.asp?idproduct=48447)
+      * [BLE113-A-M256K](http://www.semiconductorstore.com/cart/pc/viewPrd.asp?idproduct=49923)
+      * [BLE121LR-A-M256K](http://www.semiconductorstore.com/cart/pc/viewPrd.asp?idproduct=50101)
+
+The Bluegiga Carrier Boards are not available for purchase separately, but are supplied with the EVK2 WAB kits as well as with the Bluegiga [DKBLE Dev kit](http://www.semiconductorstore.com/cart/pc/viewPrd.asp?idproduct=50102).
 
 __Note__: Due to the different feature support across the Bluegiga Carrier Boards some of the example applications only work with specific versions of the Bluegiga Carrier Boards. Where applicable this will be mentioned at the top of the example application documentation. You can see the current example applications at [[EVK2 WAB Example Applications]]
 
-#Getting Started 
+## Getting Started 
 
 To get started using the EVK2 WAB see the following pages: 
 
