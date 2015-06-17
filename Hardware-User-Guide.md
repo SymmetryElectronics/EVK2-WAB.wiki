@@ -27,7 +27,9 @@ A pdf version of this hardware guide is available here:
 This Hardware User Guide will help you to become familiar with the EVK2 WAB and its interfaces. It also explains the different hardware features of the board. This guide only concerns the EVK2 WAB and therefore it does not explain how to assemble the hardware setup with the Telit EVK2 and Bluegiga carrier board. This is covered in the EVK2 WAB Getting Started Guide (Reference [1])
 
 ## 2 What's on the Board
---TBD--
+
+![What's on the board](https://github.com/SymmetryElectronics/EVK2-WAB/blob/master/Images/Hardware%20Guide%20Images/Board_Features.jpg)
+
 ## 3 Interfaces
 ### 3.1 EVK2 and Telit Interface Board Connectors
 Note: See reference [3] for a complete description of the signals on the Telit EVK2 and Interface boards.
