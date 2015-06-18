@@ -1,5 +1,4 @@
-A pdf version of this hardware guide is available here:
---TBD--
+A pdf version of this hardware guide is available here: [EVK2 WAB r1.0 Schematic.pdf](https://github.com/SymmetryElectronics/EVK2-WAB/blob/master/Documents/EVK2%20WAB%20r1.0%20Schematic.pdf)
 
 # Contents
 
