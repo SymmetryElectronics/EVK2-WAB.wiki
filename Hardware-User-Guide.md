@@ -316,7 +316,7 @@ All known hardware issues are listed below:
 |06/04/2015|None|
 
 ## 8 References
-[1]   Symmetry EVK2 WAB Getting Started Guide  
+[1]   [[Symmetry EVK2 WAB Getting Started Guide|Getting-started-guide]]  
 [2]   [[Symmetry EVK2 WAB Software User Guide|Software-user-guide]]   
 [3]   Telit EVK2 User Guide, available from www.telit.com  
 [4]   Bluegiga DKBLE User Guide, available from www.bluegiga.com  
