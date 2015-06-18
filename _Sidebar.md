@@ -1,4 +1,5 @@
 [[Home]]  
+[[Getting Started Guide|Getting-started-guide]]  
 [[Hardware User Guide|Hardware-user-guide]]  
 [[Software User Guide|Software-user-guide]]  
 [[Example Applications|EVK2-wab-example-applications]]  
