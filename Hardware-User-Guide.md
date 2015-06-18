@@ -180,7 +180,7 @@ The picture below shows the correct orientation for connecting the carrier board
 [[https://github.com/SymmetryElectronics/EVK2-WAB/blob/master/Images/Hardware%20Guide%20Images/BLE%20Mount.jpg|width=400px]]
 
 ### 3.3 UART
-The diagram below shows how the Wireless Add-on Board routs UART signals between the Telit EVK2, Telit Interface board and Bluegiga modules. A variety of routing options are possible. The default configuration is number 4, where the Bluegiga module is connected to the Telit via UART. In the default configuration, the UART signals cannot be routed through the EVK2, so neither option 1 or 2 is possible. In the default configuration, either the BLE or the Telit module can be used as the host.
+The diagram below shows how the Wireless Add-on Board routs UART signals between the Telit EVK2, Telit Interface board and Bluegiga modules. A variety of routing options are possible. The default configuration is number 4, where the Bluegiga module is connected to the Telit via UART. In the default configuration, the UART signals cannot be routed through the EVK2, so neither option 1 or 2 is possible. In the default configuration, either the BLE or the Telit module can be used as the host. The following UART signals are used: TX, RX, CTS, RTS. The Telit module’s DTR line can also be connected either to the EVK2 or to a GPIO pin on the Bluegiga module.
 
 ![UART Comms Block Diagram](https://github.com/X-Intellect/EVK2-WAB/blob/master/Images/Hardware%20Guide%20Images/UART%20Comms%20block%20diagram.png)
 
@@ -204,6 +204,12 @@ Note: 3, 4 and 5 are mutually exclusive options.
 |3|Move the UART switch to the “EV <–> TE” position|
 |4|Move the UART switch to the “TE <–> BG” position (Default). In this position the RS232 and USB ports on the EVK2 board are not connected to anything and should be left unconnected. To connect a PC to the Telit module in this configuration, use the mini USB port on the Telit Interface board.|
 |5|Move the UART switch to the “EV <–> BG” position| 
+
+**Telit DTR line**
+
+The Telit module’s DTR line can be connected either to the EVK2 or to GPIO P1_6 of the Bluegiga module. This line can be used to put the Telit module into power saving mode. In the “TEL <-> BLE” position, the jumper connects the DTR line of the Telit module to the Bluegiga BLE module’s GPIO 1_6 pin. In the “TEL <-> EVK2” position the Telit module’s DTR line is connected to the EVK2 board’s UART, with can be accessed through the RS232 port. The jumper positions are shown below.
+
+[[https://github.com/SymmetryElectronics/EVK2-WAB/blob/master/Images/Hardware%20Guide%20Images/DTR.png]]
 
 ### 3.4 USB
 The WAB features a mini USB connector which can be used to connect an external host directly to the Bluegiga module’s USB interface. This USB port can only be used as a host interface to the BLE module. It cannot be used to connect peripheral devices to the BLE module. The USB interface is supported by the following Bluegiga modules:
