@@ -205,6 +205,8 @@ Note: 3, 4 and 5 are mutually exclusive options.
 |4|Move the UART switch to the “TE <–> BG” position (Default). In this position the RS232 and USB ports on the EVK2 board are not connected to anything and should be left unconnected. To connect a PC to the Telit module in this configuration, use the mini USB port on the Telit Interface board.|
 |5|Move the UART switch to the “EV <–> BG” position| 
 
+[[https://github.com/SymmetryElectronics/EVK2-WAB/blob/master/Images/Hardware%20Guide%20Images/UART%20Switch.jpg|width=210px]]
+
 **Telit DTR line**
 
 The Telit module’s DTR line can be connected either to the EVK2 or to GPIO P1_6 of the Bluegiga module. This line can be used to put the Telit module into power saving mode. In the “TEL <-> BLE” position, the jumper connects the DTR line of the Telit module to the Bluegiga BLE module’s GPIO 1_6 pin. In the “TEL <-> EVK2” position the Telit module’s DTR line is connected to the EVK2 board’s UART, with can be accessed through the RS232 port. The jumper positions are shown below.
@@ -218,11 +220,17 @@ The WAB features a mini USB connector which can be used to connect an external h
 
 Please see the EVK2 WAB Software User Guide (Reference [2) for an example on how to use this interface.
 
+[[https://github.com/SymmetryElectronics/EVK2-WAB/blob/master/Images/Hardware%20Guide%20Images/USB%20connector.jpg|width=200px]]
+
 ### 3.5 Bluegiga External Programmer
-This connector allows the user to update the firmware on the Bluegiga module using an external programmer. The external programmer is not supplied with the WAB kit, since there are other methods available to update the Bluegiga module firmware. These include using the UART, USB or over the air. For examples on updating the Bluegiga module firmware please see the EVK2 WAB Software Guide. The following external programming devices can be used with this kit:
+This connector allows the user to update the firmware on the Bluegiga module using an external programmer. The external programmer is not supplied with the WAB kit, since there are other methods available to update the Bluegiga module firmware. These include using the UART, USB or over the air. For examples on updating the Bluegiga module firmware please see the EVK2 WAB Software Guide (Reference [2]). The following external programming devices can be used with this kit:
 
 * The Bluegiga DKBLE board, available here: http://www.semiconductorstore.com/cart/pc/viewPrd.asp?idproduct=50102
 * The Texas Instruments CC Debugger available here: http://www.ti.com/tool/cc-debugger
+
+Note: The programming connector is not shrouded, so there are two possible orientations in which the female connector of the programmer can be inserted. If your programmer does not pick up the Bluegiga module, try turning the connector around. This will not cause any damage to the parts.
+
+[[https://github.com/SymmetryElectronics/EVK2-WAB/blob/master/Images/Hardware%20Guide%20Images/Ext%20prog%20connector.jpg|width=200px]]
 
 ## 4 Peripherals
 ### 4.1 Push Buttons
@@ -237,8 +245,12 @@ The board is fitted with 4 push buttons, which are connected to the Bluegiga car
 
 Button S2 is a dedicated reset button for the Bluegiga BLE module. Buttons S3, S4 and S5 are connected to GPIO pins on the BLE module and can be configured by the module firmware. The buttons are Normally Open and when pressed pull the respective GPIO pin low. 
 
+[[https://github.com/SymmetryElectronics/EVK2-WAB/blob/master/Images/Hardware%20Guide%20Images/Buttons.jpg|width=150px]]
+
 ### 4.2 Potentiometer
-Bluegiga BLE modules feature an onboard analog to digital converter (ADC). For specifications on the ADC please consult the relevant Bluegiga module datasheet. A potentiometer (R8) is connected to a simple OpAmp buffer to provide a variable input voltage to the ADC for testing.  In order to use the potentiometer circuit, the switch labeled “POT” (S1) should be set to the “ON” position as shown in the picture below. 
+Bluegiga BLE modules feature an onboard analog to digital converter (ADC). For specifications on the ADC please consult the relevant Bluegiga module datasheet. A potentiometer (R8) is connected to a simple OpAmp buffer to provide a variable input voltage to the ADC for testing.  In order to use the potentiometer circuit, the switch labeled “POT” (S1) should be set to the “ON” position as shown below. The potentiometer is located in the top left corner of the board. It has a low accuracy and should not be used for applications where precise control of the ADC value is desired.
+
+[[https://github.com/SymmetryElectronics/EVK2-WAB/blob/master/Images/Hardware%20Guide%20Images/POT.png]]
 
 ### 4.3 Temperature sensor
 The EVK2 WAB has the following high accuracy temperature sensor connected to the BLE module I2C interface:
@@ -257,6 +269,8 @@ A 2Mbit AMIC flash memory IC is connected to the SPI interface of the Bluegiga m
 * It is available here: http://www.semiconductorstore.com/cart/pc/viewPrd.asp?idproduct=43645
 
 To use the flash memory, the switch labeled “EXT FLASH” should be set to the “ON” position as shown in the picture below.
+
+[[https://github.com/SymmetryElectronics/EVK2-WAB/blob/master/Images/Hardware%20Guide%20Images/Ext%20Flash%20Switch.jpg|width=120px]]
 
 ## 5 Test points
 On the right edge of the board is a pin header with 24 test points. The signal names are included on the silkscreen.
