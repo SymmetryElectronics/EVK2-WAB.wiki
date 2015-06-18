@@ -1,6 +1,6 @@
 [[Home]]  
-[[Hardware-user-guide]]  
-[[Software-user-guide]]  
+[[Hardware User Guide|Hardware-user-guide]]  
+[[Software User Guide|Software-user-guide]]  
 [[Example Applications|EVK2-wab-example-applications]]  
 &nbsp;-&nbsp;[[Telit-BLE Communication|Telit-ble-communication-example]]  
 &nbsp;-&nbsp;[[ADC-Potentiometer|Adc-potentiometer example]]
