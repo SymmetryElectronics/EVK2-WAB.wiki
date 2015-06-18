@@ -1,4 +1,4 @@
-A pdf version of this hardware guide is available here: [EVK2 WAB r1.0 Schematic.pdf](https://github.com/SymmetryElectronics/EVK2-WAB/blob/master/Documents/EVK2%20WAB%20r1.0%20Schematic.pdf)
+A pdf version of this hardware guide is available here: --TBD--
 
 # Contents
 
@@ -304,7 +304,7 @@ On the right edge of the board is a pin header with 24 test points. The signal n
 |24|GND|Ground power line from EVK2
 
 ## 6 Schematic
---TBD--
+[[EVK2 WAB r1.0 Schematic.pdf|https://github.com/SymmetryElectronics/EVK2-WAB/blob/master/Documents/EVK2%20WAB%20r1.0%20Schematic.pdf]]
 
 ## 7 Errata
 All known hardware issues are listed below:
