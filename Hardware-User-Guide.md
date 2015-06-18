@@ -177,6 +177,8 @@ Note: The BLE Carrier Boards are designed by Bluegiga, a Silicon Labs company. F
 **Connecting the Carrier Board**  
 The picture below shows the correct orientation for connecting the carrier board to the EVK2 WAB.
 
+![Connecting the Carrier Board](https://github.com/SymmetryElectronics/EVK2-WAB/blob/master/Images/Hardware%20Guide%20Images/BLE%20Mount.jpg)
+
 ### 3.3 UART
 The diagram below shows how the Wireless Add-on Board routs UART signals between the Telit EVK2, Telit Interface board and Bluegiga modules. A variety of routing options are possible. The default configuration is number 4, where the Bluegiga module is connected to the Telit via UART. In the default configuration, the UART signals cannot be routed through the EVK2, so neither option 1 or 2 is possible. In the default configuration, either the BLE or the Telit module can be used as the host.
 
