@@ -74,7 +74,7 @@ end
 
 This event is executed each time the timer causes an interrupt. The handle is checked to make sure that the correct timer caused the interrupt. If the correct timer caused the interrupt then the **hardware_adc_result** even is called to read the ADC.
 
-``python 
+```python 
 event hardware_soft_timer(handle)
 
 	# Make sure that the correct timer 
