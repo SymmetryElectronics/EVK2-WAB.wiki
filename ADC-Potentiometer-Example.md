@@ -75,6 +75,7 @@ end
 This event is executed each time the timer causes an interrupt. The handle is checked to make sure that the correct timer caused the interrupt. If the correct timer caused the interrupt then the **hardware_adc_result** even is called to read the ADC.
 
 ```python 
+# Timer event listener
 event hardware_soft_timer(handle)
 
 	# Make sure that the correct timer 
@@ -89,14 +90,48 @@ event hardware_soft_timer(handle)
 		# Arg 1 : Input      : Using analog input 6 
 		# Arg 2 : Decimation : 3 (12 Bit resolution)
 		# Arg 3 : Reference  : 0 (1.24V internal reference) 
-		#
-		# note : result will be 16 bits stored in msb and must be shifted 
-		#        to be on the range [-2048, 2048].
-		#        this must then be converted to the range [0, 100] to display
-		#        the percentage of the potentiometer
 		call hardware_adc_read(6, 3, 0)
 	end if 	
 end
 ```
 
 ## Event Hardware ADC result
+
+```python 
+event hardware_adc_result(input, value)
+	
+	# The result will be 16 bits stored left aligned and must be shifted 
+	# to the right by 4 bits to be on the range [-2048, 2048].
+	# 
+	# This must then be converted to the range [0, 4096] for display
+	voltage =  ( value >> 4 ) + 2048 
+
+	# If thousands are less than 100, make thousands 0
+	if voltage < 1000 then 
+		thousands = 0
+	else 
+		thousands = voltage / 1000 
+	end if 	
+
+	# Get decimals from 0 - 4096 format
+	hundreds  = ( voltage - ( thousands * 1000 ) ) / 100 
+    tens      = ( voltage - ( thousands * 1000 + hundreds * 100 ) ) / 10 
+    ones      =   voltage - ( thousands * 1000 + hundreds * 100 + tens * 10 )  
+
+	if voltage > 4096 then 
+		# Check that the voltage isn't out of range
+		thousands = 0 
+	end if 
+
+	# Convert to asci
+	result( 0 : 1 ) = thousands + 48
+	result( 1 : 1 ) = hundreds + 48
+	result( 2 : 1 ) = tens + 48
+    result( 3 : 1 ) = ones +48
+
+	# Write the voltage value to the UART connection
+	call system_endpoint_tx( 5, 12, "Pot value : " )
+	call system_endpoint_tx( 5, 4, result( 0 : 4 ) )
+	call system_endpoint_tx( 5, 2, "\n\r" )
+end
+```
