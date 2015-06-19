@@ -8,7 +8,7 @@ __Note__: It would be useful to have the Bluegiga API if you don't already have 
 * [Code Walk-through](#code-walk-through)
   * [Variables](#variables)
   * [Event : System Boot Listener](#event-system-boot-listener)
-  * [Event : Hardware Soft Timer](#event-hardware-set-soft-timer)
+  * [Event : Hardware Soft Timer](#event-hardware-soft-timer)
   * [Event : Hardware ADC Result](#event-hardware-adc-result)
 
 # Using The Example
@@ -96,6 +96,22 @@ end
 ```
 
 ## Event Hardware ADC result
+
+This event is executed each time the timer causes an interrupt. For this example the ADC is configured to use 12 bits, and these are left aligned, which is 
+
+|Register 0 (Bits 9 - 16)| Register 1 (Bits 0 - 8)|
+|:----------------------:|:----------------------:|
+| 00000000 | 0000xxxx|
+
+Where the 0's could be a O or 1 and are the actual data, and the x's are the unused bits. This must be right shifted by 4 bits for better resolution to become 
+
+|Register 0 (Bits 9 - 16)| Register 1 (Bits 0 - 8)|
+|:----------------------:|:----------------------:|
+| xxxx0000 | 00000000 |
+
+Which has a range of [-2048, 2048] so we add 2048 to make the range [0, 4096].
+
+The values of the thousands, hundreds, tens, and ones positions are then extracted and each stored as a variable. The thousands variable is checked as occasionally it reads as > 4 when it is 0. The values are then converted to the appropriate ASCII code and the result is send to the UART connection for display.
 
 ```python 
 event hardware_adc_result(input, value)
