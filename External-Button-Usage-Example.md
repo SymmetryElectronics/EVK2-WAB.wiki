@@ -67,7 +67,7 @@ event system_boot(major, minor, patch, build, ll_version, protocol_version, hw)
 This event is executed each time S3 or S4 on the EVK WAB is pressed.  
 The event listener checks that PORT 0 caused the interrupt. If it did then the __message__ buffer is set to hold the string __"BUTTON PRESSED"__, otherwise it is set to an empty string. The message is then sent over UART to the PC.
 
-```
+```python
 event hardware_io_port_status(delta, port, irq, state)
 
 	# Check that PORT 0 caused the interrupt
