@@ -60,6 +60,7 @@ event system_boot(major, minor, patch, build, ll_version, protocol_version, hw)
 
     # Disable watermarks
     call system_endpoint_set_watermarks( 5, 0, 0 )
+end
 ```
 
 ## Event Hardware IO Port Status
