@@ -7,6 +7,9 @@ This page explains the external buttons example for the EVK WAB. Each time S3 or
   * [WAB Setup](#wab-setup)
   * [Running the Example](#running-the-example)
 * [Code Walk-through](#code-walk-through)
+  * [Variables](#variables)
+  * [Event : System Boot Listener](#event-system-boot-listener)
+  * [Event : Hardware IO Port Status](#event-hardware-io-port-status)
 
 # Using the Example
 
@@ -35,3 +38,9 @@ Once the above two steps are complete the example can be run. The example would 
 |Serial Communication Program screen after a button is pressed|
 
 # Code Walk-through 
+
+## Variables
+
+## Event System Boot Listener
+
+## Event Hardware IO Port Status
