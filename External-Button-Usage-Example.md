@@ -72,8 +72,8 @@ event hardware_io_port_status(delta, port, irq, state)
 
 	# Check that PORT 0 caused the interrupt
 	if port = 0 then 
-	    # Set message buffer
-	    message( 0 : 16 ) = "BUTTON PRESSED\n\r"
+            # Set message buffer
+            message( 0 : 16 ) = "BUTTON PRESSED\n\r"
         else 
             # Set message buffer to empty
             message( 0 : 16 ) = "                "
