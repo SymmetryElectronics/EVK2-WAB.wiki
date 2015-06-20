@@ -4,4 +4,5 @@
 [[Software User Guide|Software-user-guide]]  
 [[Example Applications|EVK2-wab-example-applications]]  
 &nbsp;-&nbsp;[[Telit-BLE Communication|Telit-ble-communication-example]]  
-&nbsp;-&nbsp;[[ADC-Potentiometer|Adc-potentiometer example]]
+&nbsp;-&nbsp;[[ADC-Potentiometer|Adc-potentiometer example]]  
+&nbsp;-&nbsp;[[OTA-Update|Ble-ota-firmware-update-example]]
