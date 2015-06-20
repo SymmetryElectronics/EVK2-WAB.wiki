@@ -41,6 +41,45 @@ Once the above two steps are complete the example can be run. The example would 
 
 ## Variables
 
+The is only one global variable used for this example, its purpose is shown below.
+
+|Variable|Puspose|
+|:------:|:-----:|
+|message|Buffer that holds the message to send over UART|
+
 ## Event System Boot Listener
 
+This event is executed when the BLE module boots. First PINS 0 and 1 from PORT 0 are set to inputs, as these are the pins on the BLE module which are connected to S3 and S4. S5 is connected to PORT 2, which cannot be configured to enable interrupts, hence it is not used for this example. Watermarks are then disabled so no interrupts can be triggered from the UART RX or TX.
+
+```python 
+event system_boot(major, minor, patch, build, ll_version, protocol_version, hw)
+	
+    # Enable IO interrupts from PORT 0 PINs 0 and 1 
+    # which are S3 and S4 on the WAB, respectively
+    call hardware_io_port_config_irq( 0, $3, 0 )
+
+    # Disable watermarks
+    call system_endpoint_set_watermarks( 5, 0, 0 )
+```
+
 ## Event Hardware IO Port Status
+
+This event is executed each time S3 or S4 on the EVK WAB is pressed.  
+The event listener checks that PORT 0 caused the interrupt. If it did then the __message__ buffer is set to hold the string __"BUTTON PRESSED"__, otherwise it is set to an empty string. The message is then sent over UART to the PC.
+
+```
+event hardware_io_port_status(delta, port, irq, state)
+
+	# Check that PORT 0 caused the interrupt
+	if port = 0 then 
+	    # Set message buffer
+	    message( 0 : 16 ) = "BUTTON PRESSED\n\r"
+        else 
+            # Set message buffer to empty
+            message( 0 : 16 ) = "                "
+	end if 
+
+	# Send the message over uart (uart 1 as per hardware settings)
+	call system_endpoint_tx( 5, 16, message( 0 : 16 ) )
+end
+```
