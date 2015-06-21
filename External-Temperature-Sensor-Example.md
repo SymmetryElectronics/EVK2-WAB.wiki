@@ -41,16 +41,16 @@ The global variables used in the Bluegiga BGScript are shown below, along with t
 
 |Variable|Purpose|
 |:------:|:-----:|
-|connected||
-|ret_written||
-|ret_result||
-|ret_data_len||
-|ret_data_data||
-|data1||
-|data2||
-|a||
-|b||
-|c||
-|d||
-|addr||
-|tmp||
+|connected| Status of the bluetooth connection |
+|ret_written| Number of bytes written from I2C write call |
+|ret_result| Result code from I2C read call |
+|ret_data_len| Length from I2C read call |
+|ret_data_data| Measurement data from I2C read call |
+|data1| Temporary variable used for calculations |
+|data2| Temporary variable used for calculations |
+|a| Tens ASCII variable for the temperature |
+|b| Ones ASCII variable for the temperature |
+|c| Ones decimal ASCII variable for the temperature |
+|d| Tens decimal ASCII variable for the temperature |
+|addr| For local BT address |
+|tmp| Temporary variable for calculations | 
