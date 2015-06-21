@@ -15,7 +15,8 @@ This example can be used with either bluetooth or with UART, each will be explai
 
 To use the example with the UART connection, perform the following steps:
 
-* Compile the 
+* Compile the [I2C_Temp_Sensor_Demo](https://github.com/SymmetryElectronics/EVK2-WAB/tree/master/ExampleApplications) example for the BLE module from the repository. If you don't know how to compile for the BLE module see the [[Software User Guide]].
+ 
 
 | ![alt text](https://github.com/SymmetryElectronics/EVK2-WAB/blob/master/Images/TempSensorDemo/Temp.png) |
 |:--:|
