@@ -11,7 +11,7 @@ __Note__: Please consult the [[Hardware User Guide]] and [[Software User Guide]]
 The latest example applications provided by the Symmetry team are, the bracketed list at the end of the example name are the interfaces that are demonstrated by the example:
 
 * [[Telit-BLE Communication Example]] [UART]
-* External Temperature Sensor Example [I2C]
+* [[External Temperature Sensor Example]] [I2C, UART, External Temp Sensor]
 * [[External Button Usage Example]] [External Buttons, UART]
 * [[ADC-Potentiometer Example]] [ADC, Potentiometer, UART]
 * [[BLE OTA Firmware Update Example]] [External Flash]
