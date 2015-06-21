@@ -13,6 +13,15 @@ This example can be used with either bluetooth or with UART, each will be explai
 
 ## UART to PC
 
+To use the example with the UART connection, perform the following steps:
+
+* Compile the 
+
+| ![alt text](https://github.com/SymmetryElectronics/EVK2-WAB/blob/master/Images/TempSensorDemo/Temp.png) |
+|:--:|
+|Screenshot of the external temperature sensor output example for the WAB board|
+
+
 ## Bluetooth to Cellphone/Tablet
 
 # Code Walk-through
