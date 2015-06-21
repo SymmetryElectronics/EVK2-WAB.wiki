@@ -57,8 +57,32 @@ The global variables used in the Bluegiga BGScript are shown below, along with t
 
 ## Event System Boot Listener
 
-This event is executed when the BLE module is booted (after compilation or when the BLE RESET button (S2) is pressed).  
-The event listener gets the local BT address and writes it to the GATT database.  
-It then sets the BLE module to advertise and allows pairing so that the device can be connected to.  
-A timer is set to cause an interrupt every second so that the temperature can be updated (this can be changed by modifying the first argument of the **hardware_set_soft_timer** function.  
+This event is executed when the BLE module is booted (after compilation or when the BLE RESET button (S2) is pressed). The event listener gets the local BT address and writes it to the GATT database. It then sets the BLE module to advertise and allows pairing so that the device can be connected to.
+A timer is set to cause an interrupt every second so that the temperature can be updated (this can be changed by modifying the first argument of the **hardware_set_soft_timer** function.
 Output is then sent to the UART connection to display that the set up is complete.
+
+```python
+event system_boot(major, minor, patch, build, ll_version, protocol, hw)
+	
+    # Get local BT address
+    call system_address_get( )( addr( 0 : 6 ) )
+	
+    # Write BT address to DI service serial number string
+    call attributes_write( xgatt_dis_2a25, 0, 6, addr( 0 : 5) )
+
+    # Set device to advertisement mode and allow undirected connections
+    call gap_set_mode( gap_general_discoverable, gap_undirected_connectable )
+	
+    # Allow pairing
+    call sm_set_bondable_mode( 1 )
+	
+    # Set timer to periodically create an interrupt with interval of 1s
+    call hardware_set_soft_timer( 32768, 0, 0 )
+
+    # DEBUG UART OUTPUT: welcome message
+    call system_endpoint_tx( system_endpoint_uart1, 27, "\r\n=======================\r\n" )
+    call system_endpoint_tx( system_endpoint_uart1, 28, "I2C Temperature test ready\r\n" )	
+end
+```
+
+## Event Hardware Soft Timer Listener
