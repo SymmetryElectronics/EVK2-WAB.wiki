@@ -88,4 +88,6 @@ event system_boot(major, minor, patch, build, ll_version, protocol, hw)
 end
 ```
 
-## Event Hardware Soft Timer Listener
+## Event Hardware Soft Timer
+
+## Event Connection Disconnected
