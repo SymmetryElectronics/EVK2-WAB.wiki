@@ -9,6 +9,8 @@ This page provides instructions for using the external temperature sensor ([MCP9
   * [Variables](#variables)
   * [Event : System Boot Listener](#event-system-boot-listener)
   * [Event : Hardware Soft Timer](#event-hardware-soft-timer)
+    * [Temp Sensor Configuration](#configuration)
+    * [Reading and Displaying Temperature](#reading-and-displaying)
   * [Event : Connection Disconnected](#event-connection-disconnected)
 
 # Using the Example
@@ -90,13 +92,13 @@ end
 
 ## Event Hardware Soft Timer
 
-The I2C address to use for the temperature sensor is set in hardware by the WAB and is 1001000, or 90 in hex. 
+The I2C address to use for the temperature sensor is set in hardware by the WAB and is 1001000 (binary), or 90 (hex). 
 
 ###Configuration
 
 First the temperature sensor is configured. Page 18 of the datasheet for the MCP9801 explains the configuration. The configuration address is 00000001 (binary) or 01 (hex). We want to use 12 bits which means bits 5 and 6 must be high and we must write 0110000 (binary) or 60 (hex) to the configuration address. The temperature sensor is then configured to use 12 bits.
 
-# Reading and Displaying
+### Reading and Displaying
 
 Once the temperature sensor has been configured, it can be read from. This process is explained on page 17 of the MCP9801 datasheet. First 0000000 (binary) is written to the MCP9801 to tell it what we want the ambient temperature. Then 2 bytes are read from the MCP which are the 12 bits representing the temperature. As they are 12 bits, they are converted to an integer, and then stored as a float. The float result is then written to the GATT database so that it can be seen on the device connected via bluetooth. The float results is then converted to ASCII so that is can be sent over UART and displayed on the PC's serial communication program. 
 
