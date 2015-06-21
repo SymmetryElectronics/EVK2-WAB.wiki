@@ -54,3 +54,11 @@ The global variables used in the Bluegiga BGScript are shown below, along with t
 |d| Tens decimal ASCII variable for the temperature |
 |addr| For local BT address |
 |tmp| Temporary variable for calculations | 
+
+## Event System Boot Listener
+
+This event is executed when the BLE module is booted (after compilation or when the BLE RESET button (S2) is pressed).  
+The event listener gets the local BT address and writes it to the GATT database.  
+It then sets the BLE module to advertise and allows pairing so that the device can be connected to.  
+A timer is set to cause an interrupt every second so that the temperature can be updated (this can be changed by modifying the first argument of the **hardware_set_soft_timer** function.  
+Output is then sent to the UART connection to display that the set up is complete.
