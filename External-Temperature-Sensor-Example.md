@@ -21,6 +21,7 @@ To use the example with the UART connection, perform the following steps:
 |:--:|
 |Screenshot of the external temperature sensor output example for the WAB board|
 
+__Note__: Depending on the serial communication program you are using, the degree symbol may not appear correctly (as in the example image above).
 
 ## Bluetooth to Cellphone/Tablet
 
