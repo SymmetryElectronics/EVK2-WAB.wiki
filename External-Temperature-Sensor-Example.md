@@ -90,4 +90,56 @@ end
 
 ## Event Hardware Soft Timer
 
+```python
+event hardware_soft_timer(handle)
+        
+	# Set up the temp sensor to 12 bit resolution
+	call hardware_i2c_write( $90, 1, 2, "\x01\x60" )( ret_written )
+		
+	# Read Temperature
+	call hardware_i2c_write( $90, 1, 1, "\x00" )( ret_written )
+    call hardware_i2c_read( $90, 1, 2 ) (ret_result, ret_data_len, ret_data_data( 0 : ret_data_len ) )
+ 
+	# Convert Temp to integer * 10
+	data1 = ret_data_data( 0 : 1 ) * 100
+	data2 = (ret_data_data( 1 : 1 ) >> 4) * 100 / 16
+
+	# Add data components
+	data1 = data1 + data2
+		
+	# Set as float
+	tmp( 1 : 4 ) = float( data1, -2 )
+		
+	# Write the temperature information to the GATT database
+	call attributes_write( xgatt_htm_2a1c, 0, 5, tmp( 0 : 5 ) )
+		
+	# Extract decimals from (integer * 100) format		# 24.86 (example)
+	a = (data1 / 1000)								    # 2X.X
+	b = (data1 / 100) - (a*10)						    # X4.X
+	c = (data1 / 10)  - (a*100) - (b*10)		 	    # XX.8
+	d = (data1)		  - (a*1000)- (b*100) - c*10	    # XX.X6
+		
+	# Convert to ASCII for display via UART
+	string( 0 : 1 ) = a + 48
+	string( 1 : 1 ) = b + 48
+	string( 2 : 1 ) = "."
+	string( 3 : 1 ) = c + 48
+	string( 4 : 1 ) = d + 48
+	string( 5 : 1 ) = " "
+	string( 6 : 1 ) = 248		# degree symbol
+	string( 7 : 1 ) = "C"
+		
+	call system_endpoint_tx( system_endpoint_uart1, 6, "Temp: " )
+	call system_endpoint_tx( system_endpoint_uart1, 8, string( 0 : 8 ) )
+	call system_endpoint_tx( system_endpoint_uart1, 4, "\r\n\r\n" )
+end
+```
+
 ## Event Connection Disconnected
+
+```python
+event connection_disconnected(handle, result)
+    # In case of disconnect, return to advertisement mode
+    call gap_set_mode( gap_general_discoverable,gap_undirected_connectable )
+end
+```
