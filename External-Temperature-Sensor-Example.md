@@ -137,6 +137,8 @@ end
 
 ## Event Connection Disconnected
 
+This event is executed if the connection to the bluetooth device (cellphone/tablet) is lost. The BLE module is then set to start advertising again so that the connection can be re-established.
+
 ```python
 event connection_disconnected(handle, result)
     # In case of disconnect, return to advertisement mode
