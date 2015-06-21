@@ -13,6 +13,6 @@ This example can be used with either bluetooth or with UART, each will be explai
 
 ## UART to PC
 
-## Bluetooth to Callphone/Tablet
+## Bluetooth to Cellphone/Tablet
 
 # Code Walk-through
