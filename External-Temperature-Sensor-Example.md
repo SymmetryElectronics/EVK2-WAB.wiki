@@ -7,6 +7,9 @@ This page provides instructions for using the external temperature sensor ([MCP9
   * [Bluetooth to Cellphone/Tablet](#bluetooth-to-cellphonetablet)
 * [Code Walk-through](#code-walk-through)
   * [Variables](#variables)
+  * [Event : System Boot Listener](#event-system-boot-listener)
+  * [Event : Hardware Soft Timer](#event-hardware-soft-timer)
+  * [Event : Connection Disconnected](#event-connection-disconnected)
 
 # Using the Example
 
