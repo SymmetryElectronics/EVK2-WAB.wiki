@@ -6,6 +6,7 @@ This page provides instructions for using the external temperature sensor ([MCP9
   * [UART to PC](#uart-to-pc)
   * [Bluetooth to Cellphone/Tablet](#bluetooth-to-cellphonetablet)
 * [Code Walk-through](#code-walk-through)
+  * [Variables](#variables)
 
 # Using the Example
 
@@ -33,3 +34,23 @@ __Note__: Depending on the serial communication program you are using, the degre
 ## Bluetooth to Cellphone/Tablet
 
 # Code Walk-through
+
+## Variables
+
+The global variables used in the Bluegiga BGScript are shown below, along with their purpose.
+
+|Variable|Purpose|
+|:------:|:-----:|
+|connected||
+|ret_written||
+|ret_result||
+|ret_data_len||
+|ret_data_data||
+|data1||
+|data2||
+|a||
+|b||
+|c||
+|d||
+|addr||
+|tmp||
