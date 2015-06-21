@@ -4,7 +4,7 @@ This page provides instructions for using the external temperature sensor ([MCP9
 
 * [Using the Example](#using-the-example)
   * [UART to PC](#uart-to-pc)
-  * [Bluetooth to Cellphone/Tablet](#bluetooth-to-cellphone/tablet)
+  * [Bluetooth to Cellphone/Tablet](#bluetooth-to-cellphonetablet)
 * [Code Walk-through](#code-walk-through)
 
 # Using the Example
