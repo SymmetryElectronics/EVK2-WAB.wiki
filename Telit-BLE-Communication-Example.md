@@ -693,10 +693,9 @@ end
 The section used the stored cellphone number to setup the relevant SMS buffers so that the Telit module can send them.  
 First the ```setup_sms``` procedure is called to do the SMS initialization (the details of the procedure are shown below). Then if the ```use_rssi = 1``` the input from the user is stored in a temporary variable, since it is ASCII, which is converted to an integer by the ```rssi_convert``` procedure (details below). The ```sms``` buffer is then set.
   
-Then the number between 0 and 9 that was entered by the user, is checked. Since the value is an ASCII character, the value is compared with $35 which is the hex value for 5. The ```sms``` buffer is then set accordingly.  
+If ```use_rssi = 0``` then the number between 0 and 9 that was entered by the user is checked. Since the value is an ASCII character, the value is compared with $35 which is the hex value for 5. The ```sms``` buffer is then set accordingly.  
 Lastly the ```connected``` variable is set to 9, telling the rest of the program that the sms buffer has been set and that it can be sent.
 
-__Note__: It is normally easier to append the return carriage to the end of the original message, however, the BLE module can only send and receive a maximum of 20 bytes. Since the ```sms_comm``` buffer was already 20 bytes the return carriage was send after the ```sms_comm``` buffer.
 
 The code snippet for this section is shown below:
 ```python
@@ -741,11 +740,14 @@ end if
 
 ####Setup SMS Procedure
 
-First the 'AT+CMGF=1' command is sent to the Telit module. This is because the Telit module has 2 modes of operation : 
+First the 'AT+CMGF=1' command is sent to the Telit module to set it to text mode. This is because the Telit module has 2 modes of operation : 
 *  Text - Text mode allows the SMS commands such as the cellphone number and the message to be sent as text.
 * PDU - PDU mode requires the SMS commands to be sent using hex.  
-The above command sets the Telit to text mode.  
+  
 To send an SMS using the Telit the 'AT+CMGS="cellno"' command must be sent, so the cellphone number entered by the user is added to the ```sms_comm``` buffer. Since the Telit needs the return carriage at the end of a message to register the command the return cariiage, '\r', is then sent.  
+
+__Note__: It is normally easier to append the return carriage to the end of the original message, however, the BLE module can only send and receive a maximum of 20 bytes. Since the ```sms_comm``` buffer was already 20 bytes the return carriage was send after the ```sms_comm``` buffer.
+
 The code snippet is given below:
 ```pyhton
 # Procedure for setting up the SMS message 
@@ -774,6 +776,41 @@ procedure setup_sms()
 end 
 ```
 
+####RSSI convert Procedure
+
+The value received from the user's device is a 2 byte ASCII string which holds the number entered. This must be converted to a representation that can be understood by the BLE module. The BLE module will use 2's compliment for comparison. First the tens value is extracted from the ```rssi_input``` varaible, and is then converted from its ASCII representation to a integer representation. The same is then done for the ones value. The two values are then put together to make a singe value which is stored in ```rssi_value```. To account for the two's complement, and since the RSSI value is always a negative but the user is asked for a positive value, the ```rssi_value``` is subtracted from 256. The following table gives some example of two's complement rssi values and the decimal equivalent.
+
+| 2's Complement RSSI | BGScript Decimal |
+|:--:|"--:|
+|-10 | 246|
+|-20 | 236 |
+|-30 | 226 |
+|-40 | 216 |
+|-50 | 206 |
+|-60 | 196 |
+|-70 | 186 |
+|-80 | 176 |
+|-90 | 166 |
+
+The code snippet for the conversion is given below:
+```pyhton
+ # Converts a 3 byte ASCII value to an int
+# Value to convert is rssi_input
+procedure rssi_convert()
+	
+	# Convert tens component to int
+	temp_tens = rssi_input( 0 : 1 ) - 48
+    
+    # Convert ones component to int
+    temp_ones = rssi_input( 1 : 1 ) - 48
+
+	# Add the values together
+	rssi_value = ( temp_tens * 10 ) + temp_ones
+
+	# Incorporate negative of RSSI and two's complement
+	rssi_value = 256 - rssi_value  
+end 
+``` 
 ###Event Connection Disconnected
 
 When the bluetooth connection between the BLE module and the device that is running the app, is lost, a disconnection event occurs. When this happens the BLE is set to start advertising again so that the app can find the BLE module.  
