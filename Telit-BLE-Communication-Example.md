@@ -691,11 +691,8 @@ end
 #### Set SMS Buffer (connected = 8)
 
 The section used the stored cellphone number to setup the relevant SMS buffers so that the Telit module can send them.  
-First the 'AT+CMGF=1' command is sent to the Telit module. This is because the Telit module has 2 modes of operation : 
-*  Text - Text mode allows the SMS commands such as the cellphone number and the message to be sent as text.
-* PDU - PDU mode requires the SMS commands to be sent using hex.  
-The above command sets the Telit to text mode.  
-To send an SMS using the Telit the 'AT+CMGS="cellno"' command must be sent, so the cellphone number entered by the user is added to the ```sms_comm``` buffer. Since the Telit needs the return carriage at the end of a message to register the command the return cariiage, '\r', is then sent.  
+First the ```setup_sms``` procedure is called to do the SMS initialization (the details of the procedure are shown below). Then if the ```use_rssi = 1``` the input from the user is stored in a temporary variable, since it is ASCII, which is converted to an integer by the ```rssi_convert``` procedure (details below). The ```sms``` buffer is then set.
+  
 Then the number between 0 and 9 that was entered by the user, is checked. Since the value is an ASCII character, the value is compared with $35 which is the hex value for 5. The ```sms``` buffer is then set accordingly.  
 Lastly the ```connected``` variable is set to 9, telling the rest of the program that the sms buffer has been set and that it can be sent.
 
@@ -705,49 +702,83 @@ The code snippet for this section is shown below:
 ```python
 # If the user entered a number
 if connected = 8 then 	
-    # Disable RX watermarks
-    call system_endpoint_set_watermarks( 5, 0, $ff )
 
-    # Send command to Telit telling it we want to use strings
-    call system_endpoint_tx( 5, 10, "AT+CMGF=1\r" )
-	  
-    # Define the string value of " 
-    icomma( 0 : 1 ) = $22
+    # Setup the sms message
+    call setup_sms()
 
-    # Copy the cell number into the SMS command
-    memcpy( sms_comm( 9 ), cell( 0 ), cell_len ) 
-
-    # Add in the quotes (" character) around 
-    # the cellphone number
-    memcpy( sms_comm( 8  ), icomma( 0 ), 1 )			
-    memcpy( sms_comm( 19 ), icomma( 0 ), 1 )
+    # If the RSSI value is being used 
+    if use_rssi = 1 then  	
+        # Get the RSSI input from the user
+        memcpy( rssi_input( 0 ), out( 0 ), out_len )
 		
-    # Send the SMS command followed by the return carriage
-    call system_endpoint_tx( 5, 20, sms_comm( 0 : 20 ) )
-    call system_endpoint_tx( 5, 1, "\r" )
-
-    # Check what the users response to the 
-    # 0 - 9 number prompt was
-    if out( 0 : 1 ) < $35 then 
+        # Convert the ascii rssi_input to an int
+        call rssi_convert()
+ 
         # Set the sms buffer
-        sms( 0 : 12 ) = "Less than 5!"		
-	
+        sms( 0 : 12 ) = "Out of range"
+
         # Set that the sms buffer has been set
         connected = 9
     else
-        # Set the sms buffer
-        sms( 0 : 12 ) = "More than 5!"
-			
-        # Set that the sms buffer has been set			
-        connected = 9
-    end if	
+        # Check what the users response to the 
+        # 0 - 9 number prompt was
+        if out( 0 : 1 ) < $35 then 
+            # Set the sms buffer
+            sms( 0 : 12 ) = "Less than 5!"		
+	
+            # Set that the sms buffer has been set
+	    connected = 9
+        else
+	    # Set the sms buffer
+            sms( 0 : 12 ) = "More than 5!"
+				
+	    # Set that the sms buffer has been set			
+	    connected = 9
+        end if
+    end if
 end if
+```
+
+####Setup SMS Procedure
+
+First the 'AT+CMGF=1' command is sent to the Telit module. This is because the Telit module has 2 modes of operation : 
+*  Text - Text mode allows the SMS commands such as the cellphone number and the message to be sent as text.
+* PDU - PDU mode requires the SMS commands to be sent using hex.  
+The above command sets the Telit to text mode.  
+To send an SMS using the Telit the 'AT+CMGS="cellno"' command must be sent, so the cellphone number entered by the user is added to the ```sms_comm``` buffer. Since the Telit needs the return carriage at the end of a message to register the command the return cariiage, '\r', is then sent.  
+The code snippet is given below:
+```pyhton
+# Procedure for setting up the SMS message 
+procedure setup_sms()
+
+    # Disable RX watermarks
+	call system_endpoint_set_watermarks( 5, 0, $ff )
+
+	# Send command to Telit telling it we want to use strings
+	call system_endpoint_tx( 5, 10, "AT+CMGF=1\r" )
+	 
+	# Define the string value of " 
+	icomma( 0 : 1 ) = $22
+
+    # Copy the cell number into the SMS command
+	memcpy( sms_comm( 9 ), cell( 0 ), cell_len ) 
+
+	# Add in the quotes (" character) around 
+    # the cellphone number
+	memcpy( sms_comm( 8  ), icomma( 0 ), 1 )			
+	memcpy( sms_comm( 19 ), icomma( 0 ), 1 )
+		
+    # Send the SMS command followed by the return carriage
+	call system_endpoint_tx( 5, 20, sms_comm( 0 : 20 ) )
+	call system_endpoint_tx( 5, 1, "\r" )
+end 
 ```
 
 ###Event Connection Disconnected
 
 When the bluetooth connection between the BLE module and the device that is running the app, is lost, a disconnection event occurs. When this happens the BLE is set to start advertising again so that the app can find the BLE module.  
 The code snippet for this section is given below:
+
 ```python
 # Executed when the connection is lost 
 event connection_disconnected( connection, reason )
