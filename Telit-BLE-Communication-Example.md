@@ -113,8 +113,7 @@ Alternatively, if the ```use_rssi``` variable in BGScript is set to 0, then you 
 
 | Screen 7 | Screen 8 | Screen 9 |
 |:----:|:--------:|:--------:|
-|[[https://github.com/SymmetryElectronics/EVK2-WAB/blob/master/Images/TelitBleDemo/ScreenRssi.jpg|width=200px]] 
-|[[https://github.com/X-Intellect/EVK2-WAB/blob/master/Images/TelitBleDemo/Screen7.jpg|width=200px]] |[[https://github.com/X-Intellect/EVK2-WAB/blob/master/Images/TelitBleDemo/Screen8.png|width=200px]] | 
+|[[https://github.com/SymmetryElectronics/EVK2-WAB/blob/master/Images/TelitBleDemo/ScreenRssi.jpg|width=200px]] | [[https://github.com/X-Intellect/EVK2-WAB/blob/master/Images/TelitBleDemo/Screen7.jpg|width=200px]] | [[https://github.com/X-Intellect/EVK2-WAB/blob/master/Images/TelitBleDemo/Screen8.png|width=200px]] | 
 
 If the RSSI value is being used, then the BLE module will constantly send messages to your device telling you that you are too close for an SMS to be sent. Move away from the EVK2 WAB. When you are far enough away from the EVK2 WAB, a command will be sent to the Telit module to send and SMS. The app on the device will also show a message saying that the SMS has been sent. This process is shown in __Screen 9__.
 
@@ -122,8 +121,7 @@ If the RSSI value isn't being used and you entered a number, the Telit module wi
 
 | Screen 9 | Screen 10 | Screen 11 |
 |:--------:|:---------:|:----|
-|[[https://github.com/SymmetryElectronics/EVK2-WAB/blob/master/Images/TelitBleDemo/ScreenRssiSent.jpg|width=200px]]
-|[[https://github.com/X-Intellect/EVK2-WAB/blob/master/Images/TelitBleDemo/Screen9.jpg|width=200px]] |[[https://github.com/X-Intellect/EVK2-WAB/blob/master/Images/TelitBleDemo/Screen10.png|width=200px]] | 
+|[[https://github.com/SymmetryElectronics/EVK2-WAB/blob/master/Images/TelitBleDemo/ScreenRssiSent.jpg|width=200px]] | [[https://github.com/X-Intellect/EVK2-WAB/blob/master/Images/TelitBleDemo/Screen9.jpg|width=200px]] |[[https://github.com/X-Intellect/EVK2-WAB/blob/master/Images/TelitBleDemo/Screen10.png|width=200px]] | 
 
 #Example Code Walk-Through
 
