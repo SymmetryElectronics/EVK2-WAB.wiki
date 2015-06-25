@@ -113,13 +113,16 @@ Alternatively, if the ```use_rssi``` variable in BGScript is set to 0, then you 
 
 | Screen 7 | Screen 8 | Screen 9 |
 |:----:|:--------:|:--------:|
-|[[https://github.com/SymmetryElectronics/EVK2-WAB/blob/master/Images/TelitBleDemo/ScreenRssi.jpg]] |
+|[[https://github.com/SymmetryElectronics/EVK2-WAB/blob/master/Images/TelitBleDemo/ScreenRssi.jpg|width=300px]] 
 |[[https://github.com/X-Intellect/EVK2-WAB/blob/master/Images/TelitBleDemo/Screen7.jpg|width=300px]] |[[https://github.com/X-Intellect/EVK2-WAB/blob/master/Images/TelitBleDemo/Screen8.png|width=300px]] | 
 
-Once you enter a number, the Telit module will send an SMS to the cellphone number that was set earlier and after a few seconds the SMS should be received by the device. The application will let you know that the SMS has been sent and will look like __Screen 9__ or __Screen 10__.
+If the RSSI value is being used, then the BLE module will constantly send messages to your device telling you that you are too close for an SMS to be sent. Move away from the EVK2 WAB. When you are far enough away from the EVK2 WAB, a command will be sent to the Telit module to send and SMS. The app on the device will also show a message saying that the SMS has been sent. This process is shown in __Screen 9__.
 
-| Screen 9 | Screen 10 |
-|:--------:|:---------:|
+If the RSSI value isn't being used and you entered a number, the Telit module will send an SMS to the cellphone number that was set earlier. After a few seconds, the SMS should be received by the device. The application will let you know that the SMS has been sent and will look like __Screen 10__ or __Screen 11__.
+
+| Screen 9 | Screen 10 | Screen 11 |
+|:--------:|:---------:|:----|
+|[[https://github.com/SymmetryElectronics/EVK2-WAB/blob/master/Images/TelitBleDemo/ScreenRssiSent.jpg|width=300px]]
 |[[https://github.com/X-Intellect/EVK2-WAB/blob/master/Images/TelitBleDemo/Screen9.jpg|width=300px]] |[[https://github.com/X-Intellect/EVK2-WAB/blob/master/Images/TelitBleDemo/Screen10.png|width=300px]] | 
 
 #Example Code Walk-Through
