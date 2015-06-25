@@ -781,7 +781,7 @@ end
 The value received from the user's device is a 2 byte ASCII string which holds the number entered. This must be converted to a representation that can be understood by the BLE module. The BLE module will use 2's compliment for comparison. First the tens value is extracted from the ```rssi_input``` varaible, and is then converted from its ASCII representation to a integer representation. The same is then done for the ones value. The two values are then put together to make a singe value which is stored in ```rssi_value```. To account for the two's complement, and since the RSSI value is always a negative but the user is asked for a positive value, the ```rssi_value``` is subtracted from 256. The following table gives some example of two's complement rssi values and the decimal equivalent.
 
 | 2's Complement RSSI | BGScript Decimal |
-|:--:|"--:|
+|:--:|:--:|
 |-10 | 246|
 |-20 | 236 |
 |-30 | 226 |
@@ -794,7 +794,7 @@ The value received from the user's device is a 2 byte ASCII string which holds t
 
 The code snippet for the conversion is given below:
 ```pyhton
- # Converts a 3 byte ASCII value to an int
+# Converts a 3 byte ASCII value to an int
 # Value to convert is rssi_input
 procedure rssi_convert()
 	
