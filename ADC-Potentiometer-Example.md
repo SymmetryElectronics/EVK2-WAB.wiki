@@ -25,7 +25,9 @@ Get the source from the repository (link at the top of the page), and compile th
 
 The example will start running on the BLE module on the WAB board as soon as the compilation is finished. Turning the potentiometer handle will change the value, which should reflect on the serial communication program. An example image is shown below.
 
-Image here  
+|![alt text](https://github.com/SymmetryElectronics/EVK2-WAB/blob/master/Images/AdcPotDemo/Pot.png)|
+|:-:|
+|Screenshot of UART output for the ADC Potentiometer example|
 
 # Code Walk-through
 
