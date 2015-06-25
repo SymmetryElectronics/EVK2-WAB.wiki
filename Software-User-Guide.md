@@ -53,11 +53,10 @@ In the configuration on the terminal program, make sure that the interface which
 
 The Telit can now be communicated with by sending messages to it. 
 
-__Note__: By default the Telit module is set to echo, which means that it will first send back the command you sent it before sending the response. To disable this, send __"ATE0\r"__. The \r in this case will be the "ENTER" key.
+__Note__: By default the Telit module is set to echo, which means that it will first send back the command you sent it before sending the response. To disable this, send __"ATE0\r"__. The __\r__ in this case will be the __"ENTER"__ key.
 
 To check that everything is working, send __"AT\r"__, to which the Telit module should respond with "OK".
 
- 
 #Load Python Script on Telit Module
 
 #Additional Drivers and Software
