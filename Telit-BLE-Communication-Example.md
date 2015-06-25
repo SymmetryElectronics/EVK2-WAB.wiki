@@ -99,10 +99,21 @@ Once the __BG Cable Replacement__ service has been selected the example has begu
 
 Once the screen appears, enter a cellphone number. The cellphone number should be a number that you would like to receive the response SMS (ideally the number of the device you are using if it has a sim).
 
-The application should then inform you that the number has been saved. Again let the application continue until you are again prompted to input a number between 0 and 9, which will look like __Screen 7__ or __Screen 8__.
+The application should then inform you that the number has been saved. Again let the application continue. The default setting for the application is to use the RSSI strength to determine if the an SMS should be sent. In this case, you will be prompted with a message to set the RSSI strength, shown by __Screen 7__ below, which is the condition for when a message is sent. Enter a value between 40 and 90. The table below shows some approximate distances for the chosen RSSI value.
 
-| Screen 7 | Screen 8 |
-|:--------:|:--------:|
+|Approx Distance (meters) | RSSI Choice |
+|:---:|:---|
+| 0.2 | 40 |
+| 0.8 | 50 |
+| 2   | 60 |
+
+The higher that value, the further you will need to be from the EVK2 WAB for an SMS to be sent. 
+
+Alternatively, if the ```use_rssi``` variable in BGScript is set to 0, then you will be prompted to enter a number between 0 and 9. The screen at this stage which will look like __Screen 8__ or __Screen 9__.
+
+| Screen 7 | Screen 8 | Screen 9 |
+|:----:|:--------:|:--------:|
+|[[https://github.com/SymmetryElectronics/EVK2-WAB/blob/master/Images/TelitBleDemo/ScreenRssi.jpg]] |
 |[[https://github.com/X-Intellect/EVK2-WAB/blob/master/Images/TelitBleDemo/Screen7.jpg|width=300px]] |[[https://github.com/X-Intellect/EVK2-WAB/blob/master/Images/TelitBleDemo/Screen8.png|width=300px]] | 
 
 Once you enter a number, the Telit module will send an SMS to the cellphone number that was set earlier and after a few seconds the SMS should be received by the device. The application will let you know that the SMS has been sent and will look like __Screen 9__ or __Screen 10__.
