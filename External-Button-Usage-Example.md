@@ -17,7 +17,7 @@ This page explains the external buttons example for the EVK WAB. Each time S3 or
 
 Download the BLE code for this example from the repository at [Buttons Code](https://github.com/SymmetryElectronics/EVK2-WAB). The code is in the **ExampleApplications** folder.
 
-Compile the code using the BLE SW Update tool, see (...) for how to compile to BLE modules.
+Compile the code using the BLE SW Update tool, see the [Software User Guide - Upload BG Script]( https://github.com/SymmetryElectronics/EVK2-WAB/wiki/Software-User-Guide#upload-bg-script-to-ble-module) for how to compile and upload to BLE modules.
 
 ## WAB setup
 
