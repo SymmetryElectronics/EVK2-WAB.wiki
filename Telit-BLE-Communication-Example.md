@@ -543,19 +543,27 @@ end if
 
 #### Query User for Input Number (connected = 7)
 
-This section asks the user to enter a number between 0 and 9.  
+This sections depends on the value of the ```use_rssi``` variable. 
+If ```use_rssi = 0``` then this section asks the user to enter a number between 0 and 9.  
+If ```use_rssi = 1``` then this section asks the user to enter a number between 40 and 90. This is for comparison with the actual rssi value representing the connection strength between the BLE module and the device.  
 The string that hold the question is sent over the bluetooth connection with the ```attributes_write``` function.  
-The ```connected``` variable is then set to 8 to indicate that this part is complete and that the program should be waiting for a number between 0 and 9 from the user.  
+The ```connected``` variable is then set to 8 to indicate that this part is complete and that the program should be waiting for input from the user.  
 The code snippet for this section is shown below:
 ```python
 # Once the cellphone number has been stored 
-# prompt the user to enter a number
+# prompt the user for the rssi value or a number
 if connected = 7 then
-    connected = 8                # Set that this part is completd
-    call attributes_write( xgatt_data, 0, 18, "ENTER NUM (0-9):\n" )	
+    if use_rssi = 1 then  
+        # Ask for RSSI value
+        call attributes_write( xgatt_data, 0, 20, "SET RSSI VAL(40-90)\n" )
+        connected = 8
+    else 
+        # Using the user input for the message sending
+        connected = 8				# Set that this part is completd
+        call attributes_write( xgatt_data, 0, 18, "ENTER NUM (0-9):\n" )	
+    end if
 end if 
 ```
-
 #### Send SMS (connected = 9) 
 
 This section takes sends the SMS from the Telit module to the cellphone number entered by the user.  
