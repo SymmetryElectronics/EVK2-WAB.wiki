@@ -2,13 +2,12 @@ This page aims to familiarize you with all the basic commands required to use th
 
 #Contents 
 
-[Upload BG Script to BLE Module](#upload-bg-script-to-ble-module)
-
-[Terminal Communication with Telit Module](#terminal-communication-with-telit-module)
-
-[Load Python Script on Telit Module](#load-python-script-on-telit-module)
-
-[Additional Drivers and Software](#additional-drivers-and-software)
+* [Upload BG Script to BLE Module](#upload-bg-script-to-ble-module)
+* [Terminal Communication with Telit Module](#terminal-communication-with-telit-module)
+  * [Set up](#set-up)
+  * [Running](#running)
+* [Load Python Script on Telit Module](#load-python-script-on-telit-module)
+* [Additional Drivers and Software](#additional-drivers-and-software)
 
 #Upload BG Script to BLE Module
 
@@ -36,6 +35,29 @@ Once these are all set, the script can be uploaded to the BLE module. Click __up
 
 #Terminal Communication with Telit Module
 
+## Set up
+For communicating with the Telit module via the terminal, the EVK2 and EVK2 WAB need to be correctly set up. There are two settings for the EVK2 board, which are:
+
+1. USB connection to the PC
+2. RS232 connection to the PC
+
+You will need to make sure that the RS232/USB switch jumpers on the EVK2 are correctly set for the method that is being used. Consult the UART section of the [Hardware Guide]( https://github.com/SymmetryElectronics/EVK2-WAB/wiki/Hardware-User-Guide#33-uart) to check this. 
+
+On EVK2 WAB, set the UART switch (left hand side of the board) to the __EV <-> TE__ (top) position which will allow for UART communication between the Telit connected to the EVK2 WAB and the EVK2 itself.
+
+## Running
+
+When the set up is complete, open a terminal communication application (for example realterm on Windows, gtkterm on Linux, or screen on Linux or Mac) and set the baud rate to 115200, which is the default for the Telit module.
+
+In the configuration on the terminal program, make sure that the interface which the USB or RS232 cable is connected to is correct (for example it may be USB1 or COM).
+
+The Telit can now be communicated with by sending messages to it. 
+
+__Note__: By default the Telit module is set to echo, which means that it will first send back the command you sent it before sending the response. To disable this, send __"ATE0\r"__. The \r in this case will be the "ENTER" key.
+
+To check that everything is working, send __"AT\r"__, to which the Telit module should respond with "OK".
+
+ 
 #Load Python Script on Telit Module
 
 #Additional Drivers and Software
