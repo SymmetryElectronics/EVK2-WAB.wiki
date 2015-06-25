@@ -248,6 +248,7 @@ The system boot listener is executed when the BLE device is booted. It disables 
 It then defines some of the default values for the buffers.  
 A repeatable timer is set to interrupt at approximately one second intervals. The purpose of the timer interrupt is to allow the checks to keep running until all the initialisation checks are complete.  
 The connected variable is set to 0, to mean that no checks have been completed and the first check can proceed.
+The use_rssi variable is then set to 1 to indicate that the method for determining if the sms must be sent is the strength of the rssi value. If use_rssi = 0 then the example uses user input to determine if the sms must be sent.
 
 ```python
 # Event boot listener - Executed when the device is booted
