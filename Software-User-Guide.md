@@ -4,6 +4,14 @@ This page aims to familiarize you with all the basic commands required to use th
 
 [Upload BG Script to BLE Module](#upload-bg-script-to-ble-module)
 
+[Terminal Communication with Telit Module](#terminal-communication-with-telit-module)
+
+[Load Python Script on Telit Module](#load-python-script-on-telit-module)
+
+[Additional Drivers and Software](#additional-drivers-and-software)
+
+#Upload BG Script to BLE Module
+
 The Bluegiga BLE modules have microprocessors embedded which can execute scripts written using the Bluegiga BGScript language. The process of uploading a script to the BLE module is simple, and uses the Bluegiga SW Update tool, which can be found at [Bluegiga's website](https://www.bluegiga.com/en-US/products/software-bluegiga-bluetooth-smart/). You can also get the SDK from the site which comes with example applications. 
 
 Open the Bluegiga SW Update tool. To compile and upload a script to the BLE module you will need 3 things:
@@ -22,15 +30,9 @@ The top selectable field is the CC debugger. If you try to update and there is a
 
 The middle field is where you select the bgproj file that you wish to use.
 
-The BGbuild field is in the top left corner. You can set the Bluegiga SW Updater to manually select the 
+The BGBuild field is in the top left corner. You can set the Bluegiga SW Updater to manually select the BGBuild executable, however, often it cannot find it and you will have to select it yourself. You only need to do this once. The executable is in the __bin__ folder of wherever the SW Updater was installed.
 
-[Terminal Communication with Telit Module](#terminal-communication-with-telit-module)
-
-[Load Python Script on Telit Module](#load-python-script-on-telit-module)
-
-[Additional Drivers and Software](#additional-drivers-and-software)
-
-#Upload BG Script to BLE Module
+Once these are all set, the script can be uploaded to the BLE module. Click __update__ and the script should upload. If there are any errors the SW Update tool will inform you of the error.
 
 #Terminal Communication with Telit Module
 
