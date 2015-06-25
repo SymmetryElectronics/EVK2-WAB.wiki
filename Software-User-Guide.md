@@ -14,13 +14,13 @@ This page aims to familiarize you with all the basic commands required to use th
 
 The Bluegiga BLE modules have microprocessors embedded which can execute scripts written using the Bluegiga BGScript language. The process of uploading a script to the BLE module is simple, and uses the Bluegiga SW Update tool, which can be found at [Bluegiga's website](https://www.bluegiga.com/en-US/products/software-bluegiga-bluetooth-smart/). You can also get the SDK from the site which comes with example applications. 
 
-Open the Bluegiga SW Update tool. To compile and upload a script to the BLE module you will need 3 things:
+Install and then open the Bluegiga SW Update tool, an example image is shown below. To compile and upload a script to the BLE module you will need 3 things:
 
 1. To ensure that the CC debugger is working.
 2. To select the bgproj file for the project.
 3. To select the BGbuild executable for the SW Update tool.
 
-The following image shows an example of the Bleegiga SW Update tool and the required fields:
+These are shown in the image below:
 
 | ![alt text](https://github.com/SymmetryElectronics/EVK2-WAB/blob/master/Images/TelitBleDemo/TelitBleCompile.png) |
 |:----:|
