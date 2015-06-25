@@ -280,6 +280,9 @@ event system_boot( major, minor, patch, build, ll_version, protocol, hw )
 
 	# Set the connected state to represent no checks completed
     connected = 0
+
+    # Set that the RSSI value must be used to determine if an sms must be sent
+    use_rssi = 1
 end
 ```
 
