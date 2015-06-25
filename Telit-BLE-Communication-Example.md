@@ -566,15 +566,57 @@ end if
 ```
 #### Send SMS (connected = 9) 
 
-This section takes sends the SMS from the Telit module to the cellphone number entered by the user.  
-The SMS buffer is send over UART from the BLE module to the Telit module. To actually send the SMS on the Telit module the Control-Z sequence is required. This is the __SUB__ character using ASCII codes and has the hex value if 1A, hence one byte with the value of 1A is send after the SMS buffer telling the Telit module to send the SMS.  
-A message is then sent to the app to inform the user that the SMS has been sent.  
-Lastly the connected variable is set to 10. This will make the application do nothing and the example will be finished. However, if the connected variable is set to __11__ here instead of 10 then any messages sent over Bluetooth from the app will be sent over UART from the BLE module to the Telit module, which will respond and the response will be show in the app.  
+This section takes sends the SMS from the Telit module to the cellphone number entered by the user. 
+If the rssi value is the condition for sending then the current rssi value is checked against the reference rssi value set by the user, and if it is smaller (the device is far from the EVK WAB and hence the signal is weaker) then the ```send_sms()`` procedure is called to send the sms. If the user is too close then a message is displayed on the device to let them know.
+
+If the rssi value is not being used, then the sms is just sent as there is no comparison required.
+
+Lastly the connected variable is set to 10. This will make the application do nothing and the example will be finished. However, if the connected variable is set to __11__ here instead of 10 then any messages sent over Bluetooth from the app will be sent over UART from the BLE module to the Telit module, which will respond and the response will be show in the app. 
+  
 The code snippet for this section is shown below:
 ```python
 # If the prompt for the sms message is open on the Telit
 if connected = 9 then
-    # Disable the RX watermark
+    if use_rssi = 1 then 
+        # Get the rssi strength
+	call connection_get_rssi( 0 )( conn_handle, rssi ) 
+				
+	# Check rssi strength against user defined value
+        if rssi < rssi_value then 
+	    # Out of range, so send the SMS 
+	    call send_sms()
+
+	    # Set that the sms has been sent
+	    # NOTE : If you want to be able to constantly send messges to the Telit 
+	    #        module after the example is finished, set connected = 11 here
+	    connected = 10
+        else 
+            # Send user an information messgae
+            call attributes_write( xgatt_data, 0, 18, "TOO CLOSE FOR SMS\n" )
+        end if 
+    else 
+        # Using user input condition, just send sms
+        call send_sms()
+				
+        # Set that the sms has been sent
+        # NOTE : If you want to be able to constantly send messges to the Telit 
+        #        module after the example is finished, set connected = 11 here
+        connected = 10	
+    end if
+end if 
+```
+
+####Send SMS Procedure
+
+The SMS buffer is sent over UART from the BLE module to the Telit module. To actually send the SMS on the Telit module the Control-Z sequence is required. This is the __SUB__ character using ASCII codes and has the hex value if 1A, hence one byte with the value of 1A is send after the SMS buffer telling the Telit module to send the SMS.  
+A message is then sent to the app to inform the user that the SMS has been sent.   
+The code snippet for this section is shown below:
+
+```python
+# Tells the Telit module to send an SMS
+procedure send_sms()
+    
+    # Disable RX watermarks
     call system_endpoint_set_watermarks( 5, 0, $ff )
 			
     # Send the sms and the CTRL-Z character to the Telit 
@@ -583,12 +625,7 @@ if connected = 9 then
 
     # Tell the user that the message has sent
     call attributes_write( xgatt_data, 0, 9, "SMS SENT\n" )
-			
-    # Set that the sms has been sent
-    # NOTE : If you want to be able to constantly send messges to the Telit 
-    #        module after the example is finished, set connected = 11 here
-    connected = 10	
-end if 
+end 
 ```
 
 ### Event Attributes Value Listener
