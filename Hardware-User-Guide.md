@@ -224,7 +224,7 @@ Please see the EVK2 WAB Software User Guide (Reference [2) for an example on how
 ### 3.5 Bluegiga External Programmer
 This connector allows the user to update the firmware on the Bluegiga module using an external programmer. The external programmer is not supplied with the WAB kit, since there are other methods available to update the Bluegiga module firmware. These include using the UART, USB or over the air. For examples on updating the Bluegiga module firmware please see the EVK2 WAB Software Guide (Reference [2]). The following external programming devices can be used with this kit:
 
-* The Bluegiga DKBLE board, available here: [http://www.semiconductorstore.com/cart/pc/viewPrd.asp?idproduct=50102](http://www.semiconductorstore.com/cart/pc/viewPrd.asp?idproduct=50102&utm_source=github&utm_medium=wiki&utm_term=dkble&utm_content=pplink&utm_campaign=github_evk2)
+* The Bluegiga DKBLE board, available here: [http://www.semiconductorstore.com/cart/pc/viewPrd.asp?idproduct=50102](http://www.semiconductorstore.com/cart/pc/viewPrd.asp?idproduct=50102&utm_source=github&utm_medium=wiki&utm_term=dkble&utm_content=pplink&utm_campaign=github_wab)
 * The Texas Instruments CC Debugger available here: http://www.ti.com/tool/cc-debugger
 
 Note: The programming connector is not shrouded, so there are two possible orientations in which the female connector of the programmer can be inserted. If your programmer does not pick up the Bluegiga module, try turning the connector around. This will not cause any damage to the parts.
@@ -265,7 +265,7 @@ The BLE112 carrier board can NOT use the temperature sensor. This is because the
 ### 4.4 Flash memory
 A 2Mbit AMIC flash memory IC is connected to the SPI interface of the Bluegiga module. The purpose of this memory is to allow the user to perform over the air firmware updates to the Bluegiga module. The following flash memory part is used:
 * AMIC A25L020M-F
-* It is available here: [http://www.semiconductorstore.com/cart/pc/viewPrd.asp?idproduct=43645](http://www.semiconductorstore.com/cart/pc/viewPrd.asp?idproduct=43645&utm_source=github&utm_medium=wiki&utm_term=amic_a25l020mf&utm_content=pplink&utm_campaign=github_evk2)
+* It is available here: [http://www.semiconductorstore.com/cart/pc/viewPrd.asp?idproduct=43645](http://www.semiconductorstore.com/cart/pc/viewPrd.asp?idproduct=43645&utm_source=github&utm_medium=wiki&utm_term=amic_a25l020mf&utm_content=pplink&utm_campaign=github_wab)
 
 To use the flash memory, the switch labeled “EXT FLASH” should be set to the “ON” position as shown in the picture below.
 
