@@ -3,6 +3,9 @@ This page aims to familiarize you with all the basic commands required to use th
 #Contents 
 
 * [Upload BG Script to BLE Module](#upload-bg-script-to-ble-module)
+  * [Cable Set up](#connecting-the-cables)
+  * [Installing BG Projects](#isntalling-bg-projects)
+  * [No CC Dubugger ot DBKLE Available](#what-if-i-dont-have-a-cc-debugger-or-dbkle-module)
 * [Terminal Communication with Telit Module](#terminal-communication-with-telit-module)
   * [Set up](#set-up)
   * [Running](#running)
@@ -47,7 +50,7 @@ The BGBuild field is in the top left corner. You can set the Bluegiga SW Updater
 
 Once these are all set, the script can be uploaded to the BLE module. Click __update__ and the script should upload. If there are any errors the SW Update tool will inform you of the error.
 
-## What if I Don'h have a CC Debugger or DBKLE board?
+## What if I Don't have a CC Debugger or DBKLE board?
 
 The Bluegiga SW Updater cannot be used without either a CC Debugger or a DBKLE board.
 
