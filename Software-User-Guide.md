@@ -26,11 +26,12 @@ You will need to connect the Bluegiga DBKLE module to the EVK WAB through the pr
 
 ![What's on the board](https://github.com/SymmetryElectronics/EVK2-WAB/blob/master/Images/Hardware%20Guide%20Images/Board_Features.jpg)
 
-Install and then open the Bluegiga SW Update tool, an example image is shown below. To compile and upload a script to the BLE module you will need 3 things:
+## Installing BG Projects
 
-1. To ensure that the CC debugger is working.
-2. To select the bgproj file for the project.
-3. To select the BGbuild executable for the SW Update tool.
+Once the connection is complete, install and then open the Bluegiga SW Update tool, an example image is shown below. To compile and upload a script to the BLE module you will need to:
+
+* To select the bgproj file for the project.
+* To select the BGbuild executable for the SW Update tool.
 
 These are shown in the image below:
 
@@ -38,15 +39,17 @@ These are shown in the image below:
 |:----:|
 |Screenshot of Bluegiga SW Update tool |
 
-
-
-The top selectable field is the CC debugger. If you try to update and there is a problem, the green part of the GUI will turn red and an error message will be displayed.
+The top selectable field is the CC debugger. If the connection was performed correctly the SW Updater will find the CC debugger. If you try to update and there is a problem, the green part of the GUI will turn red and an error message will be displayed.
 
 The middle field is where you select the bgproj file that you wish to use.
 
 The BGBuild field is in the top left corner. You can set the Bluegiga SW Updater to manually select the BGBuild executable, however, often it cannot find it and you will have to select it yourself. You only need to do this once. The executable is in the __bin__ folder of wherever the SW Updater was installed.
 
 Once these are all set, the script can be uploaded to the BLE module. Click __update__ and the script should upload. If there are any errors the SW Update tool will inform you of the error.
+
+## What if I Don'h have a CC Debugger or DBKLE board?
+
+The Bluegiga SW Updater cannot be used without either a CC Debugger or a DBKLE board.
 
 #Terminal Communication with Telit Module
 
