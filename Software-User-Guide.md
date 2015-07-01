@@ -17,12 +17,12 @@ The Bluegiga BLE modules have microprocessors embedded which can execute scripts
 
 You will need to connect the Bluegiga DBKLE module to the EVK WAB through the programming interface. Perform the following steps to set up the connection:
 
-* [Connect the BLE module to the EVK2 WAB]
-* [Power on the EVK2 WAB]
-* [Connect a USB cable from the __PC__ to the __DEBUGGER__ port on the DBKLE board]
-* [Set the __DEBUGGER__ switch on the DBKLE to the __OUTPUT__ (right) position]
-* [Connect a ribbon cable from the __DEBUGGER OUTPUT__ port (bottom right) of the DBKLE to the programming interface port on the EVK2 WAB (J6) (bottom left in image below)]
-* [On the DBKLE board press the __RSET DEBUGGER__ button. If the light goes green, you have performed the connection set up correctly]
+* Connect the BLE cariier board to the EVK2 WAB
+* Power on the EVK2 WAB
+* Connect a USB cable from the __PC__ to the __DEBUGGER__ port on the DBKLE board
+* Set the __DEBUGGER__ switch on the DBKLE to the __OUTPUT__ (right) position
+* Connect a ribbon cable from the __DEBUGGER OUTPUT__ port (bottom right) of the DBKLE to the programming interface port on the EVK2 WAB (J6) (bottom left in image below)
+* On the DBKLE board press the __RSET DEBUGGER__ button. If the light goes green, you have performed the connection set up correctly
 
 ![What's on the board](https://github.com/SymmetryElectronics/EVK2-WAB/blob/master/Images/Hardware%20Guide%20Images/Board_Features.jpg)
 
