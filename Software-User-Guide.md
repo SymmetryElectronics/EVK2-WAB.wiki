@@ -5,7 +5,7 @@ This page aims to familiarize you with all the basic commands required to use th
 * [Upload BG Script to BLE Module](#upload-bg-script-to-ble-module)
   * [Cable Set up](#connecting-the-cables)
   * [Installing BG Projects](#isntalling-bg-projects)
-  * [No CC Dubugger ot DBKLE Available](#what-if-i-dont-have-a-cc-debugger-or-dbkle-module)
+  * [No CC Dubugger ot DBKLE Available](#what-if-i-dont-have-a-cc-debugger-or-dbkle-board)
 * [Terminal Communication with Telit Module](#terminal-communication-with-telit-module)
   * [Set up](#set-up)
   * [Running](#running)
