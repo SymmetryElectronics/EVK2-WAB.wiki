@@ -8,19 +8,22 @@ The kit you purchased may contain all the components below, or just a subset dep
 
 1. Wireless Add-on Board (WAB)
 2. Carrier boards for Bluegiga modules
-3. Telit EVK2	4. Telit Interface board
+3. Telit EVK2	
+4. Telit Interface board
 5. Antenna
 6. Power supply
 
+![Kit Contents](https://github.com/SymmetryElectronics/EVK2-WAB/blob/master/Images/Getting%20Started%20Guide%20Images/Kit%20Contents.jpg)
+
+## Connect the hardware
+
+This guide only covers the hardware setup for the demo application that comes pre-loaded with the kit. For a description of all possible hardware settings please see the EVK2 WAB Hardware Guide
+
+**Note:** If you are not familiar with the Telit EVK2 evaluation board it is strongly recommended that you first work through the IN-A-BOX getting started guide to make sure the cellular connection is working before using the WAB board.
+
+**Step 1:**	Remove the black jumpers on the Telit EVK2 shown below (if present).
 
 
-![What's on the board](https://github.com/SymmetryElectronics/EVK2-WAB/blob/master/Images/Hardware%20Guide%20Images/Board_Features.jpg)
-
-## 3 Interfaces
-### 3.1 EVK2 and Telit Interface Board Connectors
-Note: See reference [3] for a complete description of the signals on the Telit EVK2 and Interface boards.
-
-**Connectors J1,J3**
 
 | Pin | Signal | Type | Function |
 |-----|--------|------|----------|
