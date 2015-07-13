@@ -1,0 +1,1 @@
+[[https://github.com/X-Intellect/EVK2-WAB/blob/master/Images/SymmetryLogos/SymmetryLogoSmall.png|width=400px]]
