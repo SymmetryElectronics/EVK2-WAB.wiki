@@ -25,7 +25,9 @@ This guide only covers the hardware setup for the demo application that comes pr
 
 [[https://github.com/SymmetryElectronics/EVK2-WAB/blob/master/Images/Getting%20Started%20Guide%20Images/Step1.jpg|width=700px]]
 
-| Pin | Signal | Type | Function |
-|-----|--------|------|----------|
-|1|NC1||Do Not Connect|
-|2|TX_Trace|Digital|Output to RS232 or USB level translators|
+**Step 2:**	Plug the Wireless Add-on Board into the Telit EVK2.
+**Step 3:**	Plug the Telit Interface board into the Wireless Add-on Board.
+
+| Step 2 | Step 3 |
+|:------:|:------:|
+|[[https://github.com/SymmetryElectronics/EVK2-WAB/blob/master/Images/Getting%20Started%20Guide%20Images/Step2.jpg|width=300px]] |[[https://github.com/SymmetryElectronics/EVK2-WAB/blob/master/Images/Getting%20Started%20Guide%20Images/Step3.jpg|width=300px]] |
