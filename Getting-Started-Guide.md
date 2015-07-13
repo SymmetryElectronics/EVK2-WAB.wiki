@@ -23,7 +23,7 @@ This guide only covers the hardware setup for the demo application that comes pr
 
 **Step 1:**	Remove the black jumpers on the Telit EVK2 shown below (if present).
 
-
+[[https://github.com/SymmetryElectronics/EVK2-WAB/blob/master/Images/Getting%20Started%20Guide%20Images/Step1.jpg|width=700px]]
 
 | Pin | Signal | Type | Function |
 |-----|--------|------|----------|
