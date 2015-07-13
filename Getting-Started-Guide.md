@@ -66,4 +66,16 @@ You will then need to go to Settings->Security and enable Unknown Sources to all
 ## Run the Example
 In this example the user’s phone is used as a range sensor. When the user moves far enough away from the Bluegiga module, the BLE module detects this and commands the Telit module to send an SMS message to a specified phone number, stating that the user is out of range. The Bluegiga BLE module acts as the host processor which controls the Telit module via AT commands. The smart phone app just acts as a display to communicate between the BLE module and the host.
 Make sure that the EVK2 WAB is on (both LED's in the top right corner are on), and that the Telit module is on by following the steps in the hardware section above. 
-Start the Bluegiga BLE Demo app on your device. The BLE module is set to advertise on boot, so you should see the Screen 1 below on your iOS device or Screen 2 on your Android device, this shows that the BLE module is advertising and can be connected to. Remember to turn on Bluetooth on your device.
+Start the Bluegiga BLE Demo app on your device. The BLE module is set to advertise on boot, so you should see the **Screen 1** below on your iOS device or **Screen 2** on your Android device, this shows that the BLE module is advertising and can be connected to. Remember to turn on Bluetooth on your device.
+
+| Screen 1 | Screen 2 |
+|:--------:|:--------:|
+|[[https://github.com/X-Intellect/EVK2-WAB/blob/master/Images/TelitBleDemo/Screen1.jpg|height=500px]] |[[https://github.com/X-Intellect/EVK2-WAB/blob/master/Images/TelitBleDemo/Screen2.png|height=500px]] |
+
+Next select the __Bluegiga CR Demo__ from __Screen 1__ or __Screen 2__ and then select the __BG Cable Replacement__ service, or __Unknown Service__ if using Android, from the list that will appear. The list should look like __Screen 3__ or __Screen 4__ for the iOS and Android devices, respectively.
+
+| Screen 3 | Screen 4 |
+|:--------:|:--------:|
+|[[https://github.com/X-Intellect/EVK2-WAB/blob/master/Images/TelitBleDemo/Screen3.jpg|height=500px]] |[[https://github.com/X-Intellect/EVK2-WAB/blob/master/Images/TelitBleDemo/Screen4.png|height=500px]]|
+
+Follow the on-screen prompts to complete the rest of the example.
