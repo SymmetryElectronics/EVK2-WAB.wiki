@@ -50,9 +50,4 @@ __Note__: Due to the different feature support across the Bluegiga Carrier Board
 
 ## Getting Started 
 
-To get started using the EVK2 WAB see the following pages: 
-
-* [[Hardware User Guide]]
-* [[Software User Guide]]
-
-__Note__: It is recommended to first consult the hardware user guide to ensure that your board is correctly setup before running any applications.
+To get started using the EVK2 WAB see the [[Getting Started Guide|Getting-started-guide]]
