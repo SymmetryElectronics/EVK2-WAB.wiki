@@ -5,6 +5,6 @@
 [[Example Applications|EVK2-wab-example-applications]]  
 &nbsp;-&nbsp;[[Telit-BLE Communication|Telit-ble-communication-example]]  
 &nbsp;-&nbsp;[[External Temp Sensor|External-temperature-sensor-example]]  
-&nbsp;-&nbsp;[[ADC-Potentiometer|Adc-potentiometer example]]  
-&nbsp;-&nbsp;[[OTA-Update|Ble-ota-firmware-update-example]]  
+&nbsp;-&nbsp;[[ADC Potentiometer|Adc-potentiometer example]]  
+&nbsp;-&nbsp;[[OTA Update|Ble-ota-firmware-update-example]]  
 &nbsp;-&nbsp;[[Buttons|External-button-usage-example]]
