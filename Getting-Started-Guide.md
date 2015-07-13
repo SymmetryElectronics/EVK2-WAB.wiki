@@ -31,3 +31,17 @@ This guide only covers the hardware setup for the demo application that comes pr
 | Step 2 | Step 3 |
 |:------:|:------:|
 |[[https://github.com/SymmetryElectronics/EVK2-WAB/blob/master/Images/Getting%20Started%20Guide%20Images/Step2.jpg|width=300px]] |[[https://github.com/SymmetryElectronics/EVK2-WAB/blob/master/Images/Getting%20Started%20Guide%20Images/Step3.jpg|width=300px]] |
+
+**Step 4:**	Make sure the UART switch on the WAB is in the “TE <-> BG” position shown.
+**Step 5:**	Connect the antenna to the SMA connector labeled “ANT” on the edge of the Interface board and insert the SIM card if using a GSM cellular module.
+
+| Step 4 | Step 5 |
+|:------:|:------:|
+|[[https://github.com/SymmetryElectronics/EVK2-WAB/blob/master/Images/Getting%20Started%20Guide%20Images/Step4.jpg|width=200px]] |[[https://github.com/SymmetryElectronics/EVK2-WAB/blob/master/Images/Getting%20Started%20Guide%20Images/Step5.jpg|width=300px]] |
+
+**Step 6:**	Plug the Bluegiga carrier board into the WAB.
+**Step 7:**	Connect the power supply to the EVK2 board as shown below. The green and yellow LEDs on the Wireless Add-on Board should light up.
+
+| Step 6 | Step 7 |
+|:------:|:------:|
+|[[https://github.com/SymmetryElectronics/EVK2-WAB/blob/master/Images/Getting%20Started%20Guide%20Images/Step6.jpg|width=500px]] |[[https://github.com/SymmetryElectronics/EVK2-WAB/blob/master/Images/Getting%20Started%20Guide%20Images/Step7.jpg|width=250px]] |
