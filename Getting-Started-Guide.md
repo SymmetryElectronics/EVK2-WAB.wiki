@@ -37,7 +37,7 @@ This guide only covers the hardware setup for the demo application that comes pr
 
 | Step 4 | Step 5 |
 |:------:|:------:|
-|[[https://github.com/SymmetryElectronics/EVK2-WAB/blob/master/Images/Getting%20Started%20Guide%20Images/Step4.jpg|width=200px]] |[[https://github.com/SymmetryElectronics/EVK2-WAB/blob/master/Images/Getting%20Started%20Guide%20Images/Step5.jpg|width=300px]] |
+|[[https://github.com/SymmetryElectronics/EVK2-WAB/blob/master/Images/Getting%20Started%20Guide%20Images/Step4.jpg|width=200px]] |[[https://github.com/SymmetryElectronics/EVK2-WAB/blob/master/Images/Getting%20Started%20Guide%20Images/Step5.jpg|width=250px]] |
 
 **Step 6:**	Plug the Bluegiga carrier board into the WAB.
 **Step 7:**	Connect the power supply to the EVK2 board as shown below. The green and yellow LEDs on the Wireless Add-on Board should light up.
@@ -45,3 +45,25 @@ This guide only covers the hardware setup for the demo application that comes pr
 | Step 6 | Step 7 |
 |:------:|:------:|
 |[[https://github.com/SymmetryElectronics/EVK2-WAB/blob/master/Images/Getting%20Started%20Guide%20Images/Step6.jpg|width=500px]] |[[https://github.com/SymmetryElectronics/EVK2-WAB/blob/master/Images/Getting%20Started%20Guide%20Images/Step7.jpg|width=250px]] |
+
+**Step 8:**	Turn on the Telit module by pressing and holding the ON button on the carrier board for a few seconds before letting go. Depending on your Telit module setup, the STAT LED may or may not turn on.
+
+[[https://github.com/SymmetryElectronics/EVK2-WAB/blob/master/Images/Getting%20Started%20Guide%20Images/Step8.jpg|width=600px]]
+
+## Install the App
+### For iOS users:
+Currently the app is not available on the Apple app store, so the user has to compile the source code for the app using xCode and load it onto their iPhone manually.
+
+* For xCode 5 and lower, use the iOS app published here:
+https://www.bluegiga.com/en-US/products/ble113-bluetooth-smart-module Navigate to EXAMPLE APPLICATIONS, and download the file “BLE Cable Replacement and Heart Rate demo App for Apple iOS (source code)”
+* For xCode 6, use the iOS app published here:
+https://bluegiga.zendesk.com/entries/102108713-iOS-sample-application-wont-comile
+
+### For Android users:
+To get the android app go to https://www.bluegiga.com/en-US/products/ble113-bluetooth-smart-module  navigate to EXAMPLE APPLICATIONS, and download the file “BLE Android demo App (.apk file)”.
+You will then need to go to Settings->Security and enable Unknown Sources to allow the device to install the app. You will also need to download an APK installer from the play store. Once you have the .apk file, open the APK installer and install the Bluegiga App.
+
+## Run the Example
+In this example the user’s phone is used as a range sensor. When the user moves far enough away from the Bluegiga module, the BLE module detects this and commands the Telit module to send an SMS message to a specified phone number, stating that the user is out of range. The Bluegiga BLE module acts as the host processor which controls the Telit module via AT commands. The smart phone app just acts as a display to communicate between the BLE module and the host.
+Make sure that the EVK2 WAB is on (both LED's in the top right corner are on), and that the Telit module is on by following the steps in the hardware section above. 
+Start the Bluegiga BLE Demo app on your device. The BLE module is set to advertise on boot, so you should see the Screen 1 below on your iOS device or Screen 2 on your Android device, this shows that the BLE module is advertising and can be connected to. Remember to turn on Bluetooth on your device.
