@@ -6,7 +6,7 @@ Welcome to the Symmetry Electronics EVK2 WAB wiki!
 
 This wiki aims to provide the latest content related to the EVK2 WAB (Wireless Add-on Board). If you have anything to add, feel free to do so. If you have any problems related to the EVK2 WAB please contact us by any of the means provided at the bottom of the page.
 
-[[https://github.com/SymmetryElectronics/EVK2-WAB/blob/master/Images/Getting%20Started%20Guide%20Images/Cover%20page.jpg]]
+[[https://github.com/SymmetryElectronics/EVK2-WAB/blob/master/Images/Getting%20Started%20Guide%20Images/Cover%20Page2.jpg]]
 
 ## Overview
 
