@@ -21,7 +21,11 @@ It is not an end product, but rather an engineering evaluation and education too
 ## Where do I buy it?
 The different EVK2 WAB kits are available from www.semiconductorstore.com here:
 
---TBD--
+[WAB1](http://www.semiconductorstore.com/pages/asp/item.asp?itemnumber=wab1): Cellular and Bluetooth Add-on Dev Board  
+[WAB1-DKBLE-IN-A-BOX](http://www.semiconductorstore.com/Cart/pc/viewPrd.asp?idproduct=50858): Bluetooth Smart Development Kit with Wireless-Add-On Board  
+[WAB1-DKBLE-3G-IN-A-BOX](http://www.semiconductorstore.com/cart/pc/viewPrd.asp?idproduct=50855): WAB1 with 3G Cellular and Bluetooth Smart Development Kit  
+[WAB1-DKBLE-LTE-IN-A-BOX-ATT](http://www.semiconductorstore.com/cart/pc/viewPrd.asp?idproduct=50857): WAB1 with AT&T 4G-LTE and Bluetooth Smart Development Kit  
+[WAB1-DKBLE-LTE-IN-A-BOX-V-SM](http://www.semiconductorstore.com/pages/asp/Item.asp?ItemNumber=WAB1-DKBLE-LTE-IN-A-BOX-V-SM): WAB1 with Verizon LTE Cellular and Bluetooth Smart Development Kit  
 
 ## Product Compatibility 
 
