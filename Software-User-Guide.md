@@ -6,6 +6,7 @@ This Software User Guide aims to familiarize you with the software basics of the
 * [Upload Firmware to BLE Module](#upload-firmware-to-ble-module)
   * [Using the External Programming Connector (J6)](#using-the-external-programming-connector-j6)
     * [Connecting the DBKLE Board](#connecting-the-dbkle-board)
+    * [Connecting the CC Debugger](#connecting-the-cc-debugger)
   * [Installing BG Projects](#installing-bg-projects)
   * [No CC Dubugger ot DBKLE Available](#what-if-i-dont-have-a-cc-debugger-or-dbkle-board)
 * [Terminal Communication with Telit Module](#terminal-communication-with-telit-module)
@@ -37,7 +38,7 @@ This method uses the Bluegiga SW Update tool, which can be found on the [Bluegig
 
 __Note:__ The programming connector is not shrouded, so there are two possible orientations in which the female connector of the programmer can be inserted. If your programmer does not pick up the Bluegiga module, try turning the connector around. This will not cause any damage to the parts.
 
-# Connecting the DBKLE Board
+### Connecting the DBKLE Board
 
 You will need to connect the Bluegiga DBKLE board to the EVK WAB through the programming interface. Perform the following steps to set up the connection:
 
@@ -47,6 +48,15 @@ You will need to connect the Bluegiga DBKLE board to the EVK WAB through the pro
 * Set the __DEBUGGER__ switch on the DBKLE to the __OUTPUT__ (right) position
 * Connect a ribbon cable from the __DEBUGGER OUTPUT__ port (bottom right) of the DBKLE to the programming interface port on the EVK2 WAB (J6)
 * On the DBKLE board press the __RESET DEBUGGER__ button. If the light goes green, you have performed the connection set up correctly
+
+### Connecting the CC Debugger
+
+Alternatively, you can connect the Texas Instruments CC Debugger directly to the External Programming Connector (J6) of the EVK2 WAB. Perform the following steps:
+
+* Connect the BLE carrier board to the EVK2 WAB
+* Power on the EVK2 WAB
+* Connect a USB cable from the __PC__ to the __CC Debugger__
+* Connect the ribbon cable from the __CC Debugger__ to __J6__ on the EVK2 WAB
 
 You will need to connect the Bluegiga DBKLE module to the EVK WAB through the programming interface. Perform the following steps to set up the connection:
 
