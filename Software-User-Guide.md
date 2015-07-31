@@ -18,7 +18,11 @@ This Software User Guide aims to familiarize you with the software basics of the
     * [Mini USB Connector on Telit Interface Board](#mini-usb-connector-on-telit-interface-board)
   * [Terminal Application](#terminal-application)
 * [Examples](#examples)
+  * [Telit-BLE Commmunication](#telit-ble-communication)
+  * [External Temp Sensor](#external-temp-sensor)
+  * [ADC Potentiometer](#adc-potentiometer)
   * [OTA Update](#ota-update)
+  * [Buttons](#buttons)
 * [References](#references)
 
 #Host Processor
@@ -149,13 +153,27 @@ __Note:__ By default the Telit module is set to echo, which means that it will f
 
 These examples are supplied on the USB stick that is included with the EVK2 WAB kit. On the USB stick, navigate to SourceCode -> BLE Examples. The entire SourceCode folder is also available from the EVK2 WAB product page on [www.semiconductorstore.com](www.semiconductorstore.com).
 
+Each of the examples have their own wiki page, which can be referred to for detailed explanations of the examples.
+
 ## Telit-BLE Communication
 
-This is the main example supplied with the EVK2 WAB board. The purpose of this example is to demonstrate in detail the working of a typical system shown below. For a quick guide to running the example please see reference [[2](#references)].
+Please refer to [[Telit BLE Communication Example]].
 
-[[https://github.com/SymmetryElectronics/EVK2-WAB/blob/master/Images/Software%20Guide%20Images/TelitBleCommDiagram.png|width=700px]]
+## External Temp Sensor
 
-The above system has multiple BLE sensors which report their data to a single BLE module. This data is then aggregated by the host processor and sent over the Cellular network by the Telit module. It is not cost effective to supply multiple BLE sensors with a kit so this example uses a smartphone as the “sensor” that sends its data to the Bluegiga BLE module. The other difference between this example and the typical system above is that there is no separate host processor. It uses the Bluegiga BLE module as the host processor that controls the Telit module. In a typical system the data will be sent to a server on the internet, but again it is not practical to set up a dedicated server just for an example. This example therefore sends an SMS message to the user’s phone to illustrate the cellular connection in a simple way.
+Please refer to [[External Temperature Sensor Example]].
+
+## ADC Potentiometer
+
+Please refer to [[ADC-Potentiometer Example]].
+
+## OTA Update 
+
+Please refer to [[BLE OTA Firmware Update Example]].
+
+## Buttons 
+
+Please refer to [[External Button Usage Example]].
 
 # References
 
