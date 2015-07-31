@@ -145,4 +145,5 @@ When the hardware setup is complete, open the terminal application and set the b
 
 # References
 
+1. Symmetry EVK2 WAB Getting Started Guide, available from [www.semiconductorstore.com](www.semiconductorstore.com)
 2. Symmetry EVK2 WAB Hardware User Guide, available from [www.semiconductorstore.com](www.semiconductorstore.com)
