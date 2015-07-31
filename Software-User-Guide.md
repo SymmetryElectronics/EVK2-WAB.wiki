@@ -19,8 +19,7 @@ This Software User Guide aims to familiarize you with the software basics of the
   * [Terminal Application](#terminal-application)
 * [Examples](#examples)
   * [OTA Update](#ota-update)
-* [Load Python Script on Telit Module](#load-python-script-on-telit-module)
-* [Additional Drivers and Software](#additional-drivers-and-software)
+* [References](#references)
 
 #Host Processor
 
@@ -146,4 +145,4 @@ When the hardware setup is complete, open the terminal application and set the b
 
 # References
 
-[2] Symmetry EVK2 WAB Hardware User Guide, available from [www.semiconductorstore.com](www.semiconductorstore.com)
+2. Symmetry EVK2 WAB Hardware User Guide, available from [www.semiconductorstore.com](www.semiconductorstore.com)
