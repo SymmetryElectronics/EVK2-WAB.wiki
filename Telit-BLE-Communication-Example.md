@@ -955,5 +955,5 @@ end
 
 ##References 
 
-[1: EVK2 WAB Getting Started Guide](www.semiconductorstore.com)] 
+[1: EVK2 WAB Getting Started Guide](www.semiconductorstore.com)  
 [2 : Bluegiga API Reference ](https://www.bluegiga.com/en-US/products/ble113-bluetooth-smart-module/) 
