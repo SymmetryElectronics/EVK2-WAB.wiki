@@ -63,6 +63,9 @@ Alternatively, you can connect the Texas Instruments CC Debugger directly to the
 
 Once the connection is complete, install and then run the Bluegiga SW Update Tool, an example image is shown below. To compile and upload a script to the BLE module:
 
+* Click on __Browse__ and select the bgproj file for the project (BLE113-project.bgproj in the example below)
+* Click on __Update__
+
 | ![alt text](https://github.com/SymmetryElectronics/EVK2-WAB/blob/master/Images/TelitBleDemo/TelitBleCompile.png) |
 |:----:|
 |Bluegiga SW Update tool successful upload|
@@ -71,7 +74,7 @@ If the connection was performed correctly the SW Updater will find the CC debugg
 
 If the below error message is displayed, you have to manually select the BGBuild.exe file. Click on the __BGBuild__ menu in the top left corner, choose __Select Manually__ and navigate to the BGBuild.exe file in your installation folder. By default, it should be located here: C:\Bluegiga\ble-1.3.2-122\bin\bgbuild.exe
 
-| ![alt text](https://github.com/SymmetryElectronics/EVK2-WAB/blob/master/Images/TelitBleDemo/TelitBleCompile.png) |
+| ![alt text](https://github.com/SymmetryElectronics/EVK2-WAB/blob/master/Images/Software%20Guide%20Images/BleUpdateError.png) |
 |:----:|
 |Bluegiga SW Update tool no BGBuild|
 
