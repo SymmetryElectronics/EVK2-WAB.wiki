@@ -1,8 +1,8 @@
-This page provides instructions for using the WAB board with the Bluegiga BLE Demo iOS and Android apps. It demonstrates how to use the UART connection between the Telit and BLE modules for communication, as well as how to interact with external devices from both the Telit and BLE modules.
+This is the main example supplied with the EVK2 WAB board. The purpose of this example is to demonstrate in detail the working of a typical system shown below. For a quick guide to running the example please see reference [[1](#references)].
 
-__Note__ : In this example the BLE module plays the role of the master and the Telit module played the role of the slave in the UART connection. It is possible to allow the Telit to play master and the BLE to play slave since both can run scripts, see **Example Coming Later** for this.
+[[https://github.com/SymmetryElectronics/EVK2-WAB/blob/master/Images/Software%20Guide%20Images/TelitBleCommDiagram.png|width=700px]]
 
-__Note__: Much of the BLE related component of the application is based on the Bluegiga Cable Replacement App. The application note can be found at [[1](#references)].
+The above system has multiple BLE sensors which report their data to a single BLE module. This data is then aggregated by the host processor and sent over the Cellular network by the Telit module. It is not cost effective to supply multiple BLE sensors with a kit so this example uses a smartphone as the “sensor” that sends its data to the Bluegiga BLE module. The other difference between this example and the typical system above is that there is no separate host processor. It uses the Bluegiga BLE module as the host processor that controls the Telit module. In a typical system the data will be sent to a server on the internet, but again it is not practical to set up a dedicated server just for an example. This example therefore sends an SMS message to the user’s phone to illustrate the cellular connection in a simple way.
 
 #Contents
 
@@ -955,5 +955,5 @@ end
 
 ##References 
 
-[1: Application Note : Bluetooth Smart Cable Replacement](https://www.bluegiga.com/en-US/products/ble113-bluetooth-smart-module/)  
+[1: EVK2 WAB Getting Started Guide](www.semiconductorstore.com)] 
 [2 : Bluegiga API Reference ](https://www.bluegiga.com/en-US/products/ble113-bluetooth-smart-module/) 
