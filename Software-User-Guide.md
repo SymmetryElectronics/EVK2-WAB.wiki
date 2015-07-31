@@ -7,6 +7,7 @@ This Software User Guide aims to familiarize you with the software basics of the
   * [Using the External Programming Connector (J6)](#using-the-external-programming-connector-j6)
     * [Connecting the DBKLE Board](#connecting-the-dbkle-board)
     * [Connecting the CC Debugger](#connecting-the-cc-debugger)
+    * [Uploading the Firmware](#uploading-the-firmware)
   * [Installing BG Projects](#installing-bg-projects)
   * [No CC Dubugger ot DBKLE Available](#what-if-i-dont-have-a-cc-debugger-or-dbkle-board)
 * [Terminal Communication with Telit Module](#terminal-communication-with-telit-module)
@@ -58,15 +59,9 @@ Alternatively, you can connect the Texas Instruments CC Debugger directly to the
 * Connect a USB cable from the __PC__ to the __CC Debugger__
 * Connect the ribbon cable from the __CC Debugger__ to __J6__ on the EVK2 WAB
 
-You will need to connect the Bluegiga DBKLE module to the EVK WAB through the programming interface. Perform the following steps to set up the connection:
+### Uploading the Firmware
 
-
-* Connect the BLE cariier board to the EVK2 WAB
-* Power on the EVK2 WAB
-* Connect a USB cable from the __PC__ to the __DEBUGGER__ port on the DBKLE board
-* Set the __DEBUGGER__ switch on the DBKLE to the __OUTPUT__ (right) position
-* Connect a ribbon cable from the __DEBUGGER OUTPUT__ port (bottom right) of the DBKLE to the programming interface port on the EVK2 WAB (J6) (bottom left in image below)
-* On the DBKLE board press the __RSET DEBUGGER__ button. If the light goes green, you have performed the connection set up correctly
+Once the connection is complete, install and then run the Bluegiga SW Update Tool, an example image is shown below. To compile and upload a script to the BLE module:
 
 ![What's on the board](https://github.com/SymmetryElectronics/EVK2-WAB/blob/master/Images/Hardware%20Guide%20Images/Board_Features.jpg)
 
