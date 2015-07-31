@@ -127,8 +127,23 @@ These are shown below:
 
 ### Type B USB connector on EVK2
 
+For this option, set the jumpers on the EVK2 to USB and the UART switch on the EVK2 WAB to EV <-> TE as shown below.
+
+[[https://github.com/SymmetryElectronics/EVK2-WAB/blob/master/Images/Software%20Guide%20Images/TypeB.png|width=700px]]
 ### Top DB9 RS232 connector on EVK2
+
+For this option, set the jumpers on the EVK2 to RS232 and the UART switch on the EVK2 WAB to EV <-> TE as shown below.
+
+[[https://github.com/SymmetryElectronics/EVK2-WAB/blob/master/Images/Software%20Guide%20Images/Rs232.png|width=700px]]
 
 ### Mini USB connector on Telit Interface board
 
+No additional settings are needed on the EVK2 or the EVK2 WAB boards, because this method connects directly to the Telit module.
+
 ## Terminal Application
+
+When the hardware setup is complete, open the terminal application and set the baud rate to 115200, which is the default for the Telit modules. In the configuration of the terminal program, make sure that the interface which the USB or RS232 cable is connected to is correct (for example it may be USB1 or COM3). The Telit module can now be communicated with by sending AT commands to it. Below is a simple example using Tera Term on a Windows PC. For further help using AT commands with the Telit module please consult reference [[2](#references)]. For detailed information, see the Software User Guide or AT Commands Reference Guide for your specific Telit module, available from the [Telit website](www.telit.com).
+
+# References
+
+[2] Symmetry EVK2 WAB Hardware User Guide, available from [www.semiconductorstore.com](www.semiconductorstore.com)
