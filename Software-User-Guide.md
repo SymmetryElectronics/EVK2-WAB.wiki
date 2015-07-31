@@ -32,7 +32,12 @@ This is the easiest way to upload a script to the BLE module. The following exte
 * Bluegiga DBKLE board, available here: [Bluegiga DBKLE Board](http://www.semiconductorstore.com/cart/pc/viewPrd.asp?idproduct=50102)
 * Texas Instruments CC debugger, available here: [TI CC Debugger](http://www.ti.com/tool/cc-debugger)
 
+This method uses the Bluegiga SW Update tool, which can be found on the [Bluegiga website](www.bluegiga.com). You can also get the SDK from the site which comes with example applications.
+
+__Note:__ The programming connector is not shrouded, so there are two possible orientations in which the female connector of the programmer can be inserted. If your programmer does not pick up the Bluegiga module, try turning the connector around. This will not cause any damage to the parts.
+
 You will need to connect the Bluegiga DBKLE module to the EVK WAB through the programming interface. Perform the following steps to set up the connection:
+
 
 * Connect the BLE cariier board to the EVK2 WAB
 * Power on the EVK2 WAB
