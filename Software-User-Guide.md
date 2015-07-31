@@ -8,11 +8,17 @@ This Software User Guide aims to familiarize you with the software basics of the
     * [Connecting the DBKLE Board](#connecting-the-dbkle-board)
     * [Connecting the CC Debugger](#connecting-the-cc-debugger)
     * [Uploading the Firmware](#uploading-the-firmware)
-  * [Installing BG Projects](#installing-bg-projects)
-  * [No CC Dubugger ot DBKLE Available](#what-if-i-dont-have-a-cc-debugger-or-dbkle-board)
+  * [Using the UART Port](#using-the-uart-port)
+  * [Using the USB Port](#using-the-usb-port)
+  * [Over the Air (OTA)](#over-the-air)
 * [Terminal Communication with Telit Module](#terminal-communication-with-telit-module)
-  * [Set up](#set-up)
-  * [Running](#running)
+  * [Hardware Setup](#hardware-setup)
+    * [Type B USB Connector on EVK2](#type-b-usb-connector-on-evk2)
+    * [Top DB9 RS232 Connector on EVK2](#top-db9-rs232-connector-on-evk2)
+    * [Mini USB Connector on Telit Interface Board](#mini-usb-connector-on-telit-interface-board)
+  * [Terminal Application](#terminal-application)
+* [Examples](#examples)
+  * [OTA Update](#ota-update)
 * [Load Python Script on Telit Module](#load-python-script-on-telit-module)
 * [Additional Drivers and Software](#additional-drivers-and-software)
 
@@ -81,55 +87,26 @@ If the below error message is displayed, you have to manually select the BGBuild
 Once these are all set, the script can be uploaded to the BLE module. Click update and the script should upload. If
 there are any errors the SW Update tool will inform you of the error.
 
-## Installing BG Projects
+## Using the UART Port
 
-Once the connection is complete, install and then open the Bluegiga SW Update tool, an example image is shown below. To compile and upload a script to the BLE module you will need to:
+Still to do.
 
-* To select the bgproj file for the project.
-* To select the BGbuild executable for the SW Update tool.
+## Using the USB Port
 
-These are shown in the image below:
+Still to do.
 
-| ![alt text](https://github.com/SymmetryElectronics/EVK2-WAB/blob/master/Images/TelitBleDemo/TelitBleCompile.png) |
-|:----:|
-|Screenshot of Bluegiga SW Update tool |
+## Over the Air
 
-The top selectable field is the CC debugger. If the connection was performed correctly the SW Updater will find the CC debugger. If you try to update and there is a problem, the green part of the GUI will turn red and an error message will be displayed.
-
-The middle field is where you select the bgproj file that you wish to use.
-
-The BGBuild field is in the top left corner. You can set the Bluegiga SW Updater to manually select the BGBuild executable, however, often it cannot find it and you will have to select it yourself. You only need to do this once. The executable is in the __bin__ folder of wherever the SW Updater was installed.
-
-Once these are all set, the script can be uploaded to the BLE module. Click __update__ and the script should upload. If there are any errors the SW Update tool will inform you of the error.
-
-## What if I Don't have a CC Debugger or DBKLE board?
-
-The Bluegiga SW Updater cannot be used without either a CC Debugger or a DBKLE board.
+To update the firmware on the BLE module wirelessly using the Bluetooth connection, refer to the [OTA Update](#ota-update) section.
 
 #Terminal Communication with Telit Module
 
-## Set up
-For communicating with the Telit module via the terminal, the EVK2 and EVK2 WAB need to be correctly set up. There are two settings for the EVK2 board, which are:
+## Hardware Setup
 
-1. USB connection to the PC
-2. RS232 connection to the PC
+### Type B USB connector on EVK2
 
-You will need to make sure that the RS232/USB switch jumpers on the EVK2 are correctly set for the method that is being used. Consult the UART section of the [Hardware Guide]( https://github.com/SymmetryElectronics/EVK2-WAB/wiki/Hardware-User-Guide#33-uart) to check this. 
+### Top DB9 RS232 connector on EVK2
 
-On EVK2 WAB, set the UART switch (left hand side of the board) to the __EV <-> TE__ (top) position which will allow for UART communication between the Telit connected to the EVK2 WAB and the EVK2 itself.
+### Mini USB connector on Telit Interface board .
 
-## Running
-
-When the set up is complete, open a terminal communication application (for example realterm on Windows, gtkterm on Linux, or screen on Linux or Mac) and set the baud rate to 115200, which is the default for the Telit module.
-
-In the configuration on the terminal program, make sure that the interface which the USB or RS232 cable is connected to is correct (for example it may be USB1 or COM).
-
-The Telit can now be communicated with by sending messages to it. 
-
-__Note__: By default the Telit module is set to echo, which means that it will first send back the command you sent it before sending the response. To disable this, send __"ATE0\r"__. The __\r__ in this case will be the __"ENTER"__ key.
-
-To check that everything is working, send __"AT\r"__, to which the Telit module should respond with "OK".
-
-#Load Python Script on Telit Module
-
-#Additional Drivers and Software
+## Terminal Application
