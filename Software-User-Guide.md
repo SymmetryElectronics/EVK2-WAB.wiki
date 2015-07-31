@@ -141,11 +141,19 @@ No additional settings are needed on the EVK2 or the EVK2 WAB boards, because th
 
 ## Terminal Application
 
-When the hardware setup is complete, open the terminal application and set the baud rate to 115200, which is the default for the Telit modules. In the configuration of the terminal program, make sure that the interface which the USB or RS232 cable is connected to is correct (for example it may be USB1 or COM3). The Telit module can now be communicated with by sending AT commands to it. Below is a simple example using Tera Term on a Windows PC. For further help using AT commands with the Telit module please consult reference [[2](#references)]. For detailed information, see the Software User Guide or AT Commands Reference Guide for your specific Telit module, available from the [Telit website](www.telit.com).
+When the hardware setup is complete, open the terminal application and set the baud rate to 115200, which is the default for the Telit modules. In the configuration of the terminal program, make sure that the interface which the USB or RS232 cable is connected to is correct (for example it may be USB1 or COM3). The Telit module can now be communicated with by sending AT commands to it. Below is a simple example using Tera Term on a Windows PC. For further help using AT commands with the Telit module please consult reference [[1](#references)]. For detailed information, see the Software User Guide or AT Commands Reference Guide for your specific Telit module, available from the [Telit website](www.telit.com).
 
 __Note:__ By default the Telit module is set to echo, which means that it will first send back the command you sent it before sending the response. To disable this, send __"ATE0\r"__. The __\r__ in this case will be the __"ENTER"__ key. To check that everything is working, send __"AT\r"__, to which the Telit module should respond with __"OK"__.
 
+# Examples
+
+These examples are supplied on the USB stick that is included with the EVK2 WAB kit. On the USB stick, navigate to SourceCode -> BLE Examples. The entire SourceCode folder is also available from the EVK2 WAB product page on [www.semiconductorstore.com](www.semiconductorstore.com).
+
+## Telit-BLE Communication
+
+This is the main example supplied with the EVK2 WAB board. The purpose of this example is to demonstrate in detail the working of a typical system shown below. For a quick guide to running the example please see reference [[2](#references)].
+
 # References
 
-1. Symmetry EVK2 WAB Getting Started Guide, available from [www.semiconductorstore.com](www.semiconductorstore.com)
-2. Symmetry EVK2 WAB Hardware User Guide, available from [www.semiconductorstore.com](www.semiconductorstore.com)
+1. Symmetry EVK2 WAB Hardware User Guide, available from [www.semiconductorstore.com](www.semiconductorstore.com)
+2. Symmetry EVK2 WAB Getting Started Guide, available from [www.semiconductorstore.com](www.semiconductorstore.com)
