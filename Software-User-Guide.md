@@ -113,6 +113,18 @@ You can use this same method to connect an external host processor to the Telit 
 
 ## Hardware Setup
 
+There are three different physical ports that can be used for communicating with the Telit module via the terminal program.
+
+| # | Physical port | Description |
+|:-:|:-:|:-:|
+| 1 | Type B USB connector on EVK2 | Connects to Telit UART, via a USB to UART converter (low speed) |
+| 2 | Top DB9 RS232 connector on EVK2 | Connects to Telit UART (low speed) |
+| 3 | Mini USB connector on Telit Interface board | Connects to Telit USB (high speed) |
+
+These are shown below:
+
+| ![alt text](https://github.com/SymmetryElectronics/EVK2-WAB/blob/master/Images/TelitBleDemo/TelitBleCompile.png|300px) | ![alt text](https://github.com/SymmetryElectronics/EVK2-WAB/blob/master/Images/TelitBleDemo/TelitBleCompile.png| 300px) |
+
 ### Type B USB connector on EVK2
 
 ### Top DB9 RS232 connector on EVK2
