@@ -3,8 +3,8 @@ This Software User Guide aims to familiarize you with the software basics of the
 #Contents 
 
 * [Host Processor](#host-processor)
-* [Upload BG Script to BLE Module](#upload-bg-script-to-ble-module)
-  * [Cable Set up](#connecting-the-cables)
+* [Upload Firmware to BLE Module](#upload-firmware-to-ble-module)
+  * [Using the External Programming Connector (J6)](#using-the-external-programming-connector-j6)
   * [Installing BG Projects](#installing-bg-projects)
   * [No CC Dubugger ot DBKLE Available](#what-if-i-dont-have-a-cc-debugger-or-dbkle-board)
 * [Terminal Communication with Telit Module](#terminal-communication-with-telit-module)
@@ -21,11 +21,11 @@ The EVK2 WAB kit has a number of options for which module or processor can run t
 to run without any additional hardware. The BGScript format is also easy to understand and can quite easily be ported to your chosen host processor.
 * Some of the Telit modules allow the user to run a Python script on the module, which can then act as the host.
 
-#Upload BG Script to BLE Module
+#Upload Firmware to BLE Module
 
-The Bluegiga BLE modules have microprocessors embedded which can execute scripts written using the Bluegiga BGScript language. The process of uploading a script to the BLE module is simple, and uses the Bluegiga SW Update tool, which can be found at [Bluegiga's website](https://www.bluegiga.com/en-US/products/software-bluegiga-bluetooth-smart/). You can also get the SDK from the site which comes with example applications. 
+The Bluegiga BLE modules have microprocessors embedded which can execute firmware written using the Bluegiga BGScript language. There are several methods of loading the firmware onto the BLE modules. Each of these methods are described below.
 
-## Connecting the Cables
+## Using the External Programming Connector (J6)
 
 You will need to connect the Bluegiga DBKLE module to the EVK WAB through the programming interface. Perform the following steps to set up the connection:
 
