@@ -153,6 +153,10 @@ These examples are supplied on the USB stick that is included with the EVK2 WAB 
 
 This is the main example supplied with the EVK2 WAB board. The purpose of this example is to demonstrate in detail the working of a typical system shown below. For a quick guide to running the example please see reference [[2](#references)].
 
+[[https://github.com/SymmetryElectronics/EVK2-WAB/blob/master/Images/Software%20Guide%20Images/TelitBleCommDiagram.png|width=700px]]
+
+The above system has multiple BLE sensors which report their data to a single BLE module. This data is then aggregated by the host processor and sent over the Cellular network by the Telit module. It is not cost effective to supply multiple BLE sensors with a kit so this example uses a smartphone as the “sensor” that sends its data to the Bluegiga BLE module. The other difference between this example and the typical system above is that there is no separate host processor. It uses the Bluegiga BLE module as the host processor that controls the Telit module. In a typical system the data will be sent to a server on the internet, but again it is not practical to set up a dedicated server just for an example. This example therefore sends an SMS message to the user’s phone to illustrate the cellular connection in a simple way.
+
 # References
 
 1. Symmetry EVK2 WAB Hardware User Guide, available from [www.semiconductorstore.com](www.semiconductorstore.com)
