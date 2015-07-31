@@ -30,7 +30,7 @@ The Bluegiga BLE modules have microprocessors embedded which can execute firmwar
 This is the easiest way to upload a script to the BLE module. The following external programming devices can be used with this kit:
 
 * Bluegiga DBKLE board, available here: [Bluegiga DBKLE Board](http://www.semiconductorstore.com/cart/pc/viewPrd.asp?idproduct=50102)
-* Texas Instruments CC debugger, available here: [TI CC Debugger](Texas Instruments CC Debugger available here:)
+* Texas Instruments CC debugger, available here: [TI CC Debugger](http://www.ti.com/tool/cc-debugger)
 
 You will need to connect the Bluegiga DBKLE module to the EVK WAB through the programming interface. Perform the following steps to set up the connection:
 
