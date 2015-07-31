@@ -101,12 +101,22 @@ To update the firmware on the BLE module wirelessly using the Bluetooth connecti
 
 #Terminal Communication with Telit Module
 
+During development it may be useful to communicate directly with the Telit module via a Terminal program. This allows you to control the Telit module by sending AT commands. For a detailed description of the AT commands for your Telit module, please download the “AT Commands Reference Guide” for your specific Telit module from the [Telit website](www.telit.com). Below are some examples of terminal programs that can be used:
+
+|Operating System | Terminal Programs |
+|:---------------:|:-----------------:|
+| Windows         | Tera Term, Realterm, Putty |
+| Linux           | Gtkterm, screen    |
+| Mac             | screen             |
+
+You can use this same method to connect an external host processor to the Telit module.
+
 ## Hardware Setup
 
 ### Type B USB connector on EVK2
 
 ### Top DB9 RS232 connector on EVK2
 
-### Mini USB connector on Telit Interface board .
+### Mini USB connector on Telit Interface board
 
 ## Terminal Application
