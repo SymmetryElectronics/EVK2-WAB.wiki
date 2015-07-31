@@ -2,6 +2,7 @@ This Software User Guide aims to familiarize you with the software basics of the
 
 #Contents 
 
+* [Host Processor](#host-processor)
 * [Upload BG Script to BLE Module](#upload-bg-script-to-ble-module)
   * [Cable Set up](#connecting-the-cables)
   * [Installing BG Projects](#installing-bg-projects)
@@ -11,6 +12,14 @@ This Software User Guide aims to familiarize you with the software basics of the
   * [Running](#running)
 * [Load Python Script on Telit Module](#load-python-script-on-telit-module)
 * [Additional Drivers and Software](#additional-drivers-and-software)
+
+#Host Processor
+
+The EVK2 WAB kit has a number of options for which module or processor can run the host application. The choice is up to the user:
+* An external processor (such as a PC or micro) can be used as the host. In this configuration the Telit module can be controlled via AT commands and the Bluegiga module via the Bluegiga API protocol.
+* The Bluegiga module can be used to run a script (in BGScript format), and control the Telit module via AT commands. This method was used to create the examples in this document, because it allows the example
+to run without any additional hardware. The BGScript format is also easy to understand and can quite easily be ported to your chosen host processor.
+* Some of the Telit modules allow the user to run a Python script on the module, which can then act as the host.
 
 #Upload BG Script to BLE Module
 
