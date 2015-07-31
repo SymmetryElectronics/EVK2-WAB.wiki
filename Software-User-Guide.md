@@ -1,4 +1,4 @@
-This page aims to familiarize you with all the basic commands required to use the EVK2 WAB. It also explains where you can get any required drivers and download software related to the EVK2 WAB.
+This Software User Guide aims to familiarize you with the software basics of the EVK2 WAB. It is not meant to replace any of the Telit or Bluegiga software guides, but rather to give a quick introduction to the basics and explain the Symmetry examples in more detail. Please refer to the Bluegiga and Telit module documentation for a more detailed explanation of the module software.
 
 #Contents 
 
