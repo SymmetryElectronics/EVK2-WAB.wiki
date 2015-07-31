@@ -123,7 +123,8 @@ There are three different physical ports that can be used for communicating with
 
 These are shown below:
 
-| [[https://github.com/SymmetryElectronics/EVK2-WAB/blob/master/Images/Software%20Guide%20Images/Hardware12.jpeg|width=300px)]] | [[https://github.com/SymmetryElectronics/EVK2-WAB/blob/master/Images/Software%20Guide%20Images/Hardware2.jpeg|width=300px]] |
+|:-:|:-:|
+| [[https://github.com/SymmetryElectronics/EVK2-WAB/blob/master/Images/Software%20Guide%20Images/Hardware12.jpeg|width=300px]] | [[https://github.com/SymmetryElectronics/EVK2-WAB/blob/master/Images/Software%20Guide%20Images/Hardware2.jpeg|width=300px]] |
 
 ### Type B USB connector on EVK2
 
