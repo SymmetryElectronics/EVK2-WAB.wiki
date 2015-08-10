@@ -1,3 +1,5 @@
+A pdf version of this guide is available here: [WAB1 Software User Guide rev1.pdf](http://www.semiconductorstore.com/pages/asp/DownloadAttachment.asp?d=85286&e=i)
+
 This Software User Guide aims to familiarize you with the software basics of the EVK2 WAB. It is not meant to replace any of the Telit or Bluegiga software guides, but rather to give a quick introduction to the basics and explain the Symmetry examples in more detail. Please refer to the Bluegiga and Telit module documentation for a more detailed explanation of the module software.
 
 #Contents 
