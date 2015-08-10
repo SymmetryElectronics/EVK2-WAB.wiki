@@ -1,3 +1,5 @@
+A pdf version of this guide is available here: [WAB1 Getting Started Guide rev1.pdf](http://www.semiconductorstore.com/pages/asp/DownloadAttachment.asp?d=85285&e=i)
+
 ## Purpose of this guide
 
 This guide walks you through the setup for the demo application that comes pre-loaded with the kit. It is recommended that you start with this example to verify that the hardware setup is working correctly, before you attempt to run your own application on the kit.
