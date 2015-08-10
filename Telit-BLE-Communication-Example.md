@@ -107,7 +107,11 @@ Once __START__ has been sent the application begins and the BLE will send comman
 
 Once the screen appears, enter a cellphone number. The cellphone number should be a number that you would like to receive the response SMS (ideally the number of the device you are using if it has a sim).
 
-The application should then inform you that the number has been saved. Again let the application continue. The default setting for the application is to use the RSSI strength to determine if the an SMS should be sent. In this case, you will be prompted with a message to set the RSSI strength, shown by __Screen 9__ and __Screen 10__below, which is the condition for when a message is sent. Enter a value between 40 and 90. The table below shows some approximate distances for the chosen RSSI value.
+The application should then inform you that the number has been saved.
+
+## Using the RSSI Value
+
+This is the default setting and uses the RSSI strength to determine if the an SMS should be sent. In this case, you will be prompted with a message to set the RSSI strength, shown by __Screen 9__ and __Screen 10__ below. When the RSSI strength drops below (is more negative than the negative of the value you enter) the strength you choose, and SMS will be sent.  Enter a value between 40 and 90. The table below shows some approximate distances for the chosen RSSI value.
 
 |Approx Distance (meters) | RSSI Choice |
 |:---:|:---|
@@ -115,21 +119,33 @@ The application should then inform you that the number has been saved. Again let
 | 0.8 | 50 |
 | 2   | 60 |
 
-The higher that value, the further you will need to be from the EVK2 WAB for an SMS to be sent. 
+The higher the chosen RSSI value, the further you will need to be from the EVK2 WAB for an SMS to be sent. 
 
-Alternatively, if the ```use_rssi``` variable in BGScript is set to 0, then you will be prompted to enter a number between 0 and 9. The screen at this stage which will look like __Screen 11__ or __Screen 12__.
+| Screen 9 | Screen 10 |
+|:----:|:--------:|
+|[[https://github.com/SymmetryElectronics/EVK2-WAB/blob/master/Images/TelitBleDemo/Screen9.PNG|width=200px]] |  | 
 
-| Screen 9 | Screen 10 | Screen 11 |Screen 12|
-|:----:|:--------:|:--------:|:--:|
-|[[https://github.com/SymmetryElectronics/EVK2-WAB/blob/master/Images/TelitBleDemo/Screen9.PNG|width=200px]] |  |  | | 
+The BLE module will constantly send the current RSSI value. Move further away from the EVK2 WAB, and when you are far enough away from the EVK2 WAB, a command will be sent to the Telit module to send and SMS. The app on the device will also show a message saying that the SMS has been sent. This process is shown in __Screen 11__ and __Screen 12__.
 
-If the RSSI value is being used, then the BLE module will constantly send the current RSSI value. Move away from the EVK2 WAB, and when you are far enough away from the EVK2 WAB, a command will be sent to the Telit module to send and SMS. The app on the device will also show a message saying that the SMS has been sent. This process is shown in __Screen 13__ and __Screen 14__.
+| Screen 11 | Screen 12 |
+|:---:|:---|
+|[[https://github.com/SymmetryElectronics/EVK2-WAB/blob/master/Images/TelitBleDemo/Screen11.PNG|width=200px]] | [[https://github.com/SymmetryElectronics/EVK2-WAB/blob/master/Images/TelitBleDemo/Screen12.png|width=200px]] |
+
+The application will then go back to the beginning. You should again see the "__'START' TO BEGIN__" message and can proceed in the same manner.
+ 
+## Choosing a Number
+
+Alternatively, if the ```use_rssi``` variable in BGScript is set to 0, then you will be prompted to enter a number between 0 and 9 rather than being asked to set the RSSI strenth. The screen at this stage will look then like __Screen 13__ or __Screen 14__.
+
+| Screen 13 | Screen 14 |
+|:--:|:--|
+| | |
 
 If the RSSI value isn't being used and you entered a number, the Telit module will send an SMS to the cellphone number that was set earlier. After a few seconds, the SMS should be received by the device. The application will let you know that the SMS has been sent and will look like __Screen 15__ or __Screen 16__.
 
-| Screen 13 | Screen 14 | Screen 15 | Screen 16 |
-|:--------:|:---------:|:----|
-|[[https://github.com/SymmetryElectronics/EVK2-WAB/blob/master/Images/TelitBleDemo/Screen13.PNG|width=150px]] | | | |
+| Screen 15 | Screen 16 |
+|:--------:|:---------:|
+|||[[https://github.com/SymmetryElectronics/EVK2-WAB/blob/master/Images/TelitBleDemo/Screen16.png|width=200px]] | 
 
 The application will then go back to the beginning. You should again see the "__'START' TO BEGIN__" message and can proceed in the same manner.
 
