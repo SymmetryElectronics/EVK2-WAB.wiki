@@ -145,7 +145,7 @@ If the RSSI value isn't being used and you entered a number, the Telit module wi
 
 | Screen 15 | Screen 16 |
 |:--------:|:---------:|
-|||[[https://github.com/SymmetryElectronics/EVK2-WAB/blob/master/Images/TelitBleDemo/Screen16.png|width=200px]] | 
+||[[https://github.com/SymmetryElectronics/EVK2-WAB/blob/master/Images/TelitBleDemo/Screen16.png|width=200px]] | 
 
 The application will then go back to the beginning. You should again see the "__'START' TO BEGIN__" message and can proceed in the same manner.
 
