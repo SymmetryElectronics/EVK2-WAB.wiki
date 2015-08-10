@@ -65,7 +65,7 @@ Once you have the ___.apk__ file, open the APK installer and install the Bluegig
 
 ##Telit BLE Communication Demo Code
 
-Next you will need the Telit Ble Communication Demo code to install on BLE module connected to the EVK2 WAB. This can be found in the EVK2-WAB repository at [Telit BLE Communication Demo Code](https://github.com/X-Intellect/EVK2-WAB/tree/master/ExampleApplications/Telit_BLE_Demo). 
+Next you will need the Telit Ble Communication Demo code to install on the BLE module connected to the EVK2 WAB. This can be found in the EVK2-WAB repository at [Telit BLE Communication Demo Code](https://github.com/X-Intellect/EVK2-WAB/tree/master/ExampleApplications/Telit_BLE_Demo). 
 
 Once you have the code downloaded and in it's own folder, you are ready to install the app. 
 
@@ -79,17 +79,20 @@ Once you have installed the Bluegiga BLE Demo app and the Telit Ble Communicatio
 
 Make sure that the EVK2 WAB is on (both LED's in the top right corner are on), and that the Telit module is on (the light in the bottom right corner is on), and that the BLE module is connected to the EVK2 WAB. 
 
-Start the Bluegiga BLE Demo app on your device. The BLE module is set to advertise on boot, so you should see the __Screen 1__ below on your iOS device or __Screen 2__ on your Android device, this shows that the BLE module is advertising and can be connected to.
+Start the Bluegiga BLE Demo app on your device. The BLE module is set to advertise on boot, so you should see __Screen 1__ below on your iOS device or __Screen 2__ on your Android device, this shows that the BLE module is advertising and can be connected to.
 
 | Screen 1 | Screen 2 |
 |:--------:|:--------:|
 |[[https://github.com/X-Intellect/EVK2-WAB/blob/master/Images/TelitBleDemo/Screen1.jpg|width=300px]] |[[https://github.com/X-Intellect/EVK2-WAB/blob/master/Images/TelitBleDemo/Screen2.png|width=300px]] |
-
+ 
 Next select the __Bluegiga CR Demo__ from __Screen 1__ or __Screen 2__ and then select the __BG Cable Replacement__ service, or __Unknown Service__ if using Android, from the list that will appear. The list should look like __Screen 3__ or __Screen 4__ for the iOS and Android devices, respectively.
 
 | Screen 3 | Screen 4 |
 |:--------:|:--------:|
 |[[https://github.com/X-Intellect/EVK2-WAB/blob/master/Images/TelitBleDemo/Screen3.jpg|width=300px]] |[[https://github.com/X-Intellect/EVK2-WAB/blob/master/Images/TelitBleDemo/Screen4.png|width=300px]]| 
+
+Once you have selected the service, the application will start. You should be presented with a "'START' to begin" message (__Sreen 5 and 6__ below), which is waiting for __START__ to be sent to the application before it begins.  
+__NOTE:__ The message displays after 4 seconds from when the __Bluegiga CR Demo__ is selected in __Screen 1__ and __Screen 2__. If you wait longer than 4 seconds from selecting __Bluegiga CR Demo__, you will not see the message. However, sending '__START__' will still begin the appplication. 
 
 Once the __BG Cable Replacement__ service has been selected the example has begun and the BLE will send commands to the Telit module to check that the interfaces are working. The BLE module will send logs back to the app stating the current progress. Let the example run until you are asked to enter a cellphone number and your screen looks like __Screen 5__ for iOS, or __Screen 6__ for Android.
 
