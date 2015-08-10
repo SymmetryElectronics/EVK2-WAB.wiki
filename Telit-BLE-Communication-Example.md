@@ -102,9 +102,8 @@ __NOTE:__ The message displays after 4 seconds from when the __Bluegiga CR Demo_
 Once __START__ has been sent the application begins and the BLE will send commands to the Telit module to check that the interfaces are working. The BLE module will send log messages back to the app stating the current progress. Let the example run until you are asked to enter a cellphone number and your screen looks like __Screen 7__ for iOS, or __Screen 8__ for Android.
 
 | Screen 7 | Screen 8 |
-|:--:|:--|
-|[[https://github.com/SymmetryElectronics/EVK2-WAB/blob/master/Images/TelitBleDemo/Screen7.PNG|width=300px]] |
-[[https://github.com/SymmetryElectronics/EVK2-WAB/blob/master/Images/TelitBleDemo/Screen8.png|width=300px]]
+|:--:|:--:|
+|[[https://github.com/SymmetryElectronics/EVK2-WAB/blob/master/Images/TelitBleDemo/Screen7.PNG|width=300px]] |[[https://github.com/SymmetryElectronics/EVK2-WAB/blob/master/Images/TelitBleDemo/Screen8.png|width=300px]]
 
 Once the screen appears, enter a cellphone number. The cellphone number should be a number that you would like to receive the response SMS (ideally the number of the device you are using if it has a sim).
 
@@ -121,8 +120,8 @@ The higher that value, the further you will need to be from the EVK2 WAB for an 
 Alternatively, if the ```use_rssi``` variable in BGScript is set to 0, then you will be prompted to enter a number between 0 and 9. The screen at this stage which will look like __Screen 11__ or __Screen 12__.
 
 | Screen 9 | Screen 10 | Screen 11 |Screen 12|
-|:----:|:--------:|:--------:|
-|[[https://github.com/SymmetryElectronics/EVK2-WAB/blob/master/Images/TelitBleDemo/Screen9.PNG|width=150px]] |  |  | | 
+|:----:|:--------:|:--------:|:--:|
+|[[https://github.com/SymmetryElectronics/EVK2-WAB/blob/master/Images/TelitBleDemo/Screen9.PNG|width=200px]] |  |  | | 
 
 If the RSSI value is being used, then the BLE module will constantly send the current RSSI value. Move away from the EVK2 WAB, and when you are far enough away from the EVK2 WAB, a command will be sent to the Telit module to send and SMS. The app on the device will also show a message saying that the SMS has been sent. This process is shown in __Screen 13__ and __Screen 14__.
 
