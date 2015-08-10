@@ -15,6 +15,7 @@ The above system has multiple BLE sensors which report their data to a single BL
 [Running the Example](#running-the-example)
 * [Using the RSSI value](#using-the-rssi-value)
 * [Choosing a number](#choosing-a-number)  
+
 [Example Code Walk-Through](#example-code-walk-through)
 * [Creating the Project](#creating-the-project)
 * [Hardware Configuration](#hardware-configuration)
