@@ -95,13 +95,63 @@ there are any errors the SW Update tool will inform you of the error.
 
 ## DFU Update
 
+Bluegiga knowledge base articles for updating the BLE module firmware using DFU can be found here [Bluegiga DFU update](https://bluegiga.zendesk.com/entries/42713448--REFERENCE-Updating-BLE-module-firmware-using-UART-DFU). The sections below will provide a simplified version.
+
+It is important to note the limitations of updating the firmware using DFU. Areas of the configuration which cannot be modified when using DFU are:
+
+*  __Bootloader__ 
+*  __Hardware setup__
+
+Not being able to change the bootloader means that if the project is configured to boot using UART, then it cannot also be booted using USB, and vice versa.
+
+Not being able to change the hardware setup means that once the peripherals used by the project have been set, they cannot be changed. For example, if the UART interface (in the __hardware.xml__ file) is set to use the API endpoint ('__endpoint="api"__') then you cannot use the DFU update to change the endpoint to none ('__endpoint="none"__').
+
+__Note:__ BLE modules can use either the BGAPI or BGSCript, and only one can be enabled at a time, so if BGScript is being used then the BGAPI cannot be, and vice versa. Furthermore, the BLEGUI needs the module to use BGAPI (which means setting ```enpoint="api"``` for the __USB__ or __UART__ interface in the ```hardware.xml``` file), which means that you cannot use the BLEGUI to update the firmware using DFU if your project uses BGScript. 
+
 ### Using the UART Port
 
-Still to do.
 
 ### Using the USB Port
 
-Still to do.
+The BLE module will need to have firmware already flashed (uploading using the CC debugger) which allows the module firmware to be updated using USB. This means:
+
+* In the ```*.bgptoj``` file there is __NO__ line that allows uart bootloading, specifically the line ```<boot fw="bootuart/>``` must not be present.
+* In the ```hardware.xml``` file the module must be configured to enable the BGAPI endpoint for usb, specifically the line ```<usb enable="true" endpoint="api"/>``` must be present.
+
+The USBCDC example provided in the BLE SDK has the correct configuration. The rest of this example has the USBCDC example pre-flashed.
+
+Next, connect a USB mini cable to the WAB and open the BLEGUI. Since the API endpoint is being useb, the BLEGUI can detect the device. From the menu at the top of the window, you should be able to select the device (__Bluegiga Bluetooth Low Energy__ in the image below), and can then attach it. To verify that connection, select __Commands -> info__ from the menu at the top of the screen. You should then see a log similar to that at the bottom of the image below.
+
+| BLEGUI Screen for USB DFU |
+|:--:|
+|[[|width=600px]]|
+
+Next select __Commands -> DFU -> Boot into DFU mode__ (make sure that you are in the __USB Bootloader__ tab). This will detach your device (at the top of the screen it will say __Disconnected__ in a red box), shown in the image below.
+
+| BLEGUI Screen for DFU Reboot |
+|:--:|
+|[[|width=600px]]|
+
+You can verify that the device is still recognized by Windows by going to __Device Manager__ and looking under __libusb devices__, you should see __Bluegiga Bluetooth Low Energy DFU__, as in the following image:
+
+| BLEGUI Screen for DFU Device |
+|:--:|
+|[[|width=600px]]|
+
+__Note:__ If you select __Refresh__ to try and reattach the device, the device will not be available. This is not a problem, as we just verified that windows recognizes the device.
+
+In the DFU window of the BLEGUI, select __Browse__ and choose the ```.hex``` file you would like to flash to the module (The ```.hex``` file from the USBCDC example was used). Make sure that 
+
+* VID = 2458
+* PID = FFFE
+
+Then select __Upload__ and the firmware will be flashed to the BLE module. You should see a __Finished__ message in the BLEGUI DFU window, as shown below:
+
+| BLEGUI Screen for DFU Device |
+|:--:|
+|[[|width=600px]]|
+
+You can then __Refresh__ the list of available ports are the top of the BLEGUI, and you should again find the __Bluegiga Bluetooth  Low Energy__ device.
 
 ### Over the Air
 
