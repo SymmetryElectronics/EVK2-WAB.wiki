@@ -10,9 +10,10 @@ This Software User Guide aims to familiarize you with the software basics of the
     * [Connecting the DBKLE Board](#connecting-the-dbkle-board)
     * [Connecting the CC Debugger](#connecting-the-cc-debugger)
     * [Uploading the Firmware](#uploading-the-firmware)
-  * [Using the UART Port](#using-the-uart-port)
-  * [Using the USB Port](#using-the-usb-port)
-  * [Over the Air (OTA)](#over-the-air)
+  * [DFU Update](#dfu-update)
+    * [Using the UART Port](#using-the-uart-port)
+    * [Using the USB Port](#using-the-usb-port)
+    * [Over the Air (OTA)](#over-the-air)
 * [Terminal Communication with Telit Module](#terminal-communication-with-telit-module)
   * [Hardware Setup](#hardware-setup)
     * [Type B USB Connector on EVK2](#type-b-usb-connector-on-evk2)
@@ -92,15 +93,17 @@ If the below error message is displayed, you have to manually select the BGBuild
 Once these are all set, the script can be uploaded to the BLE module. Click update and the script should upload. If
 there are any errors the SW Update tool will inform you of the error.
 
-## Using the UART Port
+## DFU Update
+
+### Using the UART Port
 
 Still to do.
 
-## Using the USB Port
+### Using the USB Port
 
 Still to do.
 
-## Over the Air
+### Over the Air
 
 To update the firmware on the BLE module wirelessly using the Bluetooth connection, refer to the [OTA Update](#ota-update) section.
 
