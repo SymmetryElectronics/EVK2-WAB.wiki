@@ -120,19 +120,19 @@ The BLE module will need to have firmware already flashed (uploading using the C
 
 The USBCDC example provided in the BLE SDK has the correct configuration. The rest of this example has the USBCDC example pre-flashed (uploaded using the CC debugger).
 
-Next, connect a USB mini cable to the WAB and open the BLEGUI. Since the API endpoint is being useb, the BLEGUI can detect the device. From the menu at the top of the window, you should be able to select the device (__Bluegiga Bluetooth Low Energy__ in the image below), and can then attach it. To verify that connection, select __Commands -> Info__ from the menu at the top of the screen. You should then see a log similar to that at the bottom of the image below.
+Next, connect a USB mini cable to the WAB and open the BLEGUI. Since the API endpoint is being used, the BLEGUI can detect the device. From the menu at the top of the window, you should be able to select the device (__Bluegiga Bluetooth Low Energy__ in the image below), and can then attach it. To verify the connection, select __Commands -> Info__ from the menu at the top of the screen. You should then see a log similar to that at the bottom of the image below.
 
 | BLEGUI Screen for USB DFU |
 |:--:|
 |[[https://github.com/SymmetryElectronics/EVK2-WAB/blob/master/Images/Software%20Guide%20Images/usb1.png|width=600px]]|
 
-Next select __Commands -> DFU -> Boot into DFU mode__ (make sure that you are in the __USB Bootloader__ tab). This will cause the device to be detached (at the top of the screen it will say __Disconnected__ in a red box), shown in the image below.
+Next select __Commands -> DFU -> Boot into DFU mode__ (make sure that you are in the __USB Bootloader__ tab). This will cause the device to be detached (at the top of the screen it will say __Disconnected__ in a red box). You should also note that the command was issued in the log at the bottom of the screen. All shown in the image below.
 
 | BLEGUI Screen for DFU Reboot |
 |:--:|
 |[[https://github.com/SymmetryElectronics/EVK2-WAB/blob/master/Images/Software%20Guide%20Images/usb2.png|width=600px]]|
 
-You can verify that the device is still recognized by Windows by going to __Device Manager__ and looking under __libusb devices__. You should see __Bluegiga Bluetooth Low Energy DFU__, as in the following image:
+You can verify that the device is still recognized by Windows by going to __Device Manager__ and looking under __libusb devices__. You should see __Bluegiga Bluetooth Low Energy DFU__, as in the following image.
 
 | BLEGUI Screen for DFU Device |
 |:--:|
@@ -145,7 +145,7 @@ In the DFU window of the BLEGUI, select __Browse__ and choose the ```.hex``` fil
 * VID = 2458
 * PID = FFFE
 
-Then select __Upload__ and the firmware will be flashed to the BLE module. You should see a __Finished__ message in the BLEGUI DFU window, as shown below:
+Then select __Upload__ and the firmware will be flashed to the BLE module. You should see a __Finished__ message in the BLEGUI DFU window, as shown below.
 
 | BLEGUI Screen for DFU Device |
 |:--:|
