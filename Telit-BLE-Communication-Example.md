@@ -142,13 +142,13 @@ Alternatively, if the ```use_rssi``` variable in BGScript is set to 0, then you 
 
 | Screen 13 | Screen 14 |
 |:--:|:--|
-| | |
+| [[https://github.com/SymmetryElectronics/EVK2-WAB/blob/master/Images/TelitBleDemo/Screen13.PNG|width=200px]]| |
 
 If the RSSI value isn't being used and you entered a number, the Telit module will send an SMS to the cellphone number that was set earlier. After a few seconds, the SMS should be received by the device. The application will let you know that the SMS has been sent and will look like __Screen 15__ or __Screen 16__.
 
 | Screen 15 | Screen 16 |
 |:--------:|:---------:|
-||[[https://github.com/SymmetryElectronics/EVK2-WAB/blob/master/Images/TelitBleDemo/Screen16.png|width=200px]] | 
+|[[https://github.com/SymmetryElectronics/EVK2-WAB/blob/master/Images/TelitBleDemo/Screen15.PNG|width=200px]]|[[https://github.com/SymmetryElectronics/EVK2-WAB/blob/master/Images/TelitBleDemo/Screen16.png|width=200px]] | 
 
 The application will then go back to the beginning. You should again see the "__'START' TO BEGIN__" message and can proceed in the same manner.
 
