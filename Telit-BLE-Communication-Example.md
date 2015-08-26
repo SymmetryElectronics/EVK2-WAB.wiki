@@ -42,6 +42,11 @@ The above system has multiple BLE sensors which report their data to a single BL
         * [Check Event Cause](#check-event-cause)
         * [Get Cellphone Number (connected = 6)](#get-cellphone-number-connected--6)
         * [Set SMS Buffer (connected = 8)](#set-sms-buffer-connected--8)  
+           * [Setup SMS](#setup-sms-procedure)
+           * [RSSI Convert](#rssi-convert-procedure)
+        * [Check for Start](#check-for-start)
+    * [Event : Connection Disconnected](#event-connection-disconnected)
+        * [Reset Telit](#reset-telit-procedure)
     * [Event : System Endpoint Watermark Tx ](#event-system-endpoint-watermark-tx)      
     * [Event : System Endpoint Watermark Rx ](#event-system-endpoint-watermark-rx)  
     * [Event : Attributes Status ](#event-attributes-status)  
@@ -849,34 +854,34 @@ To send an SMS using the Telit the 'AT+CMGS="cellno"' command must be sent, so t
 __Note__: It is normally easier to append the return carriage to the end of the original message, however, the BLE module can only send and receive a maximum of 20 bytes. Since the ```sms_comm``` buffer was already 20 bytes the return carriage was send after the ```sms_comm``` buffer.
 
 The code snippet is given below:
-```pyhton
+```python
 # Procedure for setting up the SMS message 
 procedure setup_sms()
 
     # Disable RX watermarks
-	call system_endpoint_set_watermarks( 5, 0, $ff )
+    call system_endpoint_set_watermarks( 5, 0, $ff )
 
-	# Send command to Telit telling it we want to use strings
-	call system_endpoint_tx( 5, 10, "AT+CMGF=1\r" )
+    # Send command to Telit telling it we want to use strings
+    call system_endpoint_tx( 5, 10, "AT+CMGF=1\r" )
 	 
-	# Define the string value of " 
-	icomma( 0 : 1 ) = $22
+    # Define the string value of " 
+    icomma( 0 : 1 ) = $22
 
     # Copy the cell number into the SMS command
-	memcpy( sms_comm( 9 ), cell( 0 ), cell_len ) 
+    memcpy( sms_comm( 9 ), cell( 0 ), cell_len ) 
 
-	# Add in the quotes (" character) around 
+    # Add in the quotes (" character) around 
     # the cellphone number
-	memcpy( sms_comm( 8  ), icomma( 0 ), 1 )			
-	memcpy( sms_comm( 19 ), icomma( 0 ), 1 )
+    memcpy( sms_comm( 8  ), icomma( 0 ), 1 )			
+    memcpy( sms_comm( 19 ), icomma( 0 ), 1 )
 		
     # Send the SMS command followed by the return carriage
-	call system_endpoint_tx( 5, 20, sms_comm( 0 : 20 ) )
-	call system_endpoint_tx( 5, 1, "\r" )
+    call system_endpoint_tx( 5, 20, sms_comm( 0 : 20 ) )
+    call system_endpoint_tx( 5, 1, "\r" )
 end 
 ```
 
-####RSSI convert Procedure
+####RSSI Convert Procedure
 
 The value received from the user's device is a 2 byte ASCII string which holds the number entered. This must be converted to a representation that can be understood by the BLE module. The BLE module will use 2's compliment for comparison. First the tens value is extracted from the ```rssi_input``` varaible, and is then converted from its ASCII representation to a integer representation. The same is then done for the ones value. The two values are then put together to make a singe value which is stored in ```rssi_value```. To account for the two's complement, and since the RSSI value is always a negative but the user is asked for a positive value, the ```rssi_value``` is subtracted from 256. The following table gives some example of two's complement rssi values and the decimal equivalent.
 
@@ -898,27 +903,56 @@ The code snippet for the conversion is given below:
 # Value to convert is rssi_input
 procedure rssi_convert()
 	
-	# Convert tens component to int
-	temp_tens = rssi_input( 0 : 1 ) - 48
+    # Convert tens component to int
+    temp_tens = rssi_input( 0 : 1 ) - 48
     
     # Convert ones component to int
     temp_ones = rssi_input( 1 : 1 ) - 48
 
-	# Add the values together
-	rssi_value = ( temp_tens * 10 ) + temp_ones
+    # Add the values together
+    rssi_value = ( temp_tens * 10 ) + temp_ones
 
-	# Incorporate negative of RSSI and two's complement
-	rssi_value = 256 - rssi_value  
+    # Incorporate negative of RSSI and two's complement
+    rssi_value = 256 - rssi_value  
 end 
 ``` 
+
+####Check for Start 
+
+This section checks if the user has sent the 'START' message so that the checks for determining the state of the Telit module can begin. If the message sent by the user matches the string 'START' then the connected variable is set to 0 so that the Telit module checks begin and the start variables are reset. If the message does not match the 'START' string, the state remains the same and a message telling the user that an incorrect message was sent, is sent to the user. The code snippet for this section is given below.
+
+```python
+if can_start = iters_till_start_displayed then
+    # Check if the message says 'START'
+    if memcmp( out( 0 ), start( 0 ), 5 ) then 
+        connected           = 0
+        can_start           = 0
+        start_displayed     = 0
+        call attributes_write( xgatt_data, 0, 9, "STARTING\n" )
+        call attributes_user_write_response( 0, 0 ) 
+    else
+        call attributes_write( xgatt_data, 0, 20, "'START' NOT ENTERED\n" )
+        call attributes_user_write_response( 0, 0 ) 
+    end if
+end if
+```
+
 ###Event Connection Disconnected
 
-When the bluetooth connection between the BLE module and the device that is running the app, is lost, a disconnection event occurs. When this happens the BLE is set to start advertising again so that the app can find the BLE module.  
-The code snippet for this section is given below:
+When the bluetooth connection between the BLE module and the device that is running the app is lost, a disconnection event occurs. When this happens the BLE is set to start advertising again so that the app can find the BLE module. Additionally, ```telit_reset``` procedure is called to leave the Telit module in a known state, and the start variables are reset so that when the connection is re-established the application proceeds from the beginning. The code snippet for this section is given below:
 
 ```python
 # Executed when the connection is lost 
-event connection_disconnected( connection, reason )
+event connection_disconnected( connection, reason ) 
+    # Reset Telit bu flushing the sms buffer
+    call reset_telit()
+
+    # Reset BLE module
+    connected                   = -1
+    can_start                   = 0
+    start_displayed             = 0
+    iters_till_start_displayed  = 8         # Wait longer before displaying start message
+
     # Disable all watermarks
     call system_endpoint_set_watermarks( 5, 0, 0 )
 
@@ -926,6 +960,22 @@ event connection_disconnected( connection, reason )
     call gap_set_mode( gap_general_discoverable, gap_undirected_connectable )
 end 
 ``` 
+
+####Reset Telit procedure
+
+The ```reset_telit()``` procedure sends a hex 1B value to the telit module. If the application disconnects while the sms buffer of the Telit module has a message (i.e the Telit module is waiting for a 1A message so that it can send the sms in the buffer), then when the BLE tries to send UART commands to it, it will not respond. By sending 1B to the Telit module, it is being told that any message in the buffer should be discarded. If the Telit module not in the state where it is waiting for the 1A command, then sending 1B will have no effect as it will not be registered as a valid command by the Telit module. The code snippet for this section is given below.
+
+```python
+# Reset Telit so state is known
+procedure reset_telit()
+
+    # Disable watermarks
+    call system_endpoint_set_watermarks( 5, 0, $ff )
+
+    # Reset Telit sms buffer
+    call system_endpoint_tx( 5, 1, "\x1b" )
+end 
+```
 
 ###Event System Endpoint Watermark Tx  
 
