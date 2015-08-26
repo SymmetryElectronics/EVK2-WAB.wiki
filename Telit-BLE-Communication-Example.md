@@ -616,12 +616,10 @@ end if
 ```
 #### Send SMS (connected = 9) 
 
-This section takes sends the SMS from the Telit module to the cellphone number entered by the user. 
-If the rssi value is the condition for sending then the current rssi value is checked against the reference rssi value set by the user, and if it is smaller (the device is far from the EVK WAB and hence the signal is weaker) then the ```send_sms()`` procedure is called to send the sms. If the user is too close then a message is displayed on the device to let them know.
+This section sends the SMS from the Telit module to the cellphone number entered by the user.
+If the ```use_rssi``` value is set to ```1``` then the current rssi value is averaged with the previous rssi value to get a more consistent rssi reading since the rssi value can vary quite substantially. Then the rssi average is checked against the user defined rssi condition for sending the sms. If it average rssi value is smaller than the user defined condition, the current rssi average is displayed on the app for the user, and the connected variable is set to 10. If the rssi average is higher than the user defined value, the rssi average is just displayed and the connected variable remains the same so that on the next iteration of the loop the same averaging and checking procedure happens.
 
-If the rssi value is not being used, then the sms is just sent as there is no comparison required.
-
-Lastly the connected variable is set to 10. This will make the application do nothing and the example will be finished. However, if the connected variable is set to __11__ here instead of 10 then any messages sent over Bluetooth from the app will be sent over UART from the BLE module to the Telit module, which will respond and the response will be show in the app. 
+If the rssi value is not being used, then the sms is just sent as there is no comparison required. The connected variable is then set to -1 so that the entire procedure starts from the beginning.
   
 The code snippet for this section is shown below:
 ```python
@@ -629,29 +627,36 @@ The code snippet for this section is shown below:
 if connected = 9 then
     if use_rssi = 1 then 
         # Get the rssi strength
-	call connection_get_rssi( 0 )( conn_handle, rssi ) 
-				
-	# Check rssi strength against user defined value
-        if rssi < rssi_value then 
-	    # Out of range, so send the SMS 
-	    call send_sms()
-
-	    # Set that the sms has been sent
-	    # NOTE : If you want to be able to constantly send messges to the Telit 
-	    #        module after the example is finished, set connected = 11 here
-	    connected = 10
+        call connection_get_rssi( 0 )( conn_handle, rssi ) 
+                
+        # Calculate the average of the last 2 values (can extend to more for more accuracy) 
+        rssi_average  = ( ( ( rssi_average * rssi_counter ) - rssi_previous ) + rssi ) / rssi_counter
+        rssi_previous = rssi
+                
+        # Increment counter
+        if rssi_counter < 2 then 
+            rssi_counter = rssi_counter + 1 
+        end if
+                
+        # Check rssi strength against user defined value
+        if rssi_average < rssi_value then                    
+            # Display RSSI value
+            call display_rssi()
+        
+            # The sms can be sent
+            connected = 10
         else 
-            # Send user an information messgae
-            call attributes_write( xgatt_data, 0, 18, "TOO CLOSE FOR SMS\n" )
+            # Display the RSSI value 
+            call display_rssi()
         end if 
     else 
         # Using user input condition, just send sms
         call send_sms()
-				
-        # Set that the sms has been sent
-        # NOTE : If you want to be able to constantly send messges to the Telit 
-        #        module after the example is finished, set connected = 11 here
-        connected = 10	
+                
+        # Reset system (waiting for user to send 'START')
+        # NOTE : If you want to be able to constantly send messges to the Telit module from
+        #        the app instead of restarting, then set connected = 11 instead 
+        connected = -1
     end if
 end if 
 ```
