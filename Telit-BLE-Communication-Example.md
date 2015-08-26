@@ -35,6 +35,8 @@ The above system has multiple BLE sensors which report their data to a single BL
         * [Query Cellphone Number (connected = 5)](#query-cellphone-number-connected--5)
         * [Query User for Input Number (connected = 7)](#query-user-for-input-number-connected--7)
         * [Send SMS (connected = 9)](#send-sms-connected--9)
+           * [RSSI Display](rssi-display-procedure)
+           * [Send SMS](#send-sms-procedure)
     * [Event : Attributes Value Listener](#event-attributes-value-listener)
         * [Check Event Cause](#check-event-cause)
         * [Get Cellphone Number (connected = 6)](#get-cellphone-number-connected--6)
@@ -661,6 +663,31 @@ if connected = 9 then
 end if 
 ```
 
+####Display RSSI Procedure
+
+The RSSI average value is an 8 bit unsigned integer value, and needs to be converted to ASCII so that it's value can be displayed to the user on the app. The ```rssi_average``` variable if first converted to a decimal value and the sign is swapped - since the unsigned integer variable doesn't have a sign. Each of the units are then extracted out and the result is sent to the app for display.
+ 
+```python
+# Displays the rssi value
+procedure display_rssi()
+    
+    # Convert 'Hex' to decimal and swap sign
+    rssi_temp = -1 * ( rssi_average - 256 )
+    
+    # Extract the decimals 
+    rssi_tens = ( rssi_temp / 10 )
+    rssi_ones = rssi_temp - ( 10 * rssi_tens )
+
+    # Convert to ASCII for display, add a negative
+    rssi_display( 0 : 1 ) = "-"
+    rssi_display( 1 : 1 ) = rssi_tens + 48
+    rssi_display( 2 : 1 ) = rssi_ones + 48
+    rssi_display( 3 : 1 ) = "\n"
+
+    # Send user an information messgae
+    call attributes_write( xgatt_data, 0, 4, rssi_display( 0 : 4 ) )
+end
+```
 ####Send SMS Procedure
 
 The SMS buffer is sent over UART from the BLE module to the Telit module. To actually send the SMS on the Telit module the Control-Z sequence is required. This is the __SUB__ character using ASCII codes and has the hex value if 1A, hence one byte with the value of 1A is send after the SMS buffer telling the Telit module to send the SMS.  
