@@ -406,9 +406,9 @@ if connected = 0 then
     # The Telit may be echoing commands, so check for that
     if memcmp( in( 0 ), at( 0 ), 2 ) then
         # Check if the last two chars were 'OK'
-        if memcmp( in( 5 ), ok( 0 ), 2 ) then
-	    # Do telit interface checks 
-	     call check_telit_interface()
+        if memcmp( in( 5 ), ok( 0 ), 2 )
+            # Do telit interface check
+            call check_telit_interface()
         end if
     else
         # Send a message saying that there is no connection so far
