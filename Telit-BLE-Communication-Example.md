@@ -478,8 +478,8 @@ if connected = 1 then
     # and then 'OK'. If this happens then it gets ignored 
     # and another attempt is made on the next interrupt
     if memcmp( hn( 7 ), ok( 0 ), 2 ) != 1 then
-	connected = 2
-	call attributes_write( xgatt_data, 0, 13, hn( 0 : 13 ) )
+        connected = 2
+        call attributes_write( xgatt_data, 0, 13, hn( 0 : 13 ) )
         in_len = 0	
     else
         # Write nothing (to flush the buffer) and try again
@@ -521,12 +521,13 @@ if connected = 2 then
     # and another attempt is made on the next interrupt
     if memcmp( sn( 7 ), ok( 0 ), 2 ) != 1 then
         connected = 3
-	call attributes_write( xgatt_data, 0, 17, sn( 0 : 17 ) )	
+        call attributes_write( xgatt_data, 0, 17, sn( 0 : 17 ) )	
         in_len = 0
     else
-	# Write nothing (to flush the buffer) and try again
-	call attributes_write( xgatt_data, 0, 0, sn( 0 : 0 ) )
-	connected = 2
+        # Write nothing (to flush the buffer) and try again
+        call attributes_write( xgatt_data, 0, 0, sn( 0 : 0 ) )
+        connected = 2
+    end if
 end if
 ```
 
