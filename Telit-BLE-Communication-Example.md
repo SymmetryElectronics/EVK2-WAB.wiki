@@ -268,6 +268,7 @@ The code performs some tests of the Telit module's interfaces to check that it i
 
 |Connected Value|Code State|
 |:-------------:|:--------:|
+| -1 | Waiting for the user to send 'START'|
 | 0| Check that the Telit module is on and can be connected to over UART|
 | 1 | Check for the hardware number of the Telit module|
 | 2 | Check for the software number of the Telit module |
@@ -287,8 +288,8 @@ __Note:__ The code snippet comments detail the specifics of the functions so the
 
 The system boot listener is executed when the BLE device is booted. It disables all the watermarks so that noting can be sent or received initially.  
 It then defines some of the default values for the buffers.  
-A repeatable timer is set to interrupt at approximately one second intervals. The purpose of the timer interrupt is to allow the checks to keep running until all the initialisation checks are complete.  
-The connected variable is set to 0, to mean that no checks have been completed and the first check can proceed.
+A repeatable timer is set to interrupt at approximately half second intervals. The purpose of the timer interrupt is to allow the checks to keep running until all the initialisation checks are complete. The variables related to the start message are set, ```can_start``` tells the BLE module if enough iterations have passed so that the 'START' message can be displayed. ```start_displayed``` defines if the 'START' message has been displayed to the user on the app, while ```iters_till_start_displayed``` defines the number of iterations until the start message is displayed to the user, the time in seconds until the message is displayed is approximately half this time.
+The connected variable is set to -1, to mean that the BLE module is waiting for the user to send 'START'.
 The use_rssi variable is then set to 1 to indicate that the method for determining if the sms must be sent is the strength of the rssi value. If use_rssi = 0 then the example uses user input to determine if the sms must be sent.
 
 ```python
@@ -302,29 +303,45 @@ event system_boot( major, minor, patch, build, ll_version, protocol, hw )
     call gap_set_mode( gap_general_discoverable, gap_undirected_connectable )
 
     # Set the at buffer to hold the value 'AT'
-    at( 0 : 2  ) 	   = "AT"					# Set the at buffer to the value at
-    ok( 0 : 2  ) 	   = "OK"					# Set the ok buffer to the value ok	
-	netok( 0 : 3  )    = "0,1"					# Set the netok buffer to the correct response for the network
-	hn( 0 : 13 ) 	   = "H NUM:      \n"      	# Set the hardware number buffer, will fill in the blanks later
-	sn( 0 : 17 ) 	   = "S NUM:          \n"  	# Set the software number buffer, will fill in the blanks later
-	sms_comm( 0 : 20 ) = "AT+CMGS=            "	# Set the sms command buffer, will fill in the blanks later
+    at( 0 : 2  )        = "AT"                      # At buffer for sending a command to the Telit
+    ok( 0 : 2  )        = "OK"                      # Ok buffer for checking Telit responses
+    start( 0 : 5)       = "START"                   # Start buffer to check for START message
+    net_home( 0 : 3 )   = "0,1"                     # Response if home network is registered for Telit
+    net_roam( 0 : 3 )   = "0,5"                     # Response if roaming is registered for Telit 
+    hn( 0 : 13 )        = "HW:         \n"          # Hardware number buffer for comparison
+    sn( 0 : 17 )        = "SW:             \n"      # Software number buffer
+    sms_comm( 0 : 20 )  = "AT+CMGS=            "    # Sms command buffer
 
-	# Set a repeatable timer for every +- 1 second which will be used to 
- 	# perform the bext check for the initialisation
-	# 
-	# Arg1 : The number of oscillations before the timer interrupts. The
-	#        frequency of  oscillation of the clock is +1 32700Hz so we have set
-	#        a timer for approximately 3 seconds from boot
-	# Arg2 : The handle of the timer
-	# Arg3 : Repeated. We set this to 0 since the timer must continually
-	#        interrupt, in case there was no connection on the previous attempts
-    call hardware_set_soft_timer( 32768, 1, 0 )
+    # Set a repeatable timer for every +- 0.5 second which will be used to 
+    # perform the bext check for the initialisation
+    # 
+    # Arg1 : The number of oscillations before the timer interrupts. The
+    #        frequency of  oscillation of the clock is +1 32700Hz so we have set
+    #        a timer for approximately 0.5 seconds from boot
+    # Arg2 : The handle of the timer
+    # Arg3 : Repeated. We set this to 0 since the timer must continually
+    #        interrupt, in case there was no connection on the previous attempts
+    call hardware_set_soft_timer( 18760, 1, 0 )
 
-	# Set the connected state to represent no checks completed
-    connected = 0
+    # Set that we can't start yet
+    can_start = 0
+
+    # Set that the start message has not been displayed
+    start_displayed = 0
+
+    # 5 iterations untill the start message is displayed
+    iters_till_start_displayed = 6
+
+    # Set the connected state to represent no checks completed
+    connected = -1
 
     # Set that the RSSI value must be used to determine if an sms must be sent
-    use_rssi = 1
+    use_rssi = 1 
+
+    # Set rssi variables
+    rssi_counter  = 1
+    rssi_average  = 0
+    rssi_previous = 0
 end
 ```
 
