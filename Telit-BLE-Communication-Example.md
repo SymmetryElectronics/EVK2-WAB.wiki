@@ -34,9 +34,10 @@ The above system has multiple BLE sensors which report their data to a single BL
         * [Network Check (connected = 3)](#network-connection-check-connected--3)
         * [Query Cellphone Number (connected = 5)](#query-cellphone-number-connected--5)
         * [Query User for Input Number (connected = 7)](#query-user-for-input-number-connected--7)
-        * [Send SMS (connected = 9)](#send-sms-connected--9)
-           * [RSSI Display](#display-rssi-procedure)
+        * [Evaluate Input (connected = 9)](#evaluate-input-connected--9)
+           * [Display RSSI](#display-rssi-procedure)
            * [Send SMS](#send-sms-procedure)
+        * [Send SMS (connected = 10)](#send-sms-connected--10)
     * [Event : Attributes Value Listener](#event-attributes-value-listener)
         * [Check Event Cause](#check-event-cause)
         * [Get Cellphone Number (connected = 6)](#get-cellphone-number-connected--6)
@@ -616,9 +617,9 @@ if connected = 7 then
     end if
 end if 
 ```
-#### Send SMS (connected = 9) 
+#### Evaluate Input (connected = 9) 
 
-This section sends the SMS from the Telit module to the cellphone number entered by the user.
+This section evaluates the input entered by the user.
 If the ```use_rssi``` value is set to ```1``` then the current rssi value is averaged with the previous rssi value to get a more consistent rssi reading since the rssi value can vary quite substantially. Then the rssi average is checked against the user defined rssi condition for sending the sms. If it average rssi value is smaller than the user defined condition, the current rssi average is displayed on the app for the user, and the connected variable is set to 10. If the rssi average is higher than the user defined value, the rssi average is just displayed and the connected variable remains the same so that on the next iteration of the loop the same averaging and checking procedure happens.
 
 If the rssi value is not being used, then the sms is just sent as there is no comparison required. The connected variable is then set to -1 so that the entire procedure starts from the beginning.
@@ -708,6 +709,23 @@ procedure send_sms()
     # Tell the user that the message has sent
     call attributes_write( xgatt_data, 0, 9, "SMS SENT\n" )
 end 
+```
+
+#### Send SMS (connected = 10)
+
+This section sends the sms if the ```use_rssi``` variable is set to 1. If it is set to 0 then the sms would have already been sent in the previous section (when connected = 9). This section simply calls the ```send_sms()``` procedure (see above). It then sets the connected variable to -1 so that the application starts from the beginning, prompting the user with the "'START' TO BEGIN" message. The code snippet for this section is shown below:
+
+```python 
+# If the sms can be sent when using RSSI
+if connected = 10 then
+    # Send sms 
+    call send_sms()
+
+    # Reset system (waiting for user to send 'START')
+    # NOTE : If you want to be able to constantly send messges to the Telit module from
+    #        the app instead of restarting, then set connected = 11 instead
+    connected = -1
+end if
 ```
 
 ### Event Attributes Value Listener
