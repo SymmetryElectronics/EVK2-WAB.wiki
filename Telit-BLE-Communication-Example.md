@@ -898,7 +898,7 @@ The value received from the user's device is a 2 byte ASCII string which holds t
 |-90 | 166 |
 
 The code snippet for the conversion is given below:
-```pyhton
+```python
 # Converts a 3 byte ASCII value to an int
 # Value to convert is rssi_input
 procedure rssi_convert()
@@ -961,7 +961,7 @@ event connection_disconnected( connection, reason )
 end 
 ``` 
 
-####Reset Telit procedure
+####Reset Telit Procedure
 
 The ```reset_telit()``` procedure sends a hex 1B value to the telit module. If the application disconnects while the sms buffer of the Telit module has a message (i.e the Telit module is waiting for a 1A message so that it can send the sms in the buffer), then when the BLE tries to send UART commands to it, it will not respond. By sending 1B to the Telit module, it is being told that any message in the buffer should be discarded. If the Telit module not in the state where it is waiting for the 1A command, then sending 1B will have no effect as it will not be registered as a valid command by the Telit module. The code snippet for this section is given below.
 
