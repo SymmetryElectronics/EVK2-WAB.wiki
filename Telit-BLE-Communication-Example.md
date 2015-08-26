@@ -408,7 +408,7 @@ if connected = 0 then
         # Check if the last two chars were 'OK'
         if memcmp( in( 5 ), ok( 0 ), 2 ) then
 	    # Do telit interface checks 
-	    call check_telit_interface()
+	     call check_telit_interface()
         end if
     else
         # Send a message saying that there is no connection so far
@@ -527,7 +527,7 @@ if connected = 2 then
 	# Write nothing (to flush the buffer) and try again
 	call attributes_write( xgatt_data, 0, 0, sn( 0 : 0 ) )
 	connected = 2
-    end if
+end if
 ```
 
 #### Network Connection Check (connected = 3)
@@ -535,45 +535,45 @@ if connected = 2 then
 This sections checks if the network connection on the Telit module is present.  
 The code is very similar to the hardware and software tests other than the command that's sent to the Telit. The command ```AT+CREG?``` is sent to the Telit module to check if the Telit module has a network connection. The Telit will repond to the ```AT+CREG?``` command with ```AT+CREG: 0,X```, where X has the following meanings:
 * ```1``` : If the network is in the home state, hence the ```net_home``` buffer has a ```1``` in the X position.
-* ```,5``` : If the network is in the roaming state, hence the ```net_roam``` buffer has a ```5``` in the X position.
+* ```5``` : If the network is in the roaming state, hence the ```net_roam``` buffer has a ```5``` in the X position.
 The response from the Telit is compared with the ```net_home``` and/or ```net_roam``` buffers to determine if the Telit module has an active network connection. The result is then sent over the bluetooth connection to the app to inform the user.  
 The code snippet for this section is given below:
 ```python
 # Test if there is a network connection present
-        if connected = 3 then 
-            # Disable RX watermarks
-            call system_endpoint_set_watermarks( 5, 0, $ff )
+if connected = 3 then 
+    # Disable RX watermarks
+    call system_endpoint_set_watermarks( 5, 0, $ff )
 
-            # Send command for the software number
-            call system_endpoint_tx( 5, 9, "AT+CREG?\r" )
+    # Send command for the software number
+    call system_endpoint_tx( 5, 9, "AT+CREG?\r" )
     
-            # Enable the RX watermarks to get the response
-            call system_endpoint_set_watermarks( 5, 1, $ff )
+    # Enable the RX watermarks to get the response
+    call system_endpoint_set_watermarks( 5, 1, $ff )
 
-            # Wait for a response
-            while in_len = 0
-            end while 
+    # Wait for a response
+    while in_len = 0
+    end while 
             
-            # Check that the hardware number is not invalid
-            # Sometimes the Telit responds with a blank message
-            # and then 'OK'. If this happens then it gets ignored 
-            # and another attempt is made on the next interrupt
-            if memcmp( in( 7 ), net_home( 0 ), 3 ) = 1 then
-                connected = 5                   # Set that this stage is complete
-                call attributes_write( xgatt_data, 0, 16, "NETWORK PRESENT\n" ) 
-            else
-                # Check if the network is in the roaming state
-                if memcmp( in( 7 ), net_roam( 0 ), 3 ) = 1 then 
-                    connected = 5           # Set that this stage is complete
-                    call attributes_write( xgatt_data, 0, 16, "NETWORK PRESENT\n" )
-                else
-                    # No network connection in present, so try again
-                    # Write nothing (to flush the buffer) and try again
-                    call attributes_write( xgatt_data, 0, 17, "CHECKING NETWORK\n" )
-                    connected = 3                   # Set that this stage in not complete
-                end if 
-            end if
-        end if
+    # Check that the hardware number is not invalid
+    # Sometimes the Telit responds with a blank message
+    # and then 'OK'. If this happens then it gets ignored 
+    # and another attempt is made on the next interrupt
+    if memcmp( in( 7 ), net_home( 0 ), 3 ) = 1 then
+        connected = 5                   # Set that this stage is complete
+        call attributes_write( xgatt_data, 0, 16, "NETWORK PRESENT\n" ) 
+    else
+        # Check if the network is in the roaming state
+        if memcmp( in( 7 ), net_roam( 0 ), 3 ) = 1 then 
+            connected = 5               # Set that this stage is complete
+            call attributes_write( xgatt_data, 0, 16, "NETWORK PRESENT\n" )
+        else
+            # No network connection in present, so try again
+            # Write nothing (to flush the buffer) and try again
+            call attributes_write( xgatt_data, 0, 17, "CHECKING NETWORK\n" )
+            connected = 3               # Set that this stage in not complete
+        end if 
+    end if
+end if
 ```
 
 ####Query Cellphone Number (connected = 5)
