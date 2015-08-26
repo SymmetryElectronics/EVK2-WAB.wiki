@@ -26,7 +26,7 @@ The above system has multiple BLE sensors which report their data to a single BL
     * [Overview](#overview)
     * [Event : System Boot Listener](#event-system-boot-listener)
     * [Event : Hardware Soft Timer Listener](#event-hardware-soft-timer-listener)
-        * [User Start Check (connected = -1)(#user-start-check-connected--1) 
+        * [User Start Check (connected = -1)(#user-start-check-connected---1) 
         * [UART check (connected = 0)](#uart-connection-check-connected--0)
             * [Check Telit Interface](#check-telit-interface-procedure)
         * [Hardware Number Check (connected = 1)](#hardware-number-check-connected--1)
