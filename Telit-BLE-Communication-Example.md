@@ -26,6 +26,7 @@ The above system has multiple BLE sensors which report their data to a single BL
     * [Overview](#overview)
     * [Event : System Boot Listener](#event-system-boot-listener)
     * [Event : Hardware Soft Timer Listener](#event-hardware-soft-timer-listener)
+        * [User Start Check (connected = -1)(#user-start-check-connected--1) 
         * [UART check (connected = 0)](#uart-connection-check-connected--0)
             * [Check Telit Interface](#check-telit-interface-procedure)
         * [Hardware Number Check (connected = 1)](#hardware-number-check-connected--1)
@@ -350,6 +351,27 @@ end
 The hardware_soft_timer function is executed each time the timer interrupts. It is the main function and all the checks are done in the function. The sections corresponding to the various checks will be explained in the order in which they run.
 
 __Note:__ The checks in the function are not placed sequentially in the code. This is because sometimes a delay is require after one check has completed and before the next must begin. Placing the later check before the earlier one ensures that the later check is only executed at the next interrupt and not right after the earlier check increments the ```connected``` variable.
+
+#### User Start check (connected = -1)
+
+This code section checks to see if a sufficient amount of time (```num_iters_till_start``` iterations have completed) before displaying the "'START' TO BEGIN' message to the user, letting them know that the application is ready to begin.
+
+```python
+if connected = -1 then 
+    # If a sufficient number of iterations of the loop have passed
+    if can_start = iters_till_start_displayed then
+        # If the start message has not yet been displayed
+        if start_displayed = 0 then 
+            # Display the start message to the app
+            call attributes_write( xgatt_data, 0, 17, "'START' TO BEGIN\n" )
+            start_displayed = 1
+        end if
+    else    
+        # Otherwise increment the counter
+        can_start = can_start + 1
+    end if 
+end if
+```
 
 #### UART Connection Check (connected = 0)
 
