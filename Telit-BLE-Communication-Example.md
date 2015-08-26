@@ -126,7 +126,7 @@ The higher the chosen RSSI value, the further you will need to be from the EVK2 
 
 | Screen 9 | Screen 10 |
 |:----:|:--------:|
-|[[https://github.com/SymmetryElectronics/EVK2-WAB/blob/master/Images/TelitBleDemo/Screen9.PNG|width=200px]] |  | 
+|[[https://github.com/SymmetryElectronics/EVK2-WAB/blob/master/Images/TelitBleDemo/Screen9.PNG|width=200px]] | [[https://github.com/SymmetryElectronics/EVK2-WAB/blob/master/Images/TelitBleDemo/Screen10.png|width=200px]] | 
 
 The BLE module will constantly send the current RSSI value. Move further away from the EVK2 WAB, and when you are far enough away from the EVK2 WAB, a command will be sent to the Telit module to send and SMS. The app on the device will also show a message saying that the SMS has been sent. This process is shown in __Screen 11__ and __Screen 12__.
 
@@ -142,7 +142,7 @@ Alternatively, if the ```use_rssi``` variable in BGScript is set to 0, then you 
 
 | Screen 13 | Screen 14 |
 |:--:|:--|
-| [[https://github.com/SymmetryElectronics/EVK2-WAB/blob/master/Images/TelitBleDemo/Screen13.PNG|width=200px]]| |
+| [[https://github.com/SymmetryElectronics/EVK2-WAB/blob/master/Images/TelitBleDemo/Screen13.PNG|width=200px]]|[[https://github.com/SymmetryElectronics/EVK2-WAB/blob/master/Images/TelitBleDemo/Screen14.png|width=200px]] |
 
 If the RSSI value isn't being used and you entered a number, the Telit module will send an SMS to the cellphone number that was set earlier. After a few seconds, the SMS should be received by the device. The application will let you know that the SMS has been sent and will look like __Screen 15__ or __Screen 16__.
 
