@@ -32,7 +32,6 @@ The above system has multiple BLE sensors which report their data to a single BL
         * [Hardware Number Check (connected = 1)](#hardware-number-check-connected--1)
         * [Software Number Check (connected = 2)](#software-number-check-connected--2)    
         * [Network Check (connected = 3)](#network-connection-check-connected--3)
-        * [GPRS Network Check (connected = 4)](#gprs-network-check-connected--4)
         * [Query Cellphone Number (connected = 5)](#query-cellphone-number-connected--5)
         * [Query User for Input Number (connected = 7)](#query-user-for-input-number-connected--7)
         * [Send SMS (connected = 9)](#send-sms-connected--9)
@@ -274,7 +273,6 @@ The code performs some tests of the Telit module's interfaces to check that it i
 | 1 | Check for the hardware number of the Telit module|
 | 2 | Check for the software number of the Telit module |
 | 3 | Test if the Telit network is working |
-| 4 | Test if the Telit GPRS network is working |
 | 5 | Asking the user for the cellphone number to use |
 | 6 | Getting the cellphone number and storing it |
 | 7 | Asking the user to enter a number between 0 and 9 |
@@ -535,77 +533,48 @@ if connected = 2 then
 #### Network Connection Check (connected = 3)
 
 This sections checks if the network connection on the Telit module is present.  
-The code is very similar to the hardware and software tests other than the command that's sent to the Telit.  
-The command 'AT+CREG?' is sent to the Telit module.   
-The Telit will repond to the 'AT+CREG?' command with 'AT+CREG: 0,1' if the network is okay, hence the ```netok``` buffer holds the value '0,1' and this is compared with the end of the response from the Telit module.  
-The result is then sent over the bluetooth connection to the app to inform the user.  
+The code is very similar to the hardware and software tests other than the command that's sent to the Telit. The command ```AT+CREG?``` is sent to the Telit module to check if the Telit module has a network connection. The Telit will repond to the ```AT+CREG?``` command with ```AT+CREG: 0,X```, where X has the following meanings:
+* ```1``` : If the network is in the home state, hence the ```net_home``` buffer has a ```1``` in the X position.
+* ```,5``` : If the network is in the roaming state, hence the ```net_roam``` buffer has a ```5``` in the X position.
+The response from the Telit is compared with the ```net_home``` and/or ```net_roam``` buffers to determine if the Telit module has an active network connection. The result is then sent over the bluetooth connection to the app to inform the user.  
 The code snippet for this section is given below:
 ```python
 # Test if there is a network connection present
-if connected = 3 then 
-    # Disable RX watermarks
-    call system_endpoint_set_watermarks( 5, 0, $ff )
+        if connected = 3 then 
+            # Disable RX watermarks
+            call system_endpoint_set_watermarks( 5, 0, $ff )
 
-    # Send command for the software number
-    call system_endpoint_tx( 5, 9, "AT+CREG?\r" )
+            # Send command for the software number
+            call system_endpoint_tx( 5, 9, "AT+CREG?\r" )
     
-    # Enable the RX watermarks to get the response
-    call system_endpoint_set_watermarks( 5, 1, $ff )
+            # Enable the RX watermarks to get the response
+            call system_endpoint_set_watermarks( 5, 1, $ff )
 
-    # Wait for a response
-    while in_len = 0
-    end while 
-			
-    # Check that the hardware number is not invalid
-    # Sometimes the Telit responds with a blank message
-    # and then 'OK'. If this happens then it gets ignored 
-    # and another attempt is made on the next interrupt
-    if memcmp( in( 7 ), netok( 0 ), 3 ) = 1 then
-        connected = 4
-        call attributes_write( xgatt_data, 0, 16, "NETWORK PRESENT\n" )	
-    else
-        # Write nothing (to flush the buffer) and try again
-        call attributes_write( xgatt_data, 0, 11, "NO NETWORK\n" )
-        connected = 3
-    end if
-end if
+            # Wait for a response
+            while in_len = 0
+            end while 
+            
+            # Check that the hardware number is not invalid
+            # Sometimes the Telit responds with a blank message
+            # and then 'OK'. If this happens then it gets ignored 
+            # and another attempt is made on the next interrupt
+            if memcmp( in( 7 ), net_home( 0 ), 3 ) = 1 then
+                connected = 5                   # Set that this stage is complete
+                call attributes_write( xgatt_data, 0, 16, "NETWORK PRESENT\n" ) 
+            else
+                # Check if the network is in the roaming state
+                if memcmp( in( 7 ), net_roam( 0 ), 3 ) = 1 then 
+                    connected = 5           # Set that this stage is complete
+                    call attributes_write( xgatt_data, 0, 16, "NETWORK PRESENT\n" )
+                else
+                    # No network connection in present, so try again
+                    # Write nothing (to flush the buffer) and try again
+                    call attributes_write( xgatt_data, 0, 17, "CHECKING NETWORK\n" )
+                    connected = 3                   # Set that this stage in not complete
+                end if 
+            end if
+        end if
 ```
-
-####GPRS Network Check (connected = 4)
-
-This code tests to see if the GPRS network on the Telit module is present.  
-The code is similar and the network connection check other than that the command that is sent to the Telit module is different.  
-The command that is used to check for the presence of the GPRS network is the 'AT+CGREG?'.  
-The Telit module will respond to the 'AT+CGREG?' command with 'AT+CGREG: 0,1'. The end of the response is compared with the ```netok``` buffer to check if the GPRS network is okay.  
-The result is then sent over the blue tooth connection to inform the user of the current state of the network check.    
-The code snippet for this section is given below:
-```python
-# Check for the GPRS network
-if connected = 4 then 
-    # Disable RX watermarks
-    call system_endpoint_set_watermarks( 5, 0, $ff )
-
-    # Send command for the software number
-    call system_endpoint_tx( 5, 10, "AT+CGREG?\r" )
-    
-    # Enable the RX watermarks to get the response
-    call system_endpoint_set_watermarks( 5, 1, $ff )
-
-    # Wait for a response
-    while in_len = 0
-    end while 
-			
-    if memcmp( in( 8 ), netok( 0 ), 3 ) = 1 then
-        connected = 5
-        call attributes_write( xgatt_data, 0, 20, "GPS NETWORK PRESENT\n" )	
-        in_len = 0
-    else
-        # Write nothing (to flush the buffer) and try again 
-        call attributes_write( xgatt_data, 0, 15, "NO GPS NETWORK\n" )
-        connected = 4
-    end if
-end if
-``` 
 
 ####Query Cellphone Number (connected = 5)
 
