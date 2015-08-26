@@ -35,7 +35,7 @@ The above system has multiple BLE sensors which report their data to a single BL
         * [Query Cellphone Number (connected = 5)](#query-cellphone-number-connected--5)
         * [Query User for Input Number (connected = 7)](#query-user-for-input-number-connected--7)
         * [Send SMS (connected = 9)](#send-sms-connected--9)
-           * [RSSI Display](rssi-display-procedure)
+           * [RSSI Display](#rssi-display-procedure)
            * [Send SMS](#send-sms-procedure)
     * [Event : Attributes Value Listener](#event-attributes-value-listener)
         * [Check Event Cause](#check-event-cause)
