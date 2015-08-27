@@ -38,6 +38,22 @@ __Note__: Depending on the serial communication program you are using, the degre
 
 ## Bluetooth to Cellphone/Tablet
 
+The example can also be used with an iOS/Android device for viewing the temperature. Download the __nRF Toolbox__ App from the App for or Play store. 
+
+To use the example with the app:
+
+* Compile the [I2C_Temp_Sensor_Demo](https://github.com/SymmetryElectronics/EVK2-WAB/tree/master/ExampleApplications) example for the BLE module from the repository. If you don't know how to compile for the BLE module see the [[Software User Guide]]. This will start the example on the BLE module.
+* Start the nRF Toolbox app on the cellphone/tablet you are using.
+* Select the __HTM__ option in the app.
+* Select __CONNECT__ and choose the __DKBLE113 THERMOMETER__ service to connect to the BLE module.
+* The app should then connect to the BLE module and display the temperature of the MCP9801 temperature sensor on the EVK2 WAB.
+
+Screenshots of iOS/Android devices running the app are shown below:
+
+| iOS Device | Android Device |
+|:--:|:--:|
+|[[https://github.com/SymmetryElectronics/EVK2-WAB/blob/master/Images/TempSensorDemo/nRFiOS.PNG|width=300px]] | [[https://github.com/SymmetryElectronics/EVK2-WAB/blob/master/Images/TempSensorDemo/nRFAndroid.png|width=300px]] |
+
 # Code Walk-through
 
 ## Variables
