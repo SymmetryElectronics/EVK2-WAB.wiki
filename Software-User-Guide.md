@@ -108,8 +108,7 @@ Not being able to change the hardware setup means that once the peripherals used
 
 __Note:__ BLE modules can use either the BGAPI or BGSCript, and only one can be enabled at a time, so if BGScript is being used then the BGAPI cannot be, and vice versa. Furthermore, the BLEGUI needs the module to use BGAPI (which means setting ```enpoint="api"``` for the __USB__ or __UART__ interface in the ```hardware.xml``` file), which means that you cannot use the BLEGUI to update the firmware using DFU if your project uses BGScript. 
 
-### Using the UART Port
-
+As a result, using the DFU update procedure is not recommended.
 
 ### Using the USB Port
 
@@ -152,6 +151,12 @@ Then select __Upload__ and the firmware will be flashed to the BLE module. You s
 |[[https://github.com/SymmetryElectronics/EVK2-WAB/blob/master/Images/Software%20Guide%20Images/usb4.png|width=600px]]|
 
 You can then __Refresh__ the list of available ports are the top of the BLEGUI, and you should again find the __Bluegiga Bluetooth Low Energy__ device.
+
+### Using the UART Port
+
+As mentioned above, since the BLE module can only use either BGAPI or BGScript, the DFU update is very limited as it does not allow you to use perform a DFU update using the BLEGUI if the project uses BGScript. This is because the module needs to boot into DFU mode to allow for a DFU update. When using BGAPI mode, the BLEGUI performs this operation when __Boot into DFU mode__ is selected. To allow for DFU update when using BGScript, the script provided by the project needs to be able to boot into DFU mode when some indication is given, for example writing to a specific variable in the GATT database, or after a certain amount of time. 
+
+Bluegiga have provided a [knowledge base article](https://bluegiga.zendesk.com/entries/22810076--HOW-TO-Run-a-BGScript-application-on-the-BLED112-USB-dongle) for this workaround, however, they do not recommend doing this. It is better to use either the CC Debugger or DKBLE module to flash the project to the BLE module
 
 ### Over the Air
 
