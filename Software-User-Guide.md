@@ -11,8 +11,8 @@ This Software User Guide aims to familiarize you with the software basics of the
     * [Connecting the CC Debugger](#connecting-the-cc-debugger)
     * [Uploading the Firmware](#uploading-the-firmware)
   * [DFU Update](#dfu-update)
-    * [Using the UART Port](#using-the-uart-port)
     * [Using the USB Port](#using-the-usb-port)
+    * [Using the UART Port](#using-the-uart-port)
     * [Over the Air (OTA)](#over-the-air)
 * [Terminal Communication with Telit Module](#terminal-communication-with-telit-module)
   * [Hardware Setup](#hardware-setup)
@@ -154,9 +154,11 @@ You can then __Refresh__ the list of available ports are the top of the BLEGUI, 
 
 ### Using the UART Port
 
-As mentioned above, since the BLE module can only use either BGAPI or BGScript, the DFU update is very limited as it does not allow you to use perform a DFU update using the BLEGUI if the project uses BGScript. This is because the module needs to boot into DFU mode to allow for a DFU update. When using BGAPI mode, the BLEGUI performs this operation when __Boot into DFU mode__ is selected. To allow for DFU update when using BGScript, the script provided by the project needs to be able to boot into DFU mode when some indication is given, for example writing to a specific variable in the GATT database, or after a certain amount of time. 
+As mentioned above, since the BLE module can only use either BGAPI or BGScript, the DFU update is limited as it does not allow you to perform a DFU update using the BLEGUI if the project uses BGScript. This is because the module needs to boot into DFU mode to allow for a DFU update. When using BGAPI mode, the BLEGUI performs this operation when __Boot into DFU mode__ is selected. 
 
-Bluegiga have provided a [knowledge base article](https://bluegiga.zendesk.com/entries/22810076--HOW-TO-Run-a-BGScript-application-on-the-BLED112-USB-dongle) for this workaround, however, they do not recommend doing this. It is better to use either the CC Debugger or DKBLE module to flash the project to the BLE module
+To allow for DFU update when using BGScript, the script provided with the project needs to be able to boot into DFU mode when some indication is given to the BLE module - for example writing to a specific variable in the GATT database or after a certain amount of time has passed. 
+
+Bluegiga have provided a [knowledge base article](https://bluegiga.zendesk.com/entries/22810076--HOW-TO-Run-a-BGScript-application-on-the-BLED112-USB-dongle) for how to do this, however, they state that generally it is __not recommended__ and caution should be taken when doing this. It is better to use either the CC Debugger or DKBLE module to flash the project on the BLE module
 
 ### Over the Air
 
