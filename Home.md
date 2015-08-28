@@ -18,6 +18,8 @@ The EVK2 WAB (Wireless Add-on Board) adds another wireless technology to the Tel
 
 It is not an end product, but rather an engineering evaluation and education tool. We have made every effort to keep the examples as simple as possible, but some basic engineering and/or programming knowledge is assumed.
 
+<iframe width="560" height="315" src="https://www.youtube.com/embed/8X7QiRLRQ40" frameborder="0" allowfullscreen></iframe>
+
 ## Where do I buy it?
 The different EVK2 WAB kits are available from www.semiconductorstore.com here:
 
