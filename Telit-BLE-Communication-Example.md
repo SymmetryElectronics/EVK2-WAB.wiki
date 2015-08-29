@@ -104,7 +104,7 @@ Next select the __Bluegiga CR Demo__ from __Screen 1__ or __Screen 2__ and then 
 
 Once you have selected the service, the application will start. You should be presented with a "__'START' TO BEGIN__" message (__Screen 5 and 6__ below), which is waiting for __START__ to be sent to the application before it begins.  
 
-__NOTE:__ The message displays after 4 seconds from when the __Bluegiga CR Demo__ is selected in __Screen 1__ and __Screen 2__. If you wait longer than 4 seconds from selecting __Bluegiga CR Demo__, you will not see the message. However, sending '__START__' will still begin the appplication. 
+__NOTE:__ The message displays after 4 seconds from when the __Bluegiga CR Demo__ is selected in __Screen 1__ and __Screen 2__. If you wait longer than 4 seconds from selecting __Bluegiga CR Demo__, you will not see the message. However, sending '__START__' will still begin the application. 
 
 | Screen 5 | Screen 6 |
 |:--:|:--:|
