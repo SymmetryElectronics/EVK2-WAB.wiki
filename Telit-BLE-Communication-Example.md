@@ -146,7 +146,7 @@ The application will then go back to the beginning. You should again see the "__
  
 ## Choosing a Number
 
-Alternatively, if the ```use_rssi``` variable in BGScript is set to 0, then you will be prompted to enter a number between 0 and 9 rather than being asked to set the RSSI strenth. The screen at this stage will look then like __Screen 13__ or __Screen 14__.
+Alternatively, if the ```use_rssi``` variable in BGScript is set to 0, then you will be prompted to enter a number between 0 and 9 rather than being asked to set the RSSI strength. The screen at this stage will look then like __Screen 13__ or __Screen 14__.
 
 | Screen 13 | Screen 14 |
 |:--:|:--|
