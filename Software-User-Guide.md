@@ -104,7 +104,7 @@ It is important to note the limitations of updating the firmware using DFU. Area
 
 Not being able to change the bootloader means that if the project is configured to boot using UART, then it cannot also be booted using USB, and vice versa.
 
-Not being able to change the hardware setup means that once the peripherals used by the project have been set, they cannot be changed. For example, if the UART interface (in the ```hardware.xm``` file) is set to use the API endpoint (```endpoint="api"```) then you cannot use the DFU update to change the endpoint to none (```endpoint="none"```).
+Not being able to change the hardware setup means that once the peripherals used by the project have been set, they cannot be changed. For example, if the UART interface (in the ```hardware.xml``` file) is set to use the API endpoint (```endpoint="api"```) then you cannot use the DFU update to change the endpoint to none (```endpoint="none"```).
 
 __Note:__ BLE modules can use either the BGAPI or BGSCript, and only one can be enabled at a time, so if BGScript is being used then the BGAPI cannot be, and vice versa. Furthermore, the BLEGUI needs the module to use BGAPI (which means setting ```enpoint="api"``` for the __USB__ or __UART__ interface in the ```hardware.xml``` file), which means that you cannot use the BLEGUI to update the firmware using DFU if your project uses BGScript. 
 
