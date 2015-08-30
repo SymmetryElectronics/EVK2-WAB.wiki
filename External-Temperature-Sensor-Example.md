@@ -38,7 +38,7 @@ __Note__: Depending on the serial communication program you are using, the degre
 
 ## Bluetooth to Cellphone/Tablet
 
-The example can also be used with an iOS/Android device for viewing the temperature. Download the __nRF Toolbox__ App from the App for or Play store. 
+The example can also be used with an iOS/Android device for viewing the temperature. Download the __nRF Toolbox__ app from the App or Play store. 
 
 To use the example with the app:
 
