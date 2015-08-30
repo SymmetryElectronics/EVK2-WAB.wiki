@@ -849,7 +849,7 @@ First the 'AT+CMGF=1' command is sent to the Telit module to set it to text mode
 *  Text - Text mode allows the SMS commands such as the cellphone number and the message to be sent as text.
 * PDU - PDU mode requires the SMS commands to be sent using hex.  
   
-To send an SMS using the Telit the 'AT+CMGS="cellno"' command must be sent, so the cellphone number entered by the user is added to the ```sms_comm``` buffer. Since the Telit needs the return carriage at the end of a message to register the command the return cariiage, '\r', is then sent.  
+To send an SMS using the Telit the 'AT+CMGS="cellno"' command must be sent, so the cellphone number entered by the user is added to the ```sms_comm``` buffer. Since the Telit needs the return carriage at the end of a message to register the command the carriage return, '\r', is then sent.  
 
 __Note__: It is normally easier to append the return carriage to the end of the original message, however, the BLE module can only send and receive a maximum of 20 bytes. Since the ```sms_comm``` buffer was already 20 bytes the return carriage was send after the ```sms_comm``` buffer.
 
