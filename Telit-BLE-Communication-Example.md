@@ -1049,7 +1049,7 @@ end
 
 The event listener checks if the remote device has enabled data reception. If the remote device (the app) is not allowing data to be received then there is no point in getting the data for the Telit module as the app is not interested in the data, so the data is not important.  
 If the app changes its state and does want to receive data, then the RX watermark is enabled so that any data from the Telit module is received and shown to the app.  
-__Note__: This will only affect the operation of the app after the SMS has been sent (if ```connected = 11```. Before the SMS has been sent the watermarks are manually set to the necessary values to send or receive data to/from the Telit module so that the main intention of the example is tun successfully.  
+__Note__: This will only affect the operation of the app after the SMS has been sent (if ```connected = 11```). Before the SMS has been sent the watermarks are manually set to the necessary values to send or receive data to/from the Telit module so that the main intention of the example is tun successfully.  
 The code snippet is given below:
 ```python
 # Executed when the device on the other side of the bluetooth connection 
