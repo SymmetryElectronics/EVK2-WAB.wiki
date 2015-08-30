@@ -696,7 +696,7 @@ end
 ```
 ####Send SMS Procedure
 
-The SMS buffer is sent over UART from the BLE module to the Telit module. To actually send the SMS on the Telit module the Control-Z sequence is required. This is the __SUB__ character using ASCII codes and has the hex value if 1A, hence one byte with the value of 1A is send after the SMS buffer telling the Telit module to send the SMS.  
+The SMS buffer is sent over UART from the BLE module to the Telit module. To actually send the SMS on the Telit module the Control-Z sequence is required. This is the __SUB__ character using ASCII codes and has the hex value of 1A, hence one byte with the value of 1A is send after the SMS buffer telling the Telit module to send the SMS.  
 A message is then sent to the app to inform the user that the SMS has been sent.   
 The code snippet for this section is shown below:
 
