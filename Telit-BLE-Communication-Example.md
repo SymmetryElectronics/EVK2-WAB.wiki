@@ -187,7 +187,7 @@ The __Telit Ble Communication Demo__ is started by creating a project file in xm
 |__boot fw__     | Defines which interface is enables for DFU firmware updates.|
 
 ##Hardware Configuration
-The hardware configuration file defines which interfaces that application will use. The __hardware.xnl__ file looks as follows:
+The hardware configuration file defines which interfaces that application will use. The __hardware.xml__ file looks as follows:
 ```xml
 <?xml version="1.0" encoding="UTF-8" ?>
 <hardware>
