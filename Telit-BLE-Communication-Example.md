@@ -883,7 +883,7 @@ end
 
 ####RSSI Convert Procedure
 
-The value received from the user's device is a 2 byte ASCII string which holds the number entered. This must be converted to a representation that can be understood by the BLE module. The BLE module will use 2's compliment for comparison. First the tens value is extracted from the ```rssi_input``` varaible, and is then converted from its ASCII representation to a integer representation. The same is then done for the ones value. The two values are then put together to make a singe value which is stored in ```rssi_value```. To account for the two's complement, and since the RSSI value is always a negative but the user is asked for a positive value, the ```rssi_value``` is subtracted from 256. The following table gives some example of two's complement rssi values and the decimal equivalent.
+The value received from the user's device is a 2 byte ASCII string which holds the number entered. This must be converted to a representation that can be understood by the BLE module. The BLE module will use 2's compliment for comparison. First the tens value is extracted from the ```rssi_input``` variable, and is then converted from ASCII to an integer representation. The same is then done for the ones value. The two values are then put together to make a single value which is stored in ```rssi_value```. To account for the two's complement, and since the RSSI value is always a negative but the user is asked for a positive value, the ```rssi_value``` is subtracted from 256. The following table gives some example of two's complement rssi values and the decimal equivalent.
 
 | 2's Complement RSSI | BGScript Decimal |
 |:--:|:--:|
