@@ -761,7 +761,7 @@ end
 
 #### Get Cellphone Number (connected = 6)
 
-This section is executed if the program has asker the user for a cellphone number and the user has responded.  
+This section is executed if the program asked the user for a cellphone number and the user responds. 
 The received number is stored and the length of the number is saved.  
 The user is then informed that the number has been saved by sending a response over the Bluetooth connection with the ```attributes_write``` command.  
 A response is then sent to the connected device to let it know that the message is sent has been received. This is like sending an ACK.  
