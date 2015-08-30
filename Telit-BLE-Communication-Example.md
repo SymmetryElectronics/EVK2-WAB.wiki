@@ -735,7 +735,7 @@ end if
 
 ### Event Attributes Value Listener
 
-The ```attributes_value``` event listener listens for incomming messages from the Bluetooth connection, so each time the app sends a message this event listener will execute. 
+The ```attributes_value``` event listener listens for incoming messages from the Bluetooth connection, so each time the app sends a message this event listener will execute. 
 
 #### Check Event Cause
 
