@@ -542,7 +542,7 @@ end if
 #### Network Connection Check (connected = 3)
 
 This sections checks if the network connection on the Telit module is present.  
-The code is very similar to the hardware and software tests other than the command that's sent to the Telit. The command ```AT+CREG?``` is sent to the Telit module to check if the Telit module has a network connection. The Telit will repond to the ```AT+CREG?``` command with ```AT+CREG: 0,X```, where X has the following meanings:
+The code is very similar to the hardware and software tests other than the command that's sent to the Telit. The command ```AT+CREG?``` is sent to the Telit module to check if the Telit module has a network connection. The Telit will respond to the ```AT+CREG?``` command with ```AT+CREG: 0,X```, where X has the following meanings:
 * ```1``` : If the network is in the home state, hence the ```net_home``` buffer has a ```1``` in the X position.
 * ```5``` : If the network is in the roaming state, hence the ```net_roam``` buffer has a ```5``` in the X position.
 The response from the Telit is compared with the ```net_home``` and/or ```net_roam``` buffers to determine if the Telit module has an active network connection. The result is then sent over the bluetooth connection to the app to inform the user.  
