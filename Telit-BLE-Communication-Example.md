@@ -845,7 +845,7 @@ end if
 
 ####Setup SMS Procedure
 
-First the 'AT+CMGF=1' command is sent to the Telit module to set it to text mode. This is because the Telit module has 2 modes of operation : 
+First the 'AT+CMGF=1' command is sent to the Telit module to set it to text mode. This is because the Telit module has 2 modes of operation: 
 *  Text - Text mode allows the SMS commands such as the cellphone number and the message to be sent as text.
 * PDU - PDU mode requires the SMS commands to be sent using hex.  
   
