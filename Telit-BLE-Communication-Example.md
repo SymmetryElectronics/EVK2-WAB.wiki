@@ -320,7 +320,7 @@ event system_boot( major, minor, patch, build, ll_version, protocol, hw )
     sms_comm( 0 : 20 )  = "AT+CMGS=            "    # Sms command buffer
 
     # Set a repeatable timer for every +- 0.5 second which will be used to 
-    # perform the bext check for the initialisation
+    # perform the bext check for the initialization
     # 
     # Arg1 : The number of oscillations before the timer interrupts. The
     #        frequency of  oscillation of the clock is +1 32700Hz so we have set
@@ -588,7 +588,7 @@ end if
 ####Query Cellphone Number (connected = 5)
 
 This section asks the user for a cell number that it should send an SMS to.  
-The string to ask for the number is sent over the bluetooth connection and the ```connected``` variable is set to 6 indicating that this part of the initialisation is complete. The next part will get the number and store it.  
+The string to ask for the number is sent over the bluetooth connection and the ```connected``` variable is set to 6 indicating that this part of the initialization is complete. The next part will get the number and store it.  
 The code snippet for this section is given below:  
 ```python
 # Network and GPRS are present so
@@ -983,7 +983,7 @@ For transmitting data Bluegiga uses a concept called watermarks. See the Bluegig
 
 The event listener is executed when data is needed to be transferred from the BLE module to the Telit module, this is when the app has sent data to the BLE module and the ```out``` buffer has data.  
 The event listener checks that the correct watermark handle (5) caused the event listener to interrupt. It then transmits whatever data is in the ```out``` buffer over UART to the Telit module.  
-If the ```connected``` variable is equal to 11 then is also sends an acknowledge to the app telling it that it has sent the data over UART to the Telit module. As described in the sections previously, ```connected``` is only set to 11 after the app has done the initialisation and interacted with the user and is an option provided so that the app can communicate with the Telit module if desired.  
+If the ```connected``` variable is equal to 11 then is also sends an acknowledge to the app telling it that it has sent the data over UART to the Telit module. As described in the sections previously, ```connected``` is only set to 11 after the app has done the initialization and interacted with the user and is an option provided so that the app can communicate with the Telit module if desired.  
 The length of the ```out``` buffer is then set to 0 so that no data will be sent over UART until new data is received from the app.  
 The code snippet for this section is given below:
 ```python
